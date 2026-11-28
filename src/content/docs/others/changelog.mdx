@@ -3,6 +3,16 @@ title: "Changelog"
 description: "Release notes for SpaceBay and SpaceBay Pro."
 ---
 
+## 1.3.2
+
+### SpaceBay 1.3.2
+
+- New: SpaceBay remembers former community addresses. After you change the page address, or move between a page address and the home address, links to a former address are redirected to the current one. This needs pretty permalinks, and changes made before 1.3.2 are not known.
+- New: a **Former addresses** list in **SpaceBay → Settings → General**, under **Community home location**, shows when each address changed, who changed it when that is known, and has a **Remove** button.
+- Fixed: the redirect from the page address to the home address was permanent (301), so a browser could keep using it after you switched back. It is now a temporary redirect (302) that browsers and page caches are told not to keep. If your CDN cached the old redirect, purge it.
+- Fixed: with the community at the home address, the redirects recorded by an import now also work for old addresses without the page address word.
+- Developers: the filter `spacebay_former_address_redirect` and the REST routes `GET` and `DELETE /spacebay/v1/addresses`. The extension API is version 6; SpaceBay Pro still needs version 5.
+
 ## 1.3.1
 
 ### SpaceBay 1.3.1

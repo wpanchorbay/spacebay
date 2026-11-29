@@ -1,0 +1,167 @@
+---
+title: "Premium members"
+description: "Put members who pay into your premium spaces automatically, and take them out when they stop. SpaceBay takes 0% of your payments."
+---
+
+:::tip[SpaceBay Pro]
+This feature is part of SpaceBay Pro 1.2.0 and newer. See [Licence and activation](/spacebay/pro/licence-and-activation/).
+:::
+
+You sell premium access with a membership or store plugin. That plugin gives a paying person a WordPress role. SpaceBay Pro watches that role. When someone gets it, they become a member of your premium spaces. When they lose it, they leave those spaces again.
+
+- Premium members join your premium spaces, and can get a premium badge.
+- Members who are not premium see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link.
+- Inside a premium space they can see but have not joined, they see an upgrade notice with the same button.
+- A request to join a premium space from a premium member is approved by itself. A request from anyone else waits for you.
+- Optional: only premium members can start new chats.
+
+**SpaceBay takes 0% of your payments.** SpaceBay never handles money. Your customers pay your store or membership plugin, and that plugin pays you. Your payment provider and your store plugin may charge their own fees. See [Recipes](#recipes).
+
+## How it works
+
+**SpaceBay follows the role your store plugin sets.** It does not know about prices, renewals or cards. If the role is there, the person is premium. If it is gone, they are not.
+
+Grace periods belong to your store plugin. If your plugin keeps the role for a few days after a failed payment, or until the end of a period the member already paid for, SpaceBay keeps the member in the space for that time too. SpaceBay adds no waiting time of its own.
+
+SpaceBay Pro checks a member as soon as their role changes, when they register, when their account status changes and when they log in. It also checks every hour the members who have a premium role and the members it added, and runs a full check of all members once a day. The full check catches plugins that change roles in ways that cannot be seen at once. If a bulk action changes the roles of more than 200 users at once, a sweep picks the change up within a minute instead of at once.
+
+A member also counts as premium if their account has the `spacebay_premium` capability, or if a developer's code says so with the `spacebay_pro_is_premium` filter. These two are picked up by the daily check, or when the member logs in.
+
+## Turn it on
+
+You can look at the result first. Nothing changes for any member until you apply a real run.
+
+1. Set up your payment plugin so that buying a plan gives the buyer a role. Use one of the [recipes](#recipes) below.
+2. Go to **SpaceBay → Settings → Premium members**.
+3. Turn on **Premium members**. Choose the **Premium roles** and the **Premium spaces**, and a **Premium badge** if you want one. Select **Save changes**.
+4. Under **Review changes**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of 200 members. Large sites run in batches by themselves, so you do nothing extra.
+5. Read the list. If it is right, select **Apply**, then **Apply changes**. From then on SpaceBay keeps premium members in sync by itself.
+
+Until you apply the first real run, turning the feature on changes nothing: no seats, no menu link, no upgrade notice. The status block says *Premium members is on but not started yet*. This is on purpose: it lets you check the roles and the spaces first.
+
+The review has three lists: **Added**, **Removed** and **Kept as they are**. Each kept member has a reason, for example *Blocked in this space*, *Left or was removed by staff*, *Space admin or moderator*, *Account is suspended or waiting for approval*, *Has an invite waiting*, *Space is archived* or *Space is no longer premium, so the seat stays*. It also counts the badges to be given and taken back.
+
+The **Status** block shows how many **Premium members** you have, the **Seats given by SpaceBay Pro** and the time of the **Last check**.
+
+SpaceBay shows a warning in these cases:
+
+- **A chosen role is the role every new account gets.** This is usually `subscriber`. Everyone has it, so everyone would count as premium.
+- **A premium space is public.** Premium spaces should be private or secret. A public space is open to everyone, whatever the sync does.
+- **A chosen role no longer exists.** While a role is missing, SpaceBay removes no one, whatever the role.
+
+**Safety stop.** If a run would remove more seats than the higher of 10 and 20% of the seats SpaceBay gave, it removes no one. This protects you if a payment plugin was switched off by mistake. A review run still lists everyone who would be removed, even when the stop holds them back. In the dashboard a message asks *Remove this many seats?* After you check the list, select **Remove them anyway** to go on. This only overrides the safety stop. It never brings back people who left a space or were removed from it. The hourly and daily checks also remove no one while the stop applies, until you run the sync yourself.
+
+**Turning it off and on again.** Turning **Premium members** off removes no one, but everything stops, including the menu link and the upgrade notice. When you turn it on again, nothing happens until you review and apply a new run, as the first time.
+
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| Premium members | Off by default. Turning it on does nothing until you apply the first real run. |
+| Premium roles | One or more WordPress roles. A person with any of them is premium. Only roles that exist on your site can be chosen. |
+| Premium spaces | The spaces premium members join. Archived spaces are not listed. Private or secret spaces are best. |
+| Premium badge | Optional. Only a badge given by hand can be chosen, so free members cannot earn it by activity. SpaceBay takes the badge back only if it gave it. |
+| Upgrade address | Where the upgrade button goes, for example your membership page. It must start with `http://` or `https://`. |
+| Upgrade button text | Up to 60 characters. Empty means *Upgrade*. The button shows to people who are not premium. |
+| Messages | Off by default. When on, only premium members can start new conversations. A member who is not premium can still write in conversations they already have, and can write to staff. Staff are never stopped. This also covers new group chats and adding people to a group. |
+| Also remove from spaces no longer premium | A choice for one review, not a saved setting. See [What SpaceBay does and does not do](#what-spacebay-does-and-does-not-do). |
+
+## Recipes
+
+These recipes are examples. Every plugin has its own screens, so use the plugin's own help for each step. Prices, fees and setting names change, so check the plugin's own site before you choose. The goal is the same each time: **buying a plan gives the buyer a role**, and you choose that role in SpaceBay.
+
+Create a role of your own for this, for example "Premium member". Do not use `subscriber`, because every new member has it.
+
+### Paid Memberships Pro (free) and its Roles add-on
+
+No plugin cost, which suits a small community.
+
+1. Download Paid Memberships Pro and its free **Roles** add-on from [paidmembershipspro.com](https://www.paidmembershipspro.com/) and install both with **Plugins → Add New Plugin → Upload Plugin**. The plugin is not on WordPress.org, so updates come from the same site.
+2. Connect Stripe in the Paid Memberships Pro settings.
+3. Create a membership level with your price and billing period.
+4. With the Roles add-on, link the level to your premium role.
+5. In SpaceBay, choose that role under **Premium roles**.
+
+**Fees.** Paid Memberships Pro may add its own fee on Stripe payments (about 2% when you have no licence) on top of Stripe's fee. Check the current terms on the Paid Memberships Pro pricing page. SpaceBay adds nothing.
+
+**Test the end of a plan.** Do not assume the role goes away when a membership ends. Buy a test plan, cancel one, and let another expire. Check that the role is gone each time.
+
+### SureCart
+
+1. Install SureCart from **Plugins → Add New Plugin** and connect Stripe.
+2. Create a product with a subscription price.
+3. In the product's **Integrations**, give your premium role. In SureCart, decide what happens to the role when a subscription is cancelled.
+4. In SpaceBay, choose that role under **Premium roles**.
+
+**Fees.** SureCart may charge its own fee on top of Stripe's, depending on your plan. Check the current terms on the SureCart pricing page before you choose.
+
+**Test the end of a plan** here as well: cancel one test plan and let another expire, and check that the role is gone.
+
+### WooCommerce Subscriptions
+
+For sites that already run WooCommerce.
+
+1. Install the paid **WooCommerce Subscriptions** extension. WooPayments alone does not handle subscriptions.
+2. Create a subscription product.
+3. In the WooCommerce Subscriptions settings, find the two role settings (at the time of writing they are called **Subscriber Default Role** and **Inactive Subscriber Role**). Set the first to your premium role and the second to a role that is not premium.
+4. In SpaceBay, choose your premium role under **Premium roles**.
+
+### By hand
+
+For a small group where you take payment any way you like, such as a payment link or a bank transfer.
+
+1. Create a premium role.
+2. When someone pays, open **Users** in WordPress and give them that role.
+3. When their time is over, take the role away.
+
+SpaceBay does the rest. There is no end date or reminder in 1.2.0, so keep your own list of who paid until when. A developer can also give an account the `spacebay_premium` capability instead of a role.
+
+## What SpaceBay does and does not do
+
+- **It removes only seats it gave.** SpaceBay remembers which spaces it added a person to. If an admin added the person, or the person joined on their own, they stay when premium ends.
+- **To keep someone out, block them.** A member you blocked in a space is never added back, and the end of premium never removes the block. Removing a member is not enough: a premium member would be added again.
+- **If staff remove a member, or the member leaves, SpaceBay does not add them again** until they join that space again themselves. If such a member asks to join again, the request waits for staff, even when they are premium.
+- **Space admins and moderators keep their seat and role** when they stop being premium. The community managers get one notice when this happens, so they can decide what to do. A member whom staff promote to moderator or admin is no longer treated as a synced seat.
+- **An invite stays an invite.** SpaceBay does not turn it into a seat.
+- **Suspended accounts and accounts waiting for approval are skipped** and synced once they are active.
+- **A space you take off the premium list keeps its members.** SpaceBay only forgets that it added them. To remove them, turn on **Also remove from spaces no longer premium** before you review.
+- **Turning the feature off removes no one.** The only bulk removal is `wp spacebay premium remove-synced --yes`.
+- **Removals are silent.** Members are not told when SpaceBay removes them from a space.
+- **On a multisite network, each site uses its own roles.** A super admin is not premium just for being one.
+- **Export and import.** The premium settings go with an export, and the premium spaces are matched to the spaces that are imported (a space that cannot be matched is dropped from the list). If the file has any premium setting, **Premium members** arrives **turned off** on the new site, because a role with the same name can mean something else there. Check the roles, turn it on and run the review. See [Import and export](/spacebay/pro/import-and-export/).
+
+## Very low prices
+
+Most payment providers add a small fixed amount to every payment, as well as a percentage. On a very low price, such as one dollar a month, that fixed amount can be a large part of what you collect. Work it out with your provider's current fees before you set the price.
+
+SpaceBay takes 0% of your payments, so nothing in this sum comes from SpaceBay.
+
+## WP-CLI
+
+```bash
+wp spacebay premium sync [--dry-run] [--user=<id>] [--force] [--remove-unlisted]
+wp spacebay premium list [--format=csv]
+wp spacebay premium remove-synced --yes
+```
+
+- `sync` does what the dashboard review and apply do. Add `--dry-run` to see the changes only, `--user=<id>` to check one person, and `--remove-unlisted` to also remove seats in spaces that are no longer premium.
+- `--force` runs past the safety stop only. It does not add again members who left a space or were removed by staff, and it does not add a blocked member.
+- A real `sync` is refused until you have applied the first real run from the dashboard. `--dry-run` always works.
+- If the safety stop applies, `sync` removes no one and ends with exit code 2.
+- `list` prints the seats SpaceBay gave (member, space and date).
+- `remove-synced --yes` removes every seat and badge SpaceBay gave, and nothing else. Use it only when you want to end premium for everyone. If **Premium members** is still on, the next hourly check adds premium members again, so switch it off first.
+
+## When Pro is off
+
+When SpaceBay Pro is deactivated or removed, nothing is checked any more. Members who were already added **keep their seats**, even after their payment ends, until Pro runs again. Your settings are kept.
+
+When Pro is active again, and after you update Pro, a full check runs and brings everything up to date. Members whose role is gone then leave the spaces SpaceBay put them in.
+
+If your site's scheduled tasks do not run, the hourly check is late too. You can run `wp spacebay premium sync` yourself at any time.
+
+## Troubleshooting
+
+- **A paying member is not in the space.** Check that they have the role, that the role is chosen in the settings and that you applied a real run. Check that they were not blocked in the space and did not leave it themselves. Then run `wp spacebay premium sync --user=<id> --dry-run` to see what SpaceBay would do.
+- **A member whose plan ended is still in the space.** Your store plugin may allow a grace period, so the role is still there. Or the next check has not run yet. Seats added by staff, and space moderators, are also kept on purpose.
+- **The sync removed no one and showed a safety stop.** It would remove many members at once. Check the role and your payment plugin, then go on if the list is right.
+- **Everyone is premium.** You probably chose `subscriber` or another role that every member has.

@@ -25,7 +25,7 @@ Grace periods belong to your store plugin. If your plugin keeps the role for a f
 
 SpaceBay Pro checks a member as soon as their role changes, when they register, when their account status changes and when they log in. It also checks every hour the members who have a premium role and the members it added, and runs a full check of all members once a day. The full check catches plugins that change roles in ways that cannot be seen at once. If a bulk action changes the roles of more than 200 users at once, a sweep picks the change up within a minute instead of at once.
 
-A member also counts as premium if their account has the `spacebay_premium` capability, or if a developer's code says so with the `spacebay_pro_is_premium` filter. These two are picked up by the daily check, or when the member logs in.
+A member also counts as premium if their account has the `spacebay_premium` capability, or if a developer's code says so with the `spacebay_pro_is_premium` filter. A capability added to the member's own account is acted on at once. The filter, and a capability that comes from a role that is not a premium role, are not seen the moment they change. The daily full check picks them up (up to a day later), as does a manual **Review changes** and **Apply**, or the member's next login. Changes to a role are acted on at once.
 
 ## Turn it on
 
@@ -49,7 +49,7 @@ SpaceBay shows a warning in these cases:
 - **A premium space is public.** Premium spaces should be private or secret. A public space is open to everyone, whatever the sync does.
 - **A chosen role no longer exists.** While a role is missing, SpaceBay removes no one, whatever the role.
 
-**Safety stop.** If a run would remove more seats than the higher of 10 and 20% of the seats SpaceBay gave, it removes no one. This protects you if a payment plugin was switched off by mistake. A review run still lists everyone who would be removed, even when the stop holds them back. In the dashboard a message asks *Remove this many seats?* After you check the list, select **Remove them anyway** to go on. This only overrides the safety stop. It never brings back people who left a space or were removed from it. The hourly and daily checks also remove no one while the stop applies, until you run the sync yourself.
+**Safety stop.** If a run would remove more seats than the higher of 10 and 20% of the seats SpaceBay gave, it removes no one. This protects you if a payment plugin was switched off by mistake. A review run still lists everyone who would be removed, even when the stop holds them back. In the dashboard a message asks *Remove this many seats?* After you check the list, select **Remove them anyway** to go on. This only overrides the safety stop. It never brings back people who left a space or were removed from it. The hourly and daily checks also remove no one while the stop applies, until you run the sync yourself. Site managers get a notice about it (`premium_safety_stop`), at most once a day while the stop holds.
 
 **Turning it off and on again.** Turning **Premium members** off removes no one, but everything stops, including the menu link and the upgrade notice. When you turn it on again, nothing happens until you review and apply a new run, as the first time.
 
@@ -70,7 +70,7 @@ SpaceBay shows a warning in these cases:
 
 These recipes are examples. Every plugin has its own screens, so use the plugin's own help for each step. Prices, fees and setting names change, so check the plugin's own site before you choose. The goal is the same each time: **buying a plan gives the buyer a role**, and you choose that role in SpaceBay.
 
-Create a role of your own for this, for example "Premium member". Do not use `subscriber`, because every new member has it.
+Create a role of your own for this, for example "Premium member" (Paid Memberships Pro makes one for you, see below). Do not use `subscriber`, because every new member has it.
 
 ### Paid Memberships Pro (free) and its Roles add-on
 
@@ -79,8 +79,16 @@ No plugin cost, which suits a small community.
 1. Download Paid Memberships Pro and its free **Roles** add-on from [paidmembershipspro.com](https://www.paidmembershipspro.com/) and install both with **Plugins → Add New Plugin → Upload Plugin**. The plugin is not on WordPress.org, so updates come from the same site.
 2. Connect Stripe in the Paid Memberships Pro settings.
 3. Create a membership level with your price and billing period.
-4. With the Roles add-on, link the level to your premium role.
-5. In SpaceBay, choose that role under **Premium roles**.
+4. Edit the level and tick the Roles add-on option to create a role for it. The add-on creates the role itself. You do not link the level to a role you made. The role is named after the level, for example "Premium".
+5. In SpaceBay, go to **Settings → Premium members** and switch Premium members on. Tick that role under **Premium roles**, pick the spaces, then select **Save changes**, **Review changes**, **Apply** and, in the dialog, **Apply changes**.
+
+This was tested with Paid Memberships Pro 3.2.2 and Roles add-on 1.5.4. What happens next:
+
+- **A purchase** gives the seat at once.
+- **An admin cancel or an expiry** removes the seat at once.
+- **A member who cancels by themselves** keeps the role, and the seat, until the paid period ends.
+- **A failed payment** changes nothing until the payment gateway cancels the membership.
+- **Seats added by hand and blocked members** are never touched.
 
 **Fees.** Paid Memberships Pro may add its own fee on Stripe payments (about 2% when you have no licence) on top of Stripe's fee. Check the current terms on the Paid Memberships Pro pricing page. SpaceBay adds nothing.
 
@@ -119,9 +127,11 @@ SpaceBay does the rest. There is no end date or reminder in 1.2.0, so keep your 
 ## What SpaceBay does and does not do
 
 - **It removes only seats it gave.** SpaceBay remembers which spaces it added a person to. If an admin added the person, or the person joined on their own, they stay when premium ends.
-- **To keep someone out, block them.** A member you blocked in a space is never added back, and the end of premium never removes the block. Removing a member is not enough: a premium member would be added again.
+- **To keep someone out, block them.** A member you blocked in a space is never added back, and the end of premium never removes the block. Removing a member also works: SpaceBay notices the removal and does not add them back. Blocking is still safer, because a removed member who asks to join again while Pro is deactivated can be let back in by the sync.
 - **If staff remove a member, or the member leaves, SpaceBay does not add them again** until they join that space again themselves. If such a member asks to join again, the request waits for staff, even when they are premium.
 - **Space admins and moderators keep their seat and role** when they stop being premium. The community managers get one notice when this happens, so they can decide what to do. A member whom staff promote to moderator or admin is no longer treated as a synced seat.
+- **A space admin can still approve a member who is not premium** into a premium space by hand. This is on purpose.
+- **A logged-in member who is not premium sees no upgrade notice inside a premium space** until SpaceBay 1.4.0 (known gap). Until then, point them to the **Premium** link in the community menu, or to your upgrade page.
 - **An invite stays an invite.** SpaceBay does not turn it into a seat.
 - **Suspended accounts and accounts waiting for approval are skipped** and synced once they are active.
 - **A space you take off the premium list keeps its members.** SpaceBay only forgets that it added them. To remove them, turn on **Also remove from spaces no longer premium** before you review.
@@ -151,6 +161,29 @@ wp spacebay premium remove-synced --yes
 - `list` prints the seats SpaceBay gave (member, space and date).
 - `remove-synced --yes` removes every seat and badge SpaceBay gave, and nothing else. Use it only when you want to end premium for everyone. If **Premium members** is still on, the next hourly check adds premium members again, so switch it off first.
 
+## Hooks
+
+Two filters change how the checks work. Most sites never need them.
+
+| Filter | What it does |
+| --- | --- |
+| `spacebay_pro_premium_sweep_budget` | The seconds one hourly or daily pass works before it hands over to a new scheduled event. Default `20`. It gets one argument, the seconds as a float. |
+| `spacebay_pro_premium_batch_size` | The members one batch handles, in the dashboard, WP-CLI and the scheduled passes. Default: 1000 divided by the number of premium spaces, kept between 10 and 200. It gets two arguments, the size and the number of premium spaces. |
+
+```php
+// Work for 10 seconds per pass on a slow host.
+add_filter( 'spacebay_pro_premium_sweep_budget', function () {
+	return 10;
+} );
+
+// Always use batches of 50 members.
+add_filter( 'spacebay_pro_premium_batch_size', function ( $size, $spaces ) {
+	return 50;
+}, 10, 2 );
+```
+
+The `spacebay_pro_is_premium` filter, described under How it works, gets the current answer and the user ID.
+
 ## When Pro is off
 
 When SpaceBay Pro is deactivated or removed, nothing is checked any more. Members who were already added **keep their seats**, even after their payment ends, until Pro runs again. Your settings are kept.
@@ -164,4 +197,5 @@ If your site's scheduled tasks do not run, the hourly check is late too. You can
 - **A paying member is not in the space.** Check that they have the role, that the role is chosen in the settings and that you applied a real run. Check that they were not blocked in the space and did not leave it themselves. Then run `wp spacebay premium sync --user=<id> --dry-run` to see what SpaceBay would do.
 - **A member whose plan ended is still in the space.** Your store plugin may allow a grace period, so the role is still there. Or the next check has not run yet. Seats added by staff, and space moderators, are also kept on purpose.
 - **The sync removed no one and showed a safety stop.** It would remove many members at once. Check the role and your payment plugin, then go on if the list is right.
+- **Someone the `spacebay_pro_is_premium` filter marks as premium is not in the space yet.** The filter is picked up by the daily full check. Run **Review changes** and **Apply** to do it now.
 - **Everyone is premium.** You probably chose `subscriber` or another role that every member has.

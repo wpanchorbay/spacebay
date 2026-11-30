@@ -74,7 +74,7 @@ SpaceBay shows a warning in these cases:
 
 ## Keep access after the role is removed
 
-Set **Keep access after the role is removed** to a number of days from 0 to 30. The default is 0, so access ends as soon as the role goes.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> Set **Keep access after the role is removed** to a number of days from 0 to 30. The default is 0, so access ends as soon as the role goes.
 
 With days set, a member who loses the role keeps three things for that time: their seats, their badge and the right to start chats (when **Messages** is on). When the days end, the next check removes them as usual, with the safety stop.
 
@@ -86,7 +86,7 @@ A store plugin can change the days for one member with the `spacebay_pro_premium
 
 ## Levels
 
-Levels let different roles open different spaces. The spaces in **Premium spaces** are for every premium member. Under **Extra spaces for each level** you add more spaces to a role, for example Gold.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> Levels let different roles open different spaces. The spaces in **Premium spaces** are for every premium member. Under **Extra spaces for each level** you add more spaces to a role, for example Gold.
 
 1. Go to **SpaceBay → Settings → Premium members**.
 2. Under **Extra spaces for each level**, pick the extra spaces for each premium role.
@@ -109,7 +109,7 @@ A developer can narrow the spaces of one member with the `spacebay_pro_premium_s
 
 ## Give premium by hand
 
-You can give one member premium without a role, for a trial or a thank-you.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> You can give one member premium without a role, for a trial or a thank-you.
 
 1. Go to **SpaceBay → Settings → Premium members** and find **Given by hand**.
 2. Select **Give premium** and pick the member.
@@ -129,7 +129,7 @@ The same screen lists people who sit in a premium space and were not added by Sp
 
 ## Blocked and suspended members
 
-**Blocked in a space.** A premium member you blocked in a space is never added back, and that space is not offered to them in the upgrade prompt. SpaceBay remembers the block.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> **Blocked in a space.** A premium member you blocked in a space is never added back, and that space is not offered to them in the upgrade prompt. SpaceBay remembers the block.
 
 - If you lift it by removing the member, the next check seats them again when their premium covers the space.
 - If you lift it by changing the member's status to active, the seat counts as a seat SpaceBay gave when premium covers the space. When it does not, it counts as a seat your team gave.
@@ -222,7 +222,7 @@ SpaceBay does the rest. A role has no end date or reminder, so keep your own lis
 
 ## Welcome notice
 
-When a run gives a member one or more premium seats, that member gets one in-app notice, for example *You're a premium member now. You joined Premium lounge and Members hub.* It names up to 3 spaces (*You joined A, B and C.*). After 3 it counts the rest (*You joined A, B, C and 2 more spaces.*). It opens the spaces list, or the space when there is only one.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> When a run gives a member one or more premium seats, that member gets one in-app notice, for example *You're a premium member now. You joined Premium lounge and Members hub.* It names up to 3 spaces (*You joined A, B and C.*). After 3 it counts the rest (*You joined A, B, C and 2 more spaces.*). It opens the spaces list, or the space when there is only one.
 
 - **The in-app notice is always shown.** The email that goes with it follows the member's **Spaces** email setting, which is on by default.
 - **It is sent when a member gains premium** through a role change or a purchase.
@@ -238,6 +238,8 @@ add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
 ```
 
 ## Request notice
+
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
 
 :::note[SpaceBay 1.3.x only]
 With SpaceBay 1.4.0 or newer a member who is not premium cannot ask to join a premium space, so no request is made and this notice is never sent. They see **Upgrade to join** instead.
@@ -289,6 +291,8 @@ SpaceBay takes 0% of your payments, so nothing in this sum comes from SpaceBay.
 
 ## WP-CLI
 
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
 ```bash
 wp spacebay premium sync [--dry-run] [--user=<id>] [--force] [--remove-unlisted]
 wp spacebay premium list [--format=csv]
@@ -304,7 +308,7 @@ wp spacebay premium remove-synced --yes
 
 ## Hooks
 
-These filters change how premium members work. Most sites never need them.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> These filters change how premium members work. Most sites never need them.
 
 | Filter | What it does |
 | --- | --- |

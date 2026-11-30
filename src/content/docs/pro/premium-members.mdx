@@ -10,9 +10,9 @@ Premium members <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-
 You sell premium access with a membership or store plugin. That plugin gives a paying person a WordPress role. SpaceBay Pro watches that role. When someone gets it, they become a member of your premium spaces. When they lose it, they leave those spaces again.
 
 - Premium members join your premium spaces, and can get a premium badge.
-- Members who are not premium see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link.
+- Members who are not premium, and visitors who are not logged in, see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link. Visitors see the link only when you set an **Upgrade address**. They also get a **Log in** link that brings them back to this page. Visitors never see secret spaces in the list. A member sees a secret space only if they are in it or were invited to it.
 - Inside a premium space they can see but have not joined, they see an upgrade notice with the same button.
-- A request to join a premium space from a premium member is approved by itself. A request from anyone else waits for you.
+- A request to join a premium space from a premium member is approved by itself. A request from anyone else waits for you. That person gets one notice that the space is for premium members. See [Request notice](#request-notice).
 - Optional: only premium members can start new chats.
 
 **SpaceBay takes 0% of your payments.** SpaceBay never handles money. Your customers pay your store or membership plugin, and that plugin pays you. Your payment provider and your store plugin may charge their own fees. See [Recipes](#recipes).
@@ -33,15 +33,17 @@ You can look at the result first. Nothing changes for any member until you apply
 
 1. Set up your payment plugin so that buying a plan gives the buyer a role. Use one of the [recipes](#recipes) below.
 2. Go to **SpaceBay → Settings → Premium members**.
-3. Turn on **Premium members**. Choose the **Premium roles** and the **Premium spaces**, and a **Premium badge** if you want one. Select **Save changes**.
+3. Turn on **Premium members**. Choose the **Premium roles** and the **Premium spaces**, and a **Premium badge** if you want one. Each role shows how many people have it. Select **Save changes**.
 4. Under **Review changes**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of 200 members. Large sites run in batches by themselves, so you do nothing extra.
-5. Read the list. If it is right, select **Apply**, then **Apply changes**. From then on SpaceBay keeps premium members in sync by itself.
+5. Read the list. If it is right, select **Apply**, then **Apply changes**. If there is nothing to add or remove, the button is off and reads **Nothing to change**. In the dialog you can tick **Tell the added members**. It is off by default, so an Apply is silent. When it is ticked, the people the Apply adds get the [welcome notice](#welcome-notice). From then on SpaceBay keeps premium members in sync by itself.
+
+If you changed a setting and have not saved it, the review button reads **Save and review changes**. It saves first, then starts the review. If the save fails, no review runs.
 
 Until you apply the first real run, turning the feature on changes nothing: no seats, no menu link, no upgrade notice. The status block says *Premium members is on but not started yet*. This is on purpose: it lets you check the roles and the spaces first.
 
 The review has three lists: **Added**, **Removed** and **Kept as they are**. Each kept member has a reason, for example *Blocked in this space*, *Left or was removed by staff*, *Space admin or moderator*, *Account is suspended or waiting for approval*, *Has an invite waiting*, *Space is archived* or *Space is no longer premium, so the seat stays*. It also counts the badges to be given and taken back.
 
-The **Status** block shows how many **Premium members** you have, the **Seats given by SpaceBay Pro** and the time of the **Last check**.
+The **Status** block shows how many **Premium members** you have, the **Seats added for premium** and the time of the **Last check**.
 
 SpaceBay shows a warning in these cases:
 
@@ -60,7 +62,7 @@ SpaceBay shows a warning in these cases:
 | Premium members | Off by default. Turning it on does nothing until you apply the first real run. |
 | Premium roles | One or more WordPress roles. A person with any of them is premium. Only roles that exist on your site can be chosen. |
 | Premium spaces | The spaces premium members join. Archived spaces are not listed. Private or secret spaces are best. |
-| Premium badge | Optional. Only a badge given by hand can be chosen, so free members cannot earn it by activity. SpaceBay takes the badge back only if it gave it. |
+| Premium badge | Optional. A hint reads: pick a badge made for premium members, and create one in Settings > Points and badges. Only a badge given by hand can be chosen, so free members cannot earn it by activity. SpaceBay takes the badge back only if it gave it. |
 | Upgrade address | Where the upgrade button goes, for example your membership page. It must start with `http://` or `https://`. |
 | Upgrade button text | Up to 60 characters. Empty means *Upgrade*. The button shows to people who are not premium. |
 | Messages | Off by default. When on, only premium members can start new conversations. A member who is not premium can still write in conversations they already have, and can write to staff. Staff are never stopped. This also covers new group chats and adding people to a group. |
@@ -81,6 +83,7 @@ No plugin cost, which suits a small community.
 3. Create a membership level with your price and billing period.
 4. Edit the level and tick the Roles add-on option to create a role for it. The add-on creates the role itself. You do not link the level to a role you made. The role is named after the level, for example "Premium".
 5. In SpaceBay, go to **Settings → Premium members** and switch Premium members on. Tick that role under **Premium roles**, pick the spaces, then select **Save changes**, **Review changes**, **Apply** and, in the dialog, **Apply changes**.
+6. Tip: in the level's **Confirmation message**, add a **Go to the community** link to your community address. New buyers then land in the community, where their seats are waiting.
 
 This was tested with Paid Memberships Pro 3.2.2 and Roles add-on 1.5.4. What happens next:
 
@@ -126,11 +129,11 @@ SpaceBay does the rest. There is no end date or reminder in 1.2.0, so keep your 
 
 ## Welcome notice
 
-When a run gives a member one or more premium seats, that member gets one in-app notice, for example *You're a premium member now. You joined Premium lounge and 1 more space.* It opens the spaces list, or the space when there is only one.
+When a run gives a member one or more premium seats, that member gets one in-app notice, for example *You're a premium member now. You joined Premium lounge and Members hub.* It names up to 3 spaces (*You joined A, B and C.*). After 3 it counts the rest (*You joined A, B, C and 2 more spaces.*). It opens the spaces list, or the space when there is only one.
 
 - **The in-app notice is always shown.** The email that goes with it follows the member's **Spaces** email setting, which is on by default.
 - **It is sent when a member gains premium** through a role change or a purchase.
-- **It is not sent** when you run **Review changes** or **Apply**, by the scheduled checks, or by WP-CLI.
+- **It is not sent** when you run **Review changes**, by the scheduled checks, or by WP-CLI. A real **Apply** sends it only when you tick **Tell the added members** in the dialog.
 - **A bulk role change of more than 200 users at once sends no welcome.** The next scheduled check gives those members their seats.
 - **Some seats send nothing:** accounts that are suspended or waiting for approval, seats the member already had, and seats the member got by an approved request.
 
@@ -139,6 +142,21 @@ To turn it off, return `false` from the `spacebay_pro_premium_welcome_notice` fi
 ```php
 // No welcome notice for new premium members.
 add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
+```
+
+## Request notice
+
+When a member who is not premium asks to join a premium space, the request waits for staff. The member gets one in-app notice: *Space name is for premium members. Upgrade to join.* It opens the Premium page.
+
+- **It is sent once for each member and space.**
+- **The email that goes with it** follows the member's **Spaces** email setting.
+- **It is not sent** to premium members, before the first real run, or when no **Upgrade address** is set.
+
+To turn it off, return `false` from the `spacebay_pro_premium_request_notice` filter. It gets three arguments: the send flag, the user ID and the space ID.
+
+```php
+// No notice when a free member asks to join a premium space.
+add_filter( 'spacebay_pro_premium_request_notice', '__return_false' );
 ```
 
 ## What SpaceBay does and does not do
@@ -186,6 +204,7 @@ Three filters change how premium members work. Most sites never need them.
 | --- | --- |
 | `spacebay_pro_premium_sweep_budget` | The seconds one hourly or daily pass works before it hands over to a new scheduled event. Default `20`. A value of 0 or less means the default, and the most it can be is `840` (the pass lock lasts 15 minutes). It gets one argument, the seconds as a float. |
 | `spacebay_pro_premium_welcome_notice` | Return `false` to send no welcome notice. It gets two arguments, the user ID and the list of space IDs. See [Welcome notice](#welcome-notice). |
+| `spacebay_pro_premium_request_notice` | Return `false` to send no notice when a member who is not premium asks to join a premium space. It gets three arguments: the send flag, the user ID and the space ID. See [Request notice](#request-notice). |
 | `spacebay_pro_premium_batch_size` | The members one batch handles, in the dashboard, WP-CLI and the scheduled passes. Default: 1000 divided by the number of premium spaces, kept between 10 and 200. It gets two arguments, the size and the number of premium spaces. |
 
 ```php

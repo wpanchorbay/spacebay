@@ -124,6 +124,23 @@ For a small group where you take payment any way you like, such as a payment lin
 
 SpaceBay does the rest. There is no end date or reminder in 1.2.0, so keep your own list of who paid until when. A developer can also give an account the `spacebay_premium` capability instead of a role.
 
+## Welcome notice
+
+When a run gives a member one or more premium seats, that member gets one in-app notice, for example *You're a premium member now. You joined Premium lounge and 1 more space.* It opens the spaces list, or the space when there is only one.
+
+- **The in-app notice is always shown.** The email that goes with it follows the member's **Spaces** email setting, which is on by default.
+- **It is sent when a member gains premium** through a role change or a purchase.
+- **It is not sent** when you run **Review changes** or **Apply**, by the scheduled checks, or by WP-CLI.
+- **A bulk role change of more than 200 users at once sends no welcome.** The next scheduled check gives those members their seats.
+- **Some seats send nothing:** accounts that are suspended or waiting for approval, seats the member already had, and seats the member got by an approved request.
+
+To turn it off, return `false` from the `spacebay_pro_premium_welcome_notice` filter. It gets two arguments, the user ID and the list of space IDs.
+
+```php
+// No welcome notice for new premium members.
+add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
+```
+
 ## What SpaceBay does and does not do
 
 - **It removes only seats it gave.** SpaceBay remembers which spaces it added a person to. If an admin added the person, or the person joined on their own, they stay when premium ends.
@@ -163,11 +180,12 @@ wp spacebay premium remove-synced --yes
 
 ## Hooks
 
-Two filters change how the checks work. Most sites never need them.
+Three filters change how premium members work. Most sites never need them.
 
 | Filter | What it does |
 | --- | --- |
-| `spacebay_pro_premium_sweep_budget` | The seconds one hourly or daily pass works before it hands over to a new scheduled event. Default `20`. It gets one argument, the seconds as a float. |
+| `spacebay_pro_premium_sweep_budget` | The seconds one hourly or daily pass works before it hands over to a new scheduled event. Default `20`. A value of 0 or less means the default, and the most it can be is `840` (the pass lock lasts 15 minutes). It gets one argument, the seconds as a float. |
+| `spacebay_pro_premium_welcome_notice` | Return `false` to send no welcome notice. It gets two arguments, the user ID and the list of space IDs. See [Welcome notice](#welcome-notice). |
 | `spacebay_pro_premium_batch_size` | The members one batch handles, in the dashboard, WP-CLI and the scheduled passes. Default: 1000 divided by the number of premium spaces, kept between 10 and 200. It gets two arguments, the size and the number of premium spaces. |
 
 ```php

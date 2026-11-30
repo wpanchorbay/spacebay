@@ -11,8 +11,9 @@ You sell premium access with a membership or store plugin. That plugin gives a p
 
 - Premium members join your premium spaces, and can get a premium badge.
 - Members who are not premium, and visitors who are not logged in, see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link. Visitors see the link only when you set an **Upgrade address**. They also get a **Log in** link that brings them back to this page. Visitors never see secret spaces in the list. A member sees a secret space only if they are in it or were invited to it.
-- Inside a premium space they can see but have not joined, they see an upgrade notice with the same button.
+- A free member cannot join a premium space. With SpaceBay 1.4.0 or newer they see an **Upgrade to join** button, a locked view and a **Premium** pill. Older versions keep the old upgrade notice. See [Joining a premium space](#joining-a-premium-space).
 - A request to join a premium space from a premium member is approved by itself. A request from anyone else waits for you. That person gets one notice that the space is for premium members. See [Request notice](#request-notice).
+- Optional: keep access for a few days after the role is removed (grace days), give different roles different spaces (levels), and give premium by hand with an end date.
 - Optional: only premium members can start new chats.
 
 **SpaceBay takes 0% of your payments.** SpaceBay never handles money. Your customers pay your store or membership plugin, and that plugin pays you. Your payment provider and your store plugin may charge their own fees. See [Recipes](#recipes).
@@ -21,7 +22,7 @@ You sell premium access with a membership or store plugin. That plugin gives a p
 
 **SpaceBay follows the role your store plugin sets.** It does not know about prices, renewals or cards. If the role is there, the person is premium. If it is gone, they are not.
 
-Grace periods belong to your store plugin. If your plugin keeps the role for a few days after a failed payment, or until the end of a period the member already paid for, SpaceBay keeps the member in the space for that time too. SpaceBay adds no waiting time of its own.
+Grace periods belong to your store plugin. If your plugin keeps the role for a few days after a failed payment, or until the end of a period the member already paid for, SpaceBay keeps the member in the space for that time too. SpaceBay can also add days of its own. See [Keep access after the role is removed](#keep-access-after-the-role-is-removed).
 
 SpaceBay Pro checks a member as soon as their role changes, when they register, when their account status changes and when they log in. It also checks every hour the members who have a premium role and the members it added, and runs a full check of all members once a day. The full check catches plugins that change roles in ways that cannot be seen at once. If a bulk action changes the roles of more than 200 users at once, a sweep picks the change up within a minute instead of at once.
 
@@ -34,12 +35,12 @@ You can look at the result first. Nothing changes for any member until you apply
 1. Set up your payment plugin so that buying a plan gives the buyer a role. Use one of the [recipes](#recipes) below.
 2. Go to **SpaceBay → Settings → Premium members**.
 3. Turn on **Premium members**. Choose the **Premium roles** and the **Premium spaces**, and a **Premium badge** if you want one. Each role shows how many people have it. Select **Save changes**.
-4. Under **Review changes**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of 200 members. Large sites run in batches by themselves, so you do nothing extra.
+4. Under **Review changes**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of up to 200 members (smaller when you have many premium spaces). Large sites run in batches by themselves, so you do nothing extra.
 5. Read the list. If it is right, select **Apply**, then **Apply changes**. If there is nothing to add or remove, the button is off and reads **Nothing to change**. In the dialog you can tick **Tell the added members**. It is off by default, so an Apply is silent. When it is ticked, the people the Apply adds get the [welcome notice](#welcome-notice). From then on SpaceBay keeps premium members in sync by itself.
 
 If you changed a setting and have not saved it, the review button reads **Save and review changes**. It saves first, then starts the review. If the save fails, no review runs.
 
-Until you apply the first real run, turning the feature on changes nothing: no seats, no menu link, no upgrade notice. The status block says *Premium members is on but not started yet*. This is on purpose: it lets you check the roles and the spaces first.
+Until you apply the first real run, turning the feature on changes nothing: no seats, no menu link, no upgrade notice. The status block says *On, not started: review and apply to begin*. This is on purpose: it lets you check the roles and the spaces first.
 
 The review has three lists: **Added**, **Removed** and **Kept as they are**. Each kept member has a reason, for example *Blocked in this space*, *Left or was removed by staff*, *Space admin or moderator*, *Account is suspended or waiting for approval*, *Has an invite waiting*, *Space is archived* or *Space is no longer premium, so the seat stays*. It also counts the badges to be given and taken back.
 
@@ -61,12 +62,102 @@ SpaceBay shows a warning in these cases:
 | --- | --- |
 | Premium members | Off by default. Turning it on does nothing until you apply the first real run. |
 | Premium roles | One or more WordPress roles. A person with any of them is premium. Only roles that exist on your site can be chosen. |
-| Premium spaces | The spaces premium members join. Archived spaces are not listed. Private or secret spaces are best. |
+| Premium spaces | The spaces every premium member joins. Archived spaces are not listed. Private or secret spaces are best. |
+| Extra spaces for each level | Optional. For each premium role you chose, the spaces that role opens on top of the shared list. See [Levels](#levels). |
+| When a level stops opening a space | **Keep current members** (default) or **Remove them**. It applies when you save changes to the levels. See [Levels](#levels). |
+| Keep access after the role is removed | 0 to 30 days. Default 0: access ends as soon as the role goes. See [Keep access after the role is removed](#keep-access-after-the-role-is-removed). |
 | Premium badge | Optional. A hint reads: pick a badge made for premium members, and create one in Settings > Points and badges. Only a badge given by hand can be chosen, so free members cannot earn it by activity. SpaceBay takes the badge back only if it gave it. |
 | Upgrade address | Where the upgrade button goes, for example your membership page. It must start with `http://` or `https://`. |
 | Upgrade button text | Up to 60 characters. Empty means *Upgrade*. The button shows to people who are not premium. |
 | Messages | Off by default. When on, only premium members can start new conversations. A member who is not premium can still write in conversations they already have, and can write to staff. Staff are never stopped. This also covers new group chats and adding people to a group. |
 | Also remove from spaces no longer premium | A choice for one review, not a saved setting. See [What SpaceBay does and does not do](#what-spacebay-does-and-does-not-do). |
+
+## Keep access after the role is removed
+
+Set **Keep access after the role is removed** to a number of days from 0 to 30. The default is 0, so access ends as soon as the role goes.
+
+With days set, a member who loses the role keeps three things for that time: their seats, their badge and the right to start chats (when **Messages** is on). When the days end, the next check removes them as usual, with the safety stop.
+
+- **Grace days apply** to a lost role or a lower level.
+- **They do not apply** to premium given by hand that is paused, ended or deleted, or to a change you make yourself in the settings. Those go at the next check.
+- **Grace keeps the seats a member has. It does not open new ones.**
+
+A store plugin can change the days for one member with the `spacebay_pro_premium_grace_days` filter, for example to return 0 after a refund. See [Hooks](#hooks).
+
+## Levels
+
+Levels let different roles open different spaces. The spaces in **Premium spaces** are for every premium member. Under **Extra spaces for each level** you add more spaces to a role, for example Gold.
+
+1. Go to **SpaceBay → Settings → Premium members**.
+2. Under **Extra spaces for each level**, pick the extra spaces for each premium role.
+3. Choose what happens when a level stops opening a space (see below), then select **Save changes**.
+
+A member gets the shared list plus the extras of every premium role they have. Extras only add. They never take away a shared space. Only roles you chose under **Premium roles** count.
+
+- A member who moves to a higher level gets the new spaces at once.
+- A member who moves to a lower level loses the spaces the new level does not open, after the grace days if you set any. The safety stop applies.
+- A space that is in no list is not a premium space. Members keep their seats there.
+
+**When a level stops opening a space** is about one case: you edit the levels, and a role no longer opens a space.
+
+- **Keep current members** lets the members who are in it stay. SpaceBay never removes them later.
+- **Remove them** leaves them to the normal review, so you see the list and the safety stop applies.
+
+There are no grace days for a change you make in the settings. The review shows a kept seat of this kind as *A level no longer opens this space, so the seat stays*.
+
+A developer can narrow the spaces of one member with the `spacebay_pro_premium_spaces` filter. See [Hooks](#hooks).
+
+## Give premium by hand
+
+You can give one member premium without a role, for a trial or a thank-you.
+
+1. Go to **SpaceBay → Settings → Premium members** and find **Given by hand**.
+2. Select **Give premium** and pick the member.
+3. Under **Same access as**, choose **Every premium member** (the shared spaces) or one of your premium roles (the shared spaces plus that level's extras).
+4. Add an end date and a note if you like. A note holds up to 120 characters.
+
+A member has one record. It can be active, paused or ended. You can pause it, resume it, change the end date, end it now or delete it.
+
+- **It counts like a role.** The seats, the badge and the chat rule all follow it. If the member also has a premium role, they get both.
+- **Pausing, ending, deleting and an end date that passes** remove access at the next check, with no grace days. The hourly check picks up an end date within an hour.
+- **Resuming** seats the member again at once, without a new welcome notice.
+- **Nothing changes in your store.** A person you give premium by hand is not billed.
+
+### Seats nobody at SpaceBay gave
+
+The same screen lists people who sit in a premium space and were not added by SpaceBay, for example someone a space admin added. You can see and remove them there. On a very large site this list is slow, because the database has to leave out every seat SpaceBay gave.
+
+## Blocked and suspended members
+
+**Blocked in a space.** A premium member you blocked in a space is never added back, and that space is not offered to them in the upgrade prompt. SpaceBay remembers the block.
+
+- If you lift it by removing the member, the next check seats them again when their premium covers the space.
+- If you lift it by changing the member's status to active, the seat counts as a seat SpaceBay gave when premium covers the space. When it does not, it counts as a seat your team gave.
+
+**Suspended accounts.** SpaceBay changes nothing for them, and paying never lifts a suspension. The upgrade prompt is not shown to them. When a suspended member has premium (or is in the grace days), or a suspended account becomes premium, the community managers get one notice per suspension: *Name is suspended and has premium. Their plan keeps charging in your store. Cancel or refund it there if you want.* SpaceBay cannot stop a payment itself.
+
+A store plugin can ask `spacebay_pro_can_buy_premium( $user_id )` before checkout. It is false only for a suspended account.
+
+## Joining a premium space
+
+When **Premium members** is on and you have applied the first real run, a member who is not entitled to a premium space cannot join it. The join is refused with the text *This space is part of premium. Upgrade to join.* (REST code `spacebay_pro_needs_premium`, status 403).
+
+- People who manage the space can still join.
+- An invited person can still accept the invite. So an invite from a space admin lets a free member in.
+- A member whose level opens the space can join, and join again after leaving.
+
+The check works only while Pro runs. When Pro is off, or **Premium members** is off or not yet applied, nobody is refused for lack of premium, and joins work as they do for any other space.
+
+**What a free member sees.** This needs SpaceBay 1.4.0 or newer.
+
+- **Upgrade to join** in the space header and **Upgrade** on the space card.
+- A locked view that shows *Included in Gold* (or *Included in premium*), an upgrade button and *Already paid? Access can take a minute.*
+- A **Premium** pill on premium spaces.
+- On public premium spaces, the notice *Included in Gold: upgrade to post and comment.*
+
+Members who are blocked in the space or suspended see none of this. Secret spaces still look like they do not exist.
+
+With an older SpaceBay, the old notice stays and the join check does not run. The rest of Premium members needs SpaceBay 1.3.0 or newer.
 
 ## Recipes
 
@@ -125,7 +216,7 @@ For a small group where you take payment any way you like, such as a payment lin
 2. When someone pays, open **Users** in WordPress and give them that role.
 3. When their time is over, take the role away.
 
-SpaceBay does the rest. There is no end date or reminder in 1.2.0, so keep your own list of who paid until when. A developer can also give an account the `spacebay_premium` capability instead of a role.
+SpaceBay does the rest. A role has no end date or reminder, so keep your own list of who paid until when. To give someone premium for a fixed time without a role, use [premium given by hand](#give-premium-by-hand). A developer can also give an account the `spacebay_premium` capability instead of a role.
 
 ## Welcome notice
 
@@ -137,7 +228,7 @@ When a run gives a member one or more premium seats, that member gets one in-app
 - **A bulk role change of more than 200 users at once sends no welcome.** The next scheduled check gives those members their seats.
 - **Some seats send nothing:** accounts that are suspended or waiting for approval, seats the member already had, and seats the member got by an approved request.
 
-To turn it off, return `false` from the `spacebay_pro_premium_welcome_notice` filter. It gets two arguments, the user ID and the list of space IDs.
+To turn it off, return `false` from the `spacebay_pro_premium_welcome_notice` filter. After the value, it gets the user ID and the list of space IDs.
 
 ```php
 // No welcome notice for new premium members.
@@ -166,14 +257,23 @@ add_filter( 'spacebay_pro_premium_request_notice', '__return_false' );
 - **If staff remove a member, or the member leaves, SpaceBay does not add them again** until they join that space again themselves. If such a member asks to join again, the request waits for staff, even when they are premium.
 - **Space admins and moderators keep their seat and role** when they stop being premium. The community managers get one notice when this happens, so they can decide what to do. A member whom staff promote to moderator or admin is no longer treated as a synced seat.
 - **A space admin can still approve a member who is not premium** into a premium space by hand. This is on purpose.
-- **A logged-in member who is not premium sees no upgrade notice inside a premium space** until SpaceBay 1.4.0 (known gap). Until then, point them to the **Premium** link in the community menu, or to your upgrade page.
-- **An invite stays an invite.** SpaceBay does not turn it into a seat.
-- **Suspended accounts and accounts waiting for approval are skipped** and synced once they are active.
+- **The full upgrade prompt needs SpaceBay 1.4.0.** With an older SpaceBay, a member who is not premium sees the old notice and the **Premium** link in the community menu. See [Joining a premium space](#joining-a-premium-space).
+- **An invite stays an invite.** SpaceBay does not turn it into a seat. An invite from a space admin lets a free member join a premium space.
+- **Suspended accounts and accounts waiting for approval are skipped** and synced once they are active. See [Blocked and suspended members](#blocked-and-suspended-members).
 - **A space you take off the premium list keeps its members.** SpaceBay only forgets that it added them. To remove them, turn on **Also remove from spaces no longer premium** before you review.
 - **Turning the feature off removes no one.** The only bulk removal is `wp spacebay premium remove-synced --yes`.
 - **Removals are silent.** Members are not told when SpaceBay removes them from a space.
 - **On a multisite network, each site uses its own roles.** A super admin is not premium just for being one.
-- **Export and import.** The premium settings go with an export, and the premium spaces are matched to the spaces that are imported (a space that cannot be matched is dropped from the list). If the file has any premium setting, **Premium members** arrives **turned off** on the new site, because a role with the same name can mean something else there. Check the roles, turn it on and run the review. See [Import and export](/spacebay/pro/import-and-export/).
+- **Export and import.** The premium settings go with an export, including the grace days and the levels. The premium spaces, and the spaces inside each level, are matched to the spaces that are imported (a space that cannot be matched is dropped from the list). Premium given by hand is not exported or imported, and neither is the record of who SpaceBay seated. After an import, give premium by hand again if you need it. If the file has any premium setting, **Premium members** arrives **turned off** on the new site, because a role with the same name can mean something else there. Check the roles, turn it on and run the review. See [Import and export](/spacebay/pro/import-and-export/).
+
+## Known limits
+
+- **A member in the grace days cannot rejoin a space they left.** Grace keeps the seats a member has. It does not open new ones. This is by design.
+- **An invite from a space admin lets a free member in.** The join check does not stop an invited person.
+- **Premium given by hand is not exported.** Give it again on the new site.
+- **The full upgrade prompt and the join check need SpaceBay 1.4.0.** Older versions keep the old notice.
+- **The join check is off** when Pro is off, or when **Premium members** is off or not yet applied.
+- **The list of seats nobody at SpaceBay gave is slow on a very large site.**
 
 ## Very low prices
 
@@ -198,13 +298,15 @@ wp spacebay premium remove-synced --yes
 
 ## Hooks
 
-Three filters change how premium members work. Most sites never need them.
+These filters change how premium members work. Most sites never need them.
 
 | Filter | What it does |
 | --- | --- |
 | `spacebay_pro_premium_sweep_budget` | The seconds one hourly or daily pass works before it hands over to a new scheduled event. Default `20`. A value of 0 or less means the default, and the most it can be is `840` (the pass lock lasts 15 minutes). It gets one argument, the seconds as a float. |
-| `spacebay_pro_premium_welcome_notice` | Return `false` to send no welcome notice. It gets two arguments, the user ID and the list of space IDs. See [Welcome notice](#welcome-notice). |
+| `spacebay_pro_premium_welcome_notice` | Return `false` to send no welcome notice. After the value, it gets the user ID and the list of space IDs. See [Welcome notice](#welcome-notice). |
 | `spacebay_pro_premium_request_notice` | Return `false` to send no notice when a member who is not premium asks to join a premium space. It gets three arguments: the send flag, the user ID and the space ID. See [Request notice](#request-notice). |
+| `spacebay_pro_premium_grace_days` | The grace days for one member. Return `0` to end the grace at once, for example after a refund. See [Keep access after the role is removed](#keep-access-after-the-role-is-removed). |
+| `spacebay_pro_premium_spaces` | Narrow the spaces of one member. See [Levels](#levels). |
 | `spacebay_pro_premium_batch_size` | The members one batch handles, in the dashboard, WP-CLI and the scheduled passes. Default: 1000 divided by the number of premium spaces, kept between 10 and 200. It gets two arguments, the size and the number of premium spaces. |
 
 ```php
@@ -232,7 +334,7 @@ If your site's scheduled tasks do not run, the hourly check is late too. You can
 ## Troubleshooting
 
 - **A paying member is not in the space.** Check that they have the role, that the role is chosen in the settings and that you applied a real run. Check that they were not blocked in the space and did not leave it themselves. Then run `wp spacebay premium sync --user=<id> --dry-run` to see what SpaceBay would do.
-- **A member whose plan ended is still in the space.** Your store plugin may allow a grace period, so the role is still there. Or the next check has not run yet. Seats added by staff, and space moderators, are also kept on purpose.
+- **A member whose plan ended is still in the space.** Your store plugin may allow a grace period, so the role is still there. You may also have set **Keep access after the role is removed**. Or the next check has not run yet. Seats added by staff, and space moderators, are also kept on purpose.
 - **The sync removed no one and showed a safety stop.** It would remove many members at once. Check the role and your payment plugin, then go on if the list is right.
 - **Someone the `spacebay_pro_is_premium` filter marks as premium is not in the space yet.** The filter is picked up by the daily full check. Run **Review changes** and **Apply** to do it now.
 - **Everyone is premium.** You probably chose `subscriber` or another role that every member has.

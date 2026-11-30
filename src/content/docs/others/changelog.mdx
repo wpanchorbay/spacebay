@@ -3,6 +3,33 @@ title: "Changelog"
 description: "Release notes for SpaceBay and SpaceBay Pro."
 ---
 
+## 1.4.0
+
+### SpaceBay 1.4.0
+
+- Developers: the filter `spacebay_can_join_space` lets an add-on refuse a join before anything is saved. It also decides the join button, so the button matches what the server allows. See [Hooks and filters](/spacebay/developers/hooks-and-filters/#who-may-join-a-space).
+- Developers: the portal slots `space.action`, `space.locked` and `space.meta`, and the JavaScript filter `account.notice` for the suspension banner text. See [Extending SpaceBay](/spacebay/developers/extending-spacebay/#space-slots).
+- Developers: the `replace` option of `addSlot()` can be a function, so a slot can be replaced for some spaces only.
+- Developers: `SPACEBAY_EXTENSION_API` is `6`.
+
+### SpaceBay Pro 1.2.0 <span class="sb-badge sb-badge--pro">Pro</span>
+
+- New: **Premium members**. Choose the roles that mean premium and the spaces they join. Members who get the role from your membership or store plugin join those spaces and get an optional badge, and they leave when the role goes. Start with a dry run that shows every change first. SpaceBay takes 0% of your payments. Includes WP-CLI commands (`wp spacebay premium`). See [Premium members](/spacebay/pro/premium-members/).
+- New: a welcome notice. A member who gains premium is told once, in the app, which spaces they joined. The email follows the member's Spaces email setting. Apply is silent unless you tick **Tell the added members**. The welcome names up to 3 spaces.
+- New: visitors who are not logged in see the Premium link and page when an upgrade address is set. On SpaceBay 1.3.x, a member who is not premium and asks to join a premium space gets one notice per space.
+- New: grace days. Keep a member's seats, badge and chat rights for 0 to 30 days after the premium role is removed. The default is 0.
+- New: levels. Give a premium role extra spaces on top of the spaces every premium member gets. Choose whether members keep or lose a space when a level stops opening it.
+- New: premium given by hand. Give a member premium without a role, with an optional end date and a note, and pause, resume or end it later. A list shows seats in premium spaces that SpaceBay did not give. It is not part of an export.
+- New: a join check. A member who is not entitled to a premium space cannot join it. A member invited by a space admin still can. This needs SpaceBay 1.4.0.
+- New: a safety stop notice. When one run would remove too many seats, nothing is removed and site managers are told, at most once a day.
+- Improved: blocked and suspended members. A member you block in a premium space is never added back, and lifting the block seats them again when their premium covers the space. A suspended member is left alone.
+- Improved: the Premium members screen shows how many people have each role, tags every space Private, Secret or Public, shows a busy state while it checks members, saves your changes before a review, and disables Apply when there is nothing to change.
+- Improved: with SpaceBay 1.4.0 or newer, a member who cannot join a premium space gets an **Upgrade to join** button, a locked view, a Premium pill and a clear line on public premium spaces. Older SpaceBay versions keep the old notice and have no join check.
+- Developers: the filters `spacebay_pro_is_premium`, `spacebay_pro_can_buy_premium`, `spacebay_pro_premium_grace_days`, `spacebay_pro_premium_spaces`, `spacebay_pro_premium_welcome_notice`, `spacebay_pro_premium_request_notice`, `spacebay_pro_premium_sweep_budget` and `spacebay_pro_premium_batch_size`, and the function `spacebay_pro_can_buy_premium()`. See [Hooks and filters](/spacebay/developers/hooks-and-filters/).
+- Developers: the REST routes under `spacebay-pro/v1/premium`. See [REST API](/spacebay/developers/rest-api/#premium-members-endpoints-pro-since-pro-120).
+
+SpaceBay Pro 1.2.0 needs SpaceBay 1.3.0 or newer. The full upgrade prompt needs SpaceBay 1.4.0.
+
 ## 1.3.1
 
 ### SpaceBay 1.3.1

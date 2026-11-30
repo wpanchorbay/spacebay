@@ -4,7 +4,7 @@ description: "Put members who pay into your premium spaces automatically, and ta
 ---
 
 :::tip[SpaceBay Pro]
-Premium members <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since 1.2.0</span> is part of SpaceBay Pro 1.2.0 and newer. See [Licence and activation](/spacebay/pro/licence-and-activation/).
+Premium members <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> is part of SpaceBay Pro 1.2.0 and newer. See [Licence and activation](/spacebay/pro/licence-and-activation/).
 :::
 
 You sell premium access with a membership or store plugin. That plugin gives a paying person a WordPress role. SpaceBay Pro watches that role. When someone gets it, they become a member of your premium spaces. When they lose it, they leave those spaces again.
@@ -12,7 +12,7 @@ You sell premium access with a membership or store plugin. That plugin gives a p
 - Premium members join your premium spaces, and can get a premium badge.
 - Members who are not premium, and visitors who are not logged in, see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link. Visitors see the link only when you set an **Upgrade address**. They also get a **Log in** link that brings them back to this page. Visitors never see secret spaces in the list. A member sees a secret space only if they are in it or were invited to it.
 - A free member cannot join a premium space. With SpaceBay 1.4.0 or newer they see an **Upgrade to join** button, a locked view and a **Premium** pill. Older versions keep the old upgrade notice. See [Joining a premium space](#joining-a-premium-space).
-- A request to join a premium space from a premium member is approved by itself. A request from anyone else waits for you. That person gets one notice that the space is for premium members. See [Request notice](#request-notice).
+- A request to join a premium space from a premium member is approved by itself. On SpaceBay 1.3.x, a request from anyone else waits for you and that person gets one notice that the space is for premium members. On SpaceBay 1.4.0 or newer they cannot ask at all and see **Upgrade to join** instead. See [Request notice](#request-notice).
 - Optional: keep access for a few days after the role is removed (grace days), give different roles different spaces (levels), and give premium by hand with an end date.
 - Optional: only premium members can start new chats.
 
@@ -140,6 +140,8 @@ A store plugin can ask `spacebay_pro_can_buy_premium( $user_id )` before checkou
 
 ## Joining a premium space
 
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> <span class="sb-badge sb-badge--since">Needs SpaceBay 1.4.0</span> The join check and the full upgrade prompt below need SpaceBay 1.4.0 or newer, because they use its `spacebay_can_join_space` filter and space slots. With SpaceBay 1.3.x, Pro 1.2.0 still seats and removes members, and a member who is not premium sees the old notice.
+
 When **Premium members** is on and you have applied the first real run, a member who is not entitled to a premium space cannot join it. The join is refused with the text *This space is part of premium. Upgrade to join.* (REST code `spacebay_pro_needs_premium`, status 403).
 
 - People who manage the space can still join.
@@ -236,6 +238,10 @@ add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
 ```
 
 ## Request notice
+
+:::note[SpaceBay 1.3.x only]
+With SpaceBay 1.4.0 or newer a member who is not premium cannot ask to join a premium space, so no request is made and this notice is never sent. They see **Upgrade to join** instead.
+:::
 
 When a member who is not premium asks to join a premium space, the request waits for staff. The member gets one in-app notice: *Space name is for premium members. Upgrade to join.* It opens the Premium page.
 

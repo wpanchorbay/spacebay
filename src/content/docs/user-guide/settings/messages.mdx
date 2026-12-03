@@ -1,6 +1,6 @@
 ---
 title: "Messages settings"
-description: "Turn private messages and group chats on or off, choose who can message whom, and set up calls with Pro."
+description: "Turn private messages and group chats on or off, choose who can message whom, and set up voice messages, files and calls."
 ---
 
 Open **SpaceBay → Settings** and choose the **Messages** section in the left column. Select **Save changes** at the top right when you are done.
@@ -10,7 +10,11 @@ Open **SpaceBay → Settings** and choose the **Messages** section in the left c
 | Private messages | Turns the Messages page on or off. On by default. See [Messages](/spacebay/user-guide/messages/). |
 | Who can message whom | **Members who share a space** (default), **Any member**, or **Only admins and moderators**. Admins and moderators can always message everyone and be messaged. |
 | Allow group chats / Most people in a group | Lets members start named group chats. Up to 20 people by default (3–100). |
-| Calls <span class="sb-badge sb-badge--pro">Pro</span> | **Off** (default), **Voice calls**, or **Voice and video calls**. Needs HTTPS. See [Voice and video calls](/spacebay/pro/voice-and-video-calls/). |
+| Voice messages | Lets members send voice messages. On by default. |
+| Longest voice message | 1 to 15 minutes, 5 by default. |
+| Files in chats | Lets members attach PDF, audio and image files with the paperclip. On by default. |
+| Largest chat file | 1 to 50 MB, 10 by default. The real limit can be lower, because your PHP upload size caps it. |
+| Calls <span class="sb-badge sb-badge--pro">Pro</span> | **Off**, **Voice calls**, **Video calls** (video only) or **Voice and video calls**. Both are on from the start on a new Pro install on an HTTPS site with messages on. Needs HTTPS. Turning calls on makes every open page check for news at least three times as often. See [Voice and video calls](/spacebay/pro/voice-and-video-calls/). |
 | Most people in a call <span class="sb-badge sb-badge--pro">Pro</span> | 2–6, 4 by default. Every person sends sound and video to every other person, so big calls need fast internet. |
 | STUN server <span class="sb-badge sb-badge--pro">Pro</span> | Helps browsers find each other. The default is Google's free public server. |
 | TURN server, username and password <span class="sb-badge sb-badge--pro">Pro</span> | Optional relay for strict office or mobile networks. Members who make a call receive these details. |

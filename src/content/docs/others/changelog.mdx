@@ -7,6 +7,15 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 
 ### SpaceBay 1.4.0
 
+- New: voice messages in chats, with a player that has bars you can click and a speed button. A voice message is sent on its own.
+- New: files in chats. Send a PDF, an audio file or a photo with the paperclip, exactly as it is.
+- New: the image button in a chat makes a photo smaller and removes its hidden details.
+- New: under **Settings → Messages**: Voice messages, Longest voice message, Files in chats and Largest chat file.
+- New: each member can upload about 200 MB a day to chats, counted from midnight UTC. Managers have no limit.
+- New: for developers, `purpose`, `duration` and `peaks` on `POST /media`, the new settings keys, and the filters `spacebay_chat_daily_upload_mb`, `spacebay_media_types` and `spacebay_member_sources`.
+- Fixed: a long title in a dialog stays inside the dialog.
+- Fixed: boxes that scroll inside the admin pages no longer show a dark track.
+
 - Developers: the filter `spacebay_can_join_space` lets an add-on refuse a join before anything is saved. It also decides the join button, so the button matches what the server allows. See [Hooks and filters](/spacebay/developers/hooks-and-filters/#who-may-join-a-space).
 - Developers: the portal slots `space.action`, `space.locked` and `space.meta`, and the JavaScript filter `account.notice` for the suspension banner text. See [Extending SpaceBay](/spacebay/developers/extending-spacebay/#space-slots).
 - Developers: the `replace` option of `addSlot()` can be a function, so a slot can be replaced for some spaces only.
@@ -20,6 +29,13 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 - New: grace days. Keep a member's seats, badge and chat rights for 0 to 30 days after the premium role is removed. The default is 0.
 - New: levels. Give a premium role extra spaces on top of the spaces every premium member gets. Choose whether members keep or lose a space when a level stops opening it.
 - New: premium given by hand. Give a member premium without a role, with an optional end date and a note, and pause, resume or end it later. A list shows seats in premium spaces that SpaceBay did not give. It is not part of an export.
+- New: video calls only, next to voice calls only or both. Voice and video calls are on from the start on a new install on an HTTPS site with messages on.
+- New: a guide to what your server needs for calls.
+- Improved: member shops. A price of 0 shows as Free, a product card says it opens the seller's website, and a product with no photo shows a letter.
+- Improved: a member whose shop is open has a profile even if they joined no space.
+- New: the Premium page shows your status and a card for each space.
+- Fixed: photos in member shops stay private when Pro is turned off.
+- Fixed: the answers to a call and the length of a call stay right when two requests arrive at the same time.
 - New: a join check. A member who is not entitled to a premium space cannot join it. A member invited by a space admin still can. This needs SpaceBay 1.4.0.
 - New: a safety stop notice. When one run would remove too many seats, nothing is removed and site managers are told, at most once a day.
 - Improved: blocked and suspended members. A member you block in a premium space is never added back, and lifting the block seats them again when their premium covers the space. A suspended member is left alone.

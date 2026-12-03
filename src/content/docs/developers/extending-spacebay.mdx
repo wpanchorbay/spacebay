@@ -10,7 +10,7 @@ Add-ons such as SpaceBay Pro can add features to the portal, the admin screens, 
 | `spacebay_settings_schema` | Filter | Add settings. An entry can have a `sanitize` callable that cleans the value. Type `array` takes a list of objects and needs `sanitize`. |
 | `spacebay_settings_response` | Filter | Add what your settings need to the data sent to the settings screen. |
 | `spacebay_table_names` | Filter | Register the short names of your own tables. Add-ons create and remove their tables themselves. |
-| `spacebay_app_config` | Filter | Change the configuration passed to the portal and admin apps. Receives the config and the current user. |
+| `spacebay_app_config` | Filter | Change the configuration passed to the portal and admin apps. Receives the config and the current user. Since 1.4.0 the config holds `messageMedia`: `voice` and `files` (true or false), `voiceMaxSeconds`, `fileMaxMb` and `fileTypes` (a list for a file input). |
 | `spacebay_pulse` | Filter | Add data to the pulse that the apps poll (`/me/pulse`). Receives the data and the member ID. |
 | `spacebay_conversation_messages` | Filter | Change a page of a conversation's messages. |
 | `spacebay_conversation_items` | Filter | Change the list of conversations sent to a member. |

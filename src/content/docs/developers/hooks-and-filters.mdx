@@ -142,6 +142,18 @@ add_filter( 'spacebay_can_join_space', function ( $allowed, $space, $user_id ) {
 
 SpaceBay Pro uses it for [premium spaces](/spacebay/pro/premium-members/#joining-a-premium-space).
 
+## Chat uploads and member sources
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Three filters for add-ons.
+
+| Filter | What it does |
+| --- | --- |
+| `spacebay_chat_daily_upload_mb` | Megabytes a member may upload to chats in one day (midnight to midnight UTC). Default 200; 0 means no limit. Community managers have no limit. Receives the number and the user ID. |
+| `spacebay_media_types` | The object types whose pictures have an owner that is loaded. A picture of any other type is kept private. Receives a list of type names. |
+| `spacebay_member_sources` | Places where an add-on keeps members of its own. Each source is an array with four text keys: `table` (the full name with the prefix), `user_column` (indexed), `status_column` and `status`. Names may only use letters, numbers and underscores. People found there count as members even if they joined no space and wrote nothing. The members list, its search and count, the members file and the member check all use it. |
+
+SpaceBay Pro uses `spacebay_member_sources` so a seller with an open shop has a profile.
+
 For hooks that add features to the portal and admin screens, see [Extending SpaceBay](/spacebay/developers/extending-spacebay/).
 
 ## Community home location

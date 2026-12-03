@@ -88,6 +88,8 @@ With SpaceBay Pro 1.0.0, a full export also holds `pro.profile_fields`, `pro.sho
 
 ## Media
 
+Since 1.4.0, the media of private messages (photos, files and voice messages) is part of an export when messages are in scope. Their `settings` also hold `kind`, `name` (up to 255 characters), `duration_ms`, `peaks` (up to 64 values) and `preview`. `kind` is only a hint when importing.
+
 A media record carries the owner, what it belongs to, the file path inside the archive, the SHA-256 hash, the MIME type, the size and the settings (such as width and height):
 
 ```json

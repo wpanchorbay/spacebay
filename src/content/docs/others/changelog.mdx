@@ -31,6 +31,8 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 - New: premium given by hand. Give a member premium without a role, with an optional end date and a note, and pause, resume or end it later. A list shows seats in premium spaces that SpaceBay did not give. It is not part of an export.
 - New: video calls only, next to voice calls only or both. Voice and video calls are on from the start on a new install on an HTTPS site with messages on.
 - New: a guide to what your server needs for calls.
+- New: sellers in member shops can link their own WooCommerce products. Buyers see the store price and stock and add the product to the store's cart, and your store takes the payment. SpaceBay does not pay sellers or split orders. It needs WooCommerce 8.2 or newer, and a new setting **Sell through WooCommerce** under **Settings → Shops** turns it off. See [Selling store products](/spacebay/pro/member-shops/#selling-store-products).
+- New: for developers, `wc_product_id` and `store` on shop products, the route `GET /shop/store-products` and the filters `spacebay_shop_woocommerce_loaded`, `spacebay_shop_woocommerce_coming_soon`, `spacebay_shop_woocommerce_urls`, `spacebay_shop_woocommerce_type` and `spacebay_shop_woocommerce_data`.
 - Improved: member shops. A price of 0 shows as Free, a product card says it opens the seller's website, and a product with no photo shows a letter.
 - Improved: a member whose shop is open has a profile even if they joined no space.
 - New: the Premium page shows your status and a card for each space.

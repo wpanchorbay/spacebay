@@ -100,8 +100,9 @@ These endpoints exist only while SpaceBay Pro is active. They use the same `/wp-
 | `/members/{id}/badges` | POST | Admins and community moderators. `badge` (key) and `on` (true to give, false to take away). |
 | `/members/{id}/points` | POST | Community managers. `points` (−10,000 to 10,000, not 0) and an optional `note`. |
 | `/shop/products`, `/shop/products/{id}`, `/shop/featured`, `/shop/sellers/{id}` | GET | Anyone who can open the community, while shops are on. Only published products of open shops; sellers and admins also see their pending and rejected products. |
+| `/shop/store-products` | GET | Sellers with an open shop, while selling through WooCommerce is on (since Pro 1.2.0). Lists the published WooCommerce products the caller may link, with `search` and `page`. 60 requests a minute. |
 | `/shop/me`, `/shop/request` | GET, POST | Logged-in members, for their own shop. |
-| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. |
+| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. Since Pro 1.2.0 the body can hold `wc_product_id`, the ID of a WooCommerce product the seller may edit; `0` makes it a link product again. A store product takes its price and its address from the store, and the response has a `store` object. |
 | `/shop/admin/summary`, `/shop/admin/sellers`, `/shop/admin/sellers/{id}`, `/shop/admin/products`, `/shop/admin/products/{id}/review`, `/shop/admin/products/{id}/placement` | GET, POST | Community managers. |
 
 ### Premium members endpoints <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>

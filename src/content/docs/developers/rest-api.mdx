@@ -22,7 +22,10 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/conversations/{id}/messages`, `/conversations/{id}/read` | GET, POST | Members in the conversation. GET takes `before`, `after` and `limit`. |
 | `/conversations/{id}/members`, `/conversations/{id}/members/{user_id}` | POST, DELETE | Group owner adds and removes people; anyone can remove themselves. |
 | `/messages/{id}` | DELETE | The author, or a moderator. |
+| `/messages/{id}/hide` | POST | Members who can see the message. Hides it for the caller only ("Delete for me"). Answers `{ id, hidden: true }`. Since 1.4.0. Each message object has `can_delete`: true for the author and for staff. |
 | `/messages/recipients`, `/me/blocks` | GET, POST | Logged-in members. A member can block up to 500 members (since 1.1.2). With the member directory off, `/messages/recipients` finds only people who share a space or a chat with the caller. |
+| `/me/blocks` (POST fields) | POST | `user_id` and `blocked` (true or false), and since 1.4.0 `level`: `messages` (the default, only messages) or `full` (also profile, posts and comments, both ways). The answer has `blocked`, `block_level` (`full`, `messages` or an empty string) and `can_message`. Blocking again with another level changes the level. Staff cannot be blocked. `GET /members/{id}` also has `blocked` and `block_level` for the caller. |
+| `/conversations/{id}/messages` (read receipts) | GET | The answer has a `read` list of `{ user_id, last_read_id }` for the other members. Since 1.4.0 it leaves out the caller's own entry, anyone who turned read receipts off, and every entry when the caller turned them off. `PATCH /me/profile` takes `hide_receipts` (boolean). |
 | `/admin/stats` | GET | Administrators. |
 | `/spaces` | GET, POST | GET: anyone who can open the community (only spaces they may see). POST: administrators. |
 | `/spaces/{id}`, `/spaces/slug/{slug}` | GET, PATCH, DELETE | GET: people who may see the space. PATCH: space admins. DELETE: administrators. |

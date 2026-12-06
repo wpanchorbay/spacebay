@@ -18,13 +18,51 @@ Members send private messages from **Messages** in the sidebar, where a red numb
 *Messages: conversations on the left, the open chat on the right.*
 
 - **One-to-one and group chats.** Pick one person for a private chat, or several to start a group and give it a name. The person who starts a group can add and remove people; anyone can leave. People added to a group later see only messages from the day they joined. One-to-one chats keep the full history. When the owner leaves, the longest-standing member takes over.
-- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 images. Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. Members can delete their own messages.
-- **Live updates.** An open chat checks for new messages every 3 seconds while the conversation is going, and less often once it has been quiet for a minute (every 6 seconds, then every 15). The unread badge refreshes every 15 seconds while the member is using the community (every 5 seconds when Pro calls are on) and every 30 to 60 seconds when the page is open but nobody is using it. Coming back to the page checks at once. "Seen" appears under your last message once the other person has read it.
+- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 images. Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. See [The message menu](#the-message-menu) for copying, downloading, reporting and deleting.
+- **Live updates.** An open chat checks for new messages every 3 seconds while the conversation is going, and less often once it has been quiet for a minute (every 6 seconds, then every 15). The unread badge refreshes every 15 seconds while the member is using the community (every 5 seconds when Pro calls are on) and every 30 to 60 seconds when the page is open but nobody is using it. Coming back to the page checks at once. See [Read receipts](#read-receipts) for "Seen".
 - **Emails.** If a message is still unread after 15 minutes, the member gets one email for that conversation (not one per message). Members can turn this off under **Account settings → Email notifications**, or mute the conversation (see below).
 - **Muting.** Open a chat and choose the three-dot **Conversation options** button in its header, then **Mute this conversation**. Muting is private to the member who does it and only changes their own view. A muted conversation sends no unread-messages email and its messages are left out of the red unread number in the sidebar. It keeps its place in the list with a small crossed-out bell, and its own unread count still shows next to it. Muting does not stop messages arriving, hide the chat or block the person. To undo it, open the same menu and choose **Turn notifications on**.
-- **Safety.** Members can **block** someone from their profile or the chat menu; neither can then message the other. **Report** under a message sends it to the moderation queue, where moderators can keep or delete it. Moderators only see messages that were reported. Suspended or waiting members cannot send messages.
+- **Safety.** Members can [block](#blocking-a-member) someone, and **report** a message from its menu. A report sends the message to the moderation queue, where moderators can keep or delete it. Moderators only see messages that were reported. Suspended or waiting members cannot send messages.
 
 Since 1.1.0, a member can only start a chat with, or add to a group, people who belong to the community. Replies in a chat that already exists stay open. A member can start 10 chats and reach 30 new people an hour; managers are not limited. The first email to someone who has not yet written in a chat is plain: it has no message text, no chat title and no sender name.
+
+## The message menu
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Every chat message has a three-vertical-dots button beside it. On a computer it shows when you point at the message. On a phone, press and hold the message. The menu has:
+
+- **Copy text.** Copies the words of the message. It is only there when the message has text.
+- **Download.** Shown for a message with a photo, a voice message or a file. With more than one attachment there is one Download item for each, named after the file.
+- **Report.** Only on messages written by other people. It opens the report dialog. See [Moderation and reports](/spacebay/user-guide/moderation/).
+- **Delete for me.** Hides the message for you only, on all your devices. The other people in the chat still see it.
+- **Delete for everyone.** Only on your own messages (community managers and moderators also see it on other people's). SpaceBay asks you to confirm first. The message is removed for everyone and a "Message deleted" note stays in the chat. This cannot be undone.
+
+Photos open in a full-screen viewer when you click them. Photos you have picked but not yet sent, in the tray above the message box, open in the same viewer.
+
+## Read receipts
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> In a one-to-one chat, "Seen" appears next to the time of your latest message once the other person has read it. <span class="sb-badge sb-badge--pro">Pro</span> In a group chat, SpaceBay Pro shows "Seen by 3" under your newest message, counting the people who have read it. It needs SpaceBay 1.4.0 or later.
+
+Each member can turn this off: open the account menu → **Account settings**, clear **Send read receipts** and save. It works both ways:
+
+- Nobody in your chats sees when you have read their messages.
+- You do not see when they read yours.
+- In a group chat with Pro, a member who turned it off is not counted in "Seen by".
+- With Pro, your own voice messages also show "Played" (in a group chat, "Played by N") once someone has listened. It follows the same setting: a member who turned receipts off is not recorded as having played, and sees nothing themselves.
+
+The server leaves the read information out for a member who turned it off, so it is not only hidden on the page. The choice is part of the member's personal data export, and the suggested privacy policy text mentions it. See [Privacy and personal data](/spacebay/user-guide/privacy-and-gdpr/).
+
+## Blocking a member
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Blocking has two levels:
+
+| Level | What it does |
+| --- | --- |
+| **Block messages only** (the default) | Neither of you can message the other. Everything else stays as it is: you still see each other's profiles, posts and comments. |
+| **Block completely** | No messages, and you do not see each other's posts or comments, or find each other in the member directory. The person you blocked can no longer open your profile. |
+
+To block, open the member's profile and choose the block button. A window asks "Block name?" and lets you pick the level, with **Block messages only** selected first. Choose **Block** to confirm. The other person is not told. A member can block up to 500 people, and community managers and moderators cannot be blocked.
+
+On a blocked member's profile the block button is replaced by **Unblock**, which lifts the block at once. You can still open the profile of someone you blocked, so you can always unblock. The three-dot **Conversation options** menu in a one-to-one chat also has Block and Unblock; it always blocks messages only. To block completely, use the profile. To change the level, unblock and block again.
 
 Choose who can message whom and whether group chats are allowed under **Settings → Messages**.
 

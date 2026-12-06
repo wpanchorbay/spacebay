@@ -62,9 +62,20 @@ A private image is shown through a checked address, `your-site-url/?spacebay_med
 - **Images in chats:** only the members of that conversation. Group members see only images in messages sent since they joined.
 - **Images in private spaces:** only people who can read the post.
 - **An upload not yet posted:** only the member who uploaded it.
-- **A reported message:** staff can see its images.
+- **A reported message:** community managers and moderators can open its photos and files only while a report on that message is open. When the report is dismissed, they can no longer open them. <span class="sb-badge sb-badge--since">Since 1.4.0</span>
 
 Logged-out visitors and other members get "Image not found".
+
+### Chat photos, voice messages and files
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Photos, voice messages and files sent in chats are kept in the same private folder and follow the same rules. They are never reachable by their own file address. They open only through the checked address, for the people who may see the message. Staff are no exception: they get in only while a report on the message is open.
+
+When a file is copied into another message, SpaceBay first checks that the person doing it may see the original file. Guessing the number of someone else's chat file does not work.
+
+Your web server must refuse direct addresses in the folder. Two **Tools → Site Health** tests help:
+
+- **SpaceBay chat files are private.** SpaceBay puts a small test file in the private folder, asks for it the way a visitor would, and deletes it. If the file can be opened, the test is **critical**: ask your host to block direct access to the folder, or add the nginx rule below. If the site cannot ask itself, the test is **recommended** and tells you to check by hand: open the address of a chat photo from a private window; it must not open.
+- **SpaceBay chats use HTTPS.** The test is **recommended** while the site address starts with `http://`, because messages, photos, files and the login cookie then cross the network unencrypted.
 
 Only avatars, cover images and images in posts of public, published spaces are normal public files. If a space turns private or is archived, its images move to private storage. They move back if the space opens again.
 

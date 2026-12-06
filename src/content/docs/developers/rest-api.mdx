@@ -18,7 +18,9 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/me/security`, `/me/password` | GET, PUT | Logged-in members. Changing the password needs the current one. |
 | `/me/stats` | GET | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
 | `/me/pulse` | GET | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
-| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group or mutes it. |
+| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. |
+| `/conversations/{id}/info` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
+| `/conversations/{id}/media` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
 | `/conversations/{id}/messages`, `/conversations/{id}/read` | GET, POST | Members in the conversation. GET takes `before`, `after` and `limit`. |
 | `/conversations/{id}/members`, `/conversations/{id}/members/{user_id}` | POST, DELETE | Group owner adds and removes people; anyone can remove themselves. |
 | `/messages/{id}` | DELETE | The author, or a moderator. |
@@ -60,6 +62,44 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/events/{id}/rsvp` | POST | Members of the space. `answer`: going, maybe, not_going, or empty to remove it. |
 | `/events/{id}/attendees` | GET | Readers of the space. `answer`: going or maybe. Paged. |
 | `/search` | GET | Anyone who can open the community. Parameters: `q` (2 to 100 characters), `type` (all, posts, spaces, members), `page`. |
+
+## Chat info panel <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+These routes serve the [chat info panel](/spacebay/user-guide/messages/#chat-info-panel-since-140). All of them need a logged-in member while private messages are on (otherwise 403 `spacebay_messages_off`), and the member must be in the conversation. For anyone else the answer is 404 `spacebay_conversation_not_found`, the same as on the other conversation routes. The answers are sent with `Cache-Control: no-store`.
+
+**`GET /conversations/{id}/info`**
+
+Returns these keys for both kinds of chat: `id`, `type` (`direct` or `group`), `title`, `has_title`, `avatar` (the other person's photo in a direct chat, an empty string in a group), `description` (empty in a direct chat), `created_at`, `created_by` (`id` and `name`; the name is "Former member" when that person is gone), `members_count`, `counts`, `muted`, `blocked`, and `can_edit` (true for the owner and admins of a group).
+
+`counts` holds `media`, `files`, `links` and `voice`. Links are counted in the latest 2,000 text messages. In a group the counts, like the lists below, cover only the time since the caller joined.
+
+A direct chat adds:
+
+- **`member`**: a short brief of the other person, or `null` when they are gone or not an active member. It has `id`, `name`, `slug`, `avatar`, `headline`, `hidden`, `bio`, `website`, `location`, `fields`, `member_since`, `last_active` and `online`. It is cut to what the caller may see on that person's profile, so a hidden profile has an empty bio, website, location and fields. `last_active` and `online` are `null` when the profile is hidden or the person turned off **Show when I am active**. `online` is true when they were active in the last five minutes. When points and badges are on and the profile is not hidden, `achievements` is added with `points`, `level`, `rank` and `badges`.
+- **`in_common`**: up to 20 spaces both people are active in and the caller may see, each with `id`, `title`, `slug`, `icon`, `color` and `icon_image`. It is empty when the profile is hidden.
+
+A group adds `members` (the first 50, each with `id`, `name`, `slug`, `avatar`, `headline`, `role` and `joined_at`), `members_total` and `has_more_members`. The `role` is `owner`, `admin` or `member`.
+
+Add-ons add their own keys with the filter `spacebay_conversation_info`. See [Hooks and filters](/spacebay/developers/hooks-and-filters/).
+
+**`GET /conversations/{id}/media`**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `type` | string | `media` (photos), `files` (PDFs, audio files and photos sent as files), `links` or `voice`. The default is `media`. |
+| `before` | integer | Only messages older than this message ID. The default `0` starts at the newest. |
+| `limit` | integer | 1 to 50. The default is 24. |
+
+The answer has `type`, `items` and `next_before`. Items come newest first. Pass `next_before` as `before` to get the next page; it is `null` on the last page. A page can be empty and still carry a `next_before`: the server reads a limited number of messages per request, so keep going while `next_before` is not `null`. A message with several files is not split between pages, so a page can hold more items than `limit`.
+
+- The items of `media`, `files` and `voice` are media objects: `id`, `url`, `mime`, `mime_type`, `file_size`, `kind` (`image`, `voice`, `audio` or `file`), `name`, `duration`, `peaks`, `preview` and `download_url`. Pictures also have `width` and `height`, and may have `sizes` and `color`. Each item adds `thumb` (a small picture address, or `url` when there is none), `message_id`, `user_id` (who sent it) and `created_at`.
+- The items of `links` have `url` (http or https only), `host`, `message_id`, `user_id` and `created_at`. SpaceBay does not fetch the linked pages. Each request reads at most 2,000 text messages; follow `next_before` for older ones. The links count covers the latest 2,000 text messages.
+
+The lists hold only published messages, so a deleted message and its files are gone. In a group, the caller sees nothing from before they joined. A direct chat shows everything.
+
+**Setting the group description**
+
+Send `description` to `PATCH /conversations/{id}` (up to 500 characters; plain text, tags are removed). It works for groups only and is ignored in a direct chat. Only the owner and admins may set it; anyone else gets 403 `spacebay_rest_forbidden`. Like a rename, it counts toward the limit on group changes. The answer is the conversation, as for the other PATCH changes. The description comes back in `/conversations/{id}/info`.
 
 ## Community home location <span class="sb-badge sb-badge--since">Since 1.3.0</span>
 

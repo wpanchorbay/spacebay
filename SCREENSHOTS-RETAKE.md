@@ -5,7 +5,7 @@ are in `SCREENSHOTS.md`; keep them. The interface is captured from the running
 site and its pixels are never edited or composited. Each desktop capture is then framed: placed in a browser window
 mock-up (with a `yourcommunity.com` address) on the blue-violet gradient, rendered at 2x or more and reduced with an
 exact box average (never LANCZOS), then run through `oxipng`; `pngquant` is kept only when `ssimulacra2` scores it 90
-or more. The framing tools are in `/home/forhad/artifacts/spacebay/docs-shots/src/` (`shoot.mjs`, `build.mjs`,
+or more. The framing tools are in `~/artifacts/spacebay/docs-shots/src/` (`shoot.mjs`, `build.mjs`,
 `frame.css`, `finish.py`). Framed images carry `data-no-border` so the docs add no second border. The phone shots
 (files with `mobile` in the name) are made by `phone.mjs` in the same folder: each is one landscape picture with the
 same screen in light and dark mode, in two phone mock-ups. They are
@@ -14,7 +14,7 @@ optimised with `oxipng` only. Run it with the site named, because its default is
 
 ## Where the tools live
 
-Everything is in `/home/forhad/projects/spacebay-demo/`:
+Everything is in `~/projects/spacebay-demo/`:
 
 - `seed/`: the PHP seed scripts (`boot.php` shared setup, then `seed1.php` to `seed4.php`, plus `fix.php`) and
   `make_posts.py` with `posts.json`. Run each with `wp eval-file`, in order.
@@ -36,7 +36,7 @@ from the Playwright MCP install (see `shots/lib.mjs`).
   file is a dark one.
 - 31 members with English names (the names are fictional; the people in the photos are not those members). Their
   photos are from [Unsplash](https://unsplash.com) under the free Unsplash License; photographers and photo pages are
-  listed in `/home/forhad/artifacts/spacebay/docs-shots/people/SOURCES.md`. The covers, post
+  listed in `~/artifacts/spacebay/docs-shots/people/SOURCES.md`. The covers, post
   images and other illustrations were made by Kolpona.
 - 8 spaces: Announcements, General, Introductions, Showcase, Product Ideas, Events & Meetups, Photography Club
   (private) and Beta Testers (secret).

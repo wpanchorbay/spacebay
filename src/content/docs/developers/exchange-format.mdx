@@ -24,7 +24,7 @@ media/55/<sha256>.jpg
 | `manifest.json` | Required. Describes the file. |
 | `README.txt` | A note for humans. Import never reads it. |
 | `data/<entity>.NNNN.ndjson` | The records of one entity, in numbered parts. A new part starts after 100,000 rows or 64 MB. |
-| `media/<aa>/<sha256>.<ext>` | A media file named by its SHA-256 hash. `<aa>` is the first two characters of the hash. The extension is `jpg`, `png`, `gif` or `webp`. |
+| `media/<aa>/<sha256>.<ext>` | A media file named by its SHA-256 hash. `<aa>` is the first two characters of the hash. The extension is `jpg`, `png`, `gif` or `webp`, and since 1.4.0 also `pdf`, `mp3`, `m4a`, `ogg`, `wav` or `webm` for files of private messages. |
 
 SpaceBay checks a ZIP against an allow-list of names. An unsafe name, a duplicate name or a symlink makes SpaceBay refuse the whole file. An entry that is not on the list is ignored and reported. Encrypted ZIPs, and compression methods other than store and deflate, are refused.
 
@@ -95,6 +95,8 @@ A media record carries the owner, what it belongs to, the file path inside the a
 ```
 
 A media file is at most 32 MB.
+
+Since 1.4.0, voice messages and files in chats are included when private messages are. Their `settings` can also have `kind`, `name`, `duration_ms`, `peaks` and `preview`.
 
 ## Versions and compatibility
 

@@ -55,7 +55,7 @@ For the other actions, administrators are not limited. Change limits with the `s
 
 ## Images and privacy
 
-Uploads are stored in a private folder, `wp-content/uploads/spacebay-private/<random folder>/`. Files get random names. The original file name is never kept. Your web server does not send files from this folder directly.
+Uploads are stored in a private folder, `wp-content/uploads/spacebay-private/<random folder>/`. Files get random names on disk. For post and profile images, and chat photos added with the image button, the original file name is not kept. For files sent in chats with the paperclip, or other files dropped onto a chat, SpaceBay keeps a cleaned-up copy of the name and shows it to the people in the chat. Your web server does not send files from this folder directly.
 
 A private image is shown through a checked address, `your-site-url/?spacebay_media=ID`. SpaceBay sends it only to people who may see it:
 
@@ -87,6 +87,6 @@ location ^~ /wp-content/uploads/spacebay-private/ { internal; }
 
 What SpaceBay does to protect members:
 
-- Photo details such as GPS location and camera are removed from every uploaded image.
+- Photo details such as GPS location and camera are removed from JPG, PNG and WebP photos added to posts, profiles or a chat with the image button. Files sent with the paperclip, other files dropped onto a chat, and voice messages are kept exactly as sent.
 - GIF images keep their animation, so they are checked for hidden code instead, and refused if any is found.
-- Images that are uploaded but never posted are removed after a day. Images are deleted with their post, and with their member.
+- Images that are uploaded but never posted are removed after a day, and chat uploads that are never sent after about six hours. Images are deleted with their post, and with their member.

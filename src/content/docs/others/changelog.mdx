@@ -3,6 +3,80 @@ title: "Changelog"
 description: "Release notes for SpaceBay and SpaceBay Pro."
 ---
 
+## 1.4.0
+
+### SpaceBay 1.4.0
+
+- New: "Message info" in a chat message's "more" menu shows who sent it and when, and for each photo, file or voice message the details that are known: name, type, size, dimensions and length.
+- New: blocking has two levels. "Block messages only" (the default) stops messages both ways. "Block completely" also hides your profiles, posts and comments from each other. A blocked profile shows Unblock. For developers: REST `POST /me/blocks` takes `level`, and its answer and `GET /members/{id}` have `block_level`.
+- Developers: new slot `messages.message.info` (props message, conversation) in "Message info", and a new action `spacebay_conversation_read` (conversation ID, user ID, message ID, previous message ID) when a member's read position moves forward.
+- New: "Seen" under your last message in a one-to-one chat now follows a setting. Under Account, "Send read receipts" turns it off. It goes both ways: if you turn it off, you no longer see when others read your messages, and they do not see when you read theirs. The server leaves the data out, not just the page.
+- Improved: security of chat files. Staff can open a private chat photo or file only while a report on that message is open. Forwarding a file now checks that you may read it. Files left in an earlier private folder are cleaned up too.
+- New: Site Health checks that the private files folder cannot be read directly, and that the site uses HTTPS.
+- Developers: new filter `spacebay_receipts_hidden_default` (hidden, user ID) sets read receipts for members who have not chosen. The user option `spacebay_hide_receipts` is now 1 (off), 0 (on) or not set.
+- Developers: new extension hook `messages.voice.play` runs when a member starts a sound from someone else (receives `{ message, media }`).
+- Developers: extension API version 7. New slot `messages.bubble.receipt` (props message, conversation, reads, seen, lastMine) under every chat message.
+- New: a "more" button beside every chat message (on hover, or a long press on a phone) with Copy text, Report, Delete for me and Delete for everyone. Delete for me hides a message for you only, on all your devices. Delete for everyone is for your own messages and asks you to confirm. For developers: REST `POST /messages/{id}/hide`, and the message object has `can_delete`.
+- New: drag photos and files from your computer onto an open chat to attach them.
+- New: voice messages in chats. Record, pause, listen back and send. The player has bars you can click, a speed button (1x, 1.5x, 1.75x, 2x) and plays one message at a time. A voice message is sent on its own.
+- New: files in chats. Send a PDF, an audio file or a photo with the paperclip. Files are sent exactly as they are, have their type checked by content, not name, and are kept in the private folder. Only people who may see the message can open them.
+- New: the image button in a chat makes a photo smaller (longest side 1,600 pixels) and removes its hidden details, such as the GPS location. GIFs are kept as they are, and the frames of other animated pictures are kept.
+- New: under Settings, Messages: Voice messages, Longest voice message (1 to 15 minutes), Files in chats and Largest chat file (1 to 50 MB; your server limit can be lower).
+- New: each member can upload about 200 MB a day to chats. It starts again at midnight UTC. Community managers have no limit. Change it with the `spacebay_chat_daily_upload_mb` filter; 0 means no limit.
+- Improved: a post’s single photo in an unusual shape looks right. A very tall photo, such as a phone screenshot, shows its top part, cut to a 3:4 shape, with a “Tall photo” label. A very wide panorama is shown whole in a frame at least 200px tall with a “Panorama” label. A tap still opens the whole photo.
+- Improved: the Upcoming events list uses the full width. Each event has a column on the right with how soon it starts, how many are going and the Going, Maybe and Can’t go buttons. On a phone the buttons run across the full row, every button and the space name are easy to tap, and the filters sit behind one Filters button.
+- New: for developers, REST `POST /media` takes `purpose`, `duration` and `peaks`, and the media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. New settings keys `voice_messages`, `chat_files`, `voice_max_minutes` and `chat_file_max_mb`. New filters `spacebay_chat_daily_upload_mb`, `spacebay_media_types` and `spacebay_member_sources`.
+- New: voice messages and files travel in SBX exports and imports when private messages are included.
+- Improved: visitors who click Like, Comment, Save, RSVP or Message now get a prompt to log in or sign up, and return to the same page after logging in. Members who have not joined a space are asked to join it instead.
+- Fixed: a long title in a dialog stays inside the dialog, and its close button is easier to tap.
+- Fixed: boxes that scroll inside the admin pages no longer show a dark track.
+- New: add-ons can decide who may join a space with the `spacebay_can_join_space` filter. The Join button hides when an add-on refuses, and the server refuses too.
+- New: three new places for add-ons on a space: around the Join button, the "Members only" card and the line of space details.
+- Improved: add-ons can change the text of the suspended-account notice, and can replace a part of the page for some spaces only.
+- New: Messenger, the messaging app on its own, full screen, at `/community/messenger`, with no community menus around it. The Messages screen has a button that opens it.
+- New: for developers, the `spacebay_messenger_path` filter serves Messenger at an address you choose, such as `chat` or `team/chat`, or as the home page with `/`. Pages, wp-admin, the REST API and feeds keep working; an address that clashes with the community or a page is ignored.
+- Improved: icon buttons show their name when you point at them, such as "Delete recording" or "Conversation options".
+- Improved: the delete button of a voice recording turns red when you point at it.
+- Improved: you can listen to a voice recording while it is paused, then carry on recording.
+- Improved: on phones the image button of "Create post" sits on the same row as the box, so the bar takes less room.
+- Improved: on a phone the space page header is shorter, with a full-width Join button, and the Events tab no longer repeats the same events in the side column. Tabs, buttons and small links on a space are easier to tap.
+- Fixed: options in menus, such as the conversation menu, now show a background colour when you point at them.
+- Improved: the list of spaces in "Create post" has a thin scroll bar that matches the list.
+- Fixed: the options menu of a chat, the menu of a post and the account menu close when you click outside them. Escape closes the chat menu too.
+- Fixed: the chosen space in "Create post" and the red menu items are easy to read in dark mode.
+- Fixed: signing up and logging in with Google or Facebook now respect plugins that hold new accounts for approval, such as New User Approve. A held member gets no session until that plugin lets them in; the account is still created. To skip this check for sign-up and social login, turn off "Let other plugins approve new logins" under Settings > Login and signup.
+- Developers: extension API version 6. New slots `space.action`, `space.locked` and `space.meta`, a per-use `replace` option on slots, and the JS filter `account.notice`.
+
+### SpaceBay Pro 1.2.0 <span class="sb-badge sb-badge--pro">Pro</span>
+
+- New: "Message info" also shows who read your message and when, and who played your voice message or audio file and when. For messages read before this update it says "Read" without a time. It follows the "Send read receipts" setting both ways. Needs SpaceBay 1.4.0.
+- New: your chat messages show a tick when sent and two blue ticks when read. In a group chat they turn blue once every other member has read the message; they stay grey if someone has read receipts off. Needs SpaceBay 1.4.0.
+- New: "Read receipts on by default", under Settings, Messages, sets receipts for members who have not chosen in their account settings. Needs SpaceBay 1.4.0.
+- New: your own voice messages show "Played" ("Played by N" in group chats) once others have listened. It follows the "Send read receipts" setting both ways: a member who turned it off is not recorded and sees none. Needs SpaceBay 1.4.0.
+- New: in group chats, "Seen by N" shows under your newest message. Members who turned off read receipts are not counted. Needs SpaceBay 1.4.0.
+- Improved: the call screen shows both people with the same avatar size and the name under each avatar, with "(You)" after your own name.
+- New: Messenger address, under Settings, Messages. Open the full-screen messaging app at an address you choose, such as chat or team/chat, or at the root of your site, where it replaces the home page. It checks the address as you type and says why one cannot be used. Needs SpaceBay 1.4.0 or newer.
+- New: sellers in member shops can link their own WooCommerce products (WooCommerce 8.2 or newer). Buyers see the store price and stock and add the product to the store's cart, and your store takes the payment. A new setting, "Sell through WooCommerce", turns it off.
+- Improved: member shops. A price of 0 shows as Free, other prices show as typed. A product card says "Opens the seller's website". A product without a photo shows the first letter of its name. The form says why Save is off. The note that a shop is full sits next to the button.
+- Improved: a member whose shop is open has a profile and is listed as a member even if they joined no space.
+- New: the Premium page. The top says "You're a premium member" or "Join premium". Each space shows a Locked pill, a privacy pill, its member count and its description, and the level that opens it. Managers see "You manage this community, so every space is open to you".
+- Fixed: the answers to a call and the length of a call stay right when two requests arrive at the same time.
+- Fixed: photos in member shops stay private when Pro is turned off.
+- New: allow video calls only, next to voice calls only or both.
+- Improved: voice and video calls are on from the start when you install SpaceBay Pro on a site that uses HTTPS and has messages on. A notice says so and links to the settings. Sites that already have Pro keep their choice.
+- New: Premium members. Choose the roles that mean premium and the spaces they join. Members who get the role from your membership or store plugin join those spaces and get an optional badge, and they leave when the role goes. Start with a dry run that shows every change first. SpaceBay takes 0% of your payments. Includes WP-CLI commands (`wp spacebay premium`).
+- New: a welcome notice. A member who gains premium (a role change or a purchase) is told once, in the app, which spaces they joined. The in-app notice is always shown; the email follows the member's Spaces email setting (on by default). Apply is silent unless you tick "Tell the added members" in its confirm dialog; Review, the scheduled checks and WP-CLI send nothing. The welcome names up to 3 spaces. The filter `spacebay_pro_premium_welcome_notice` turns it off.
+- New: visitors who are not logged in see the Premium link and page when an upgrade address is set, with a Log in link. A member who is not premium and asks to join a premium space gets one notice, "Space is for premium members. Upgrade to join.", once per space; the filter `spacebay_pro_premium_request_notice` turns it off. Tip for Paid Memberships Pro: put a "Go to the community" link in the level's confirmation message.
+- Improved: the Premium members screen shows how many people have each role, tags every space Private, Secret or Public, shows a busy state while it checks members, saves your changes before a review, and disables Apply when there is nothing to change.
+- New: a safety stop notice. When one run would remove too many seats, nothing is removed and site managers are told, at most once a day.
+- New: the filters `spacebay_pro_premium_sweep_budget` and `spacebay_pro_premium_batch_size` tune the hourly and daily checks on large sites.
+- New: grace days. Keep a member's seats, badge and chat rights for 0 to 30 days after the premium role is removed. The default is 0, so nothing changes until you set it. The filter `spacebay_pro_premium_grace_days` lets a store end it at once, for example after a refund.
+- New: levels. Give a premium role extra spaces on top of the spaces every premium member gets. Choose whether members keep or lose a space when a level stops opening it. The filter `spacebay_pro_premium_spaces` can narrow the spaces of one member.
+- New: premium given by hand. Give a member premium without a role, with an optional end date and a note, and pause, resume or end it later. It is not part of an export. A list shows seats in premium spaces that SpaceBay did not give.
+- Improved: blocked and suspended members. A member you block in a premium space is never added back, and lifting the block seats them again when their premium covers the space. A suspended member is left alone, and the managers get one notice when a suspended member has premium. Stores can call `spacebay_pro_can_buy_premium()` before checkout.
+- New: a join check. A member who is not entitled to a premium space cannot join it, and a member invited by a space admin still can. The check is off while Pro is off.
+- Improved: with SpaceBay 1.4.0 or newer, a member who cannot join a premium space gets an "Upgrade to join" button, a locked view, a Premium pill and a clear line on public premium spaces. Older SpaceBay versions keep the old notice and have no join check. The rest of Premium members needs SpaceBay 1.3.0 or newer.
+
 ## 1.3.1
 
 ### SpaceBay 1.3.1

@@ -18,7 +18,7 @@ Members send private messages from **Messages** in the sidebar, where a red numb
 *Messages: conversations on the left, the open chat on the right.*
 
 - **One-to-one and group chats.** Pick one person for a private chat, or several to start a group and give it a name. The person who starts a group can add and remove people; anyone can leave. People added to a group later see only messages from the day they joined. One-to-one chats keep the full history. When the owner leaves, the longest-standing member takes over.
-- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 images. Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. See [The message menu](#the-message-menu) for copying, downloading, reporting and deleting.
+- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 attachments (see [Photos, files and voice messages](#photos-files-and-voice-messages)). Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. See [The message menu](#the-message-menu) for copying, downloading, reporting and deleting.
 - **Live updates.** An open chat checks for new messages every 3 seconds while the conversation is going, and less often once it has been quiet for a minute (every 6 seconds, then every 15). The unread badge refreshes every 15 seconds while the member is using the community (every 5 seconds when Pro calls are on) and every 30 to 60 seconds when the page is open but nobody is using it. Coming back to the page checks at once. See [Read receipts](#read-receipts) for "Seen".
 - **Emails.** If a message is still unread after 15 minutes, the member gets one email for that conversation (not one per message). Members can turn this off under **Account settings → Email notifications**, or mute the conversation (see below).
 - **Muting.** Open a chat and choose the three-dot **Conversation options** button in its header, then **Mute this conversation**. Muting is private to the member who does it and only changes their own view. A muted conversation sends no unread-messages email and its messages are left out of the red unread number in the sidebar. It keeps its place in the list with a small crossed-out bell, and its own unread count still shows next to it. Muting does not stop messages arriving, hide the chat or block the person. To undo it, open the same menu and choose **Turn notifications on**.
@@ -26,12 +26,41 @@ Members send private messages from **Messages** in the sidebar, where a red numb
 
 Since 1.1.0, a member can only start a chat with, or add to a group, people who belong to the community. Replies in a chat that already exists stay open. A member can start 10 chats and reach 30 new people an hour; managers are not limited. The first email to someone who has not yet written in a chat is plain: it has no message text, no chat title and no sender name.
 
+## Photos, files and voice messages
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> A chat message can carry up to 10 attachments.
+
+- **Photos.** The image button makes a photo smaller (longest side 1,600 pixels) and removes its hidden details, such as the GPS location. GIFs are kept as they are, and other animated pictures keep their frames. The **Largest image upload** setting applies (5 MB by default).
+- **Files.** The paperclip sends a PDF, an audio file (MP3, M4A, OGG, WAV or WebM) or a photo (JPG, PNG, GIF or WebP). SpaceBay checks the type from the file's content, not its name. A file is sent exactly as it is, so a photo sent this way can still show where it was taken. The chat says so before you send. The other people see the file's name.
+- **Drag and drop.** Drag photos and files from your computer onto an open chat. Photos are treated as with the image button, and other files as with the paperclip.
+
+### Voice messages
+
+When the message box is empty, a microphone button takes the place of the send button. While recording you can pause, listen to what you have so far and carry on, or stop and listen back before you send. A voice message is sent on its own, without text or other attachments. The player has bars you can click, a speed button (1x, 1.5x, 1.75x, 2x) and plays one message at a time.
+
+Recording needs an HTTPS page and permission to use the microphone. If you leave an unsent recording, your browser keeps it for 3 days.
+
+### Limits
+
+| Limit | Default | Where to change it |
+| --- | --- | --- |
+| Length of a voice message | 5 minutes | **Longest voice message**, 1 to 15 minutes |
+| Size of a file or voice message | 10 MB (your server may allow less) | **Largest chat file**, 1 to 50 MB |
+| Chat uploads per member per day (files, voice messages and chat photos) | 200 MB, starting again at midnight UTC. Community managers have no limit. | The `spacebay_chat_daily_upload_mb` filter; 0 means no limit |
+
+Administrators can turn voice messages and files off under [Settings → Messages](/spacebay/user-guide/settings/messages/). Who can open an attachment is explained in [Security and limits](/spacebay/user-guide/security-and-limits/#images-and-privacy).
+
+## Messenger
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Messenger is the messaging app on its own, full screen, without the community menus. It opens at `/community/messenger` (with your community address in place of `community`), and the Messages screen has an icon button for it, named **Open the Messenger app** when you point at it. With SpaceBay Pro you can give it an [address of its own](/spacebay/user-guide/settings/messages/#messenger-address), such as `/chat`.
+
 ## The message menu
 
 <span class="sb-badge sb-badge--since">Since 1.4.0</span> Every chat message has a three-vertical-dots button beside it. On a computer it shows when you point at the message. On a phone, press and hold the message. The menu has:
 
 - **Copy text.** Copies the words of the message. It is only there when the message has text.
-- **Download.** Shown for a message with a photo, a voice message or a file. With more than one attachment there is one Download item for each, named after the file.
+- **Download.** Shown for a message with a photo, a voice message or a file. With more than one attachment there is one Download item for each, named after the file when it has a name.
+- **Message info.** Shows who sent the message and when. For each photo, file or voice message it also shows what is known about it: name, type, size, dimensions and length. With SpaceBay Pro it also shows [who read it, and when](#who-read-it-and-when).
 - **Report.** Only on messages written by other people. It opens the report dialog. See [Moderation and reports](/spacebay/user-guide/moderation/).
 - **Delete for me.** Hides the message for you only, on all your devices. The other people in the chat still see it.
 - **Delete for everyone.** Only on your own messages (community managers and moderators also see it on other people's). SpaceBay asks you to confirm first. The message is removed for everyone and a "Message deleted" note stays in the chat. This cannot be undone.
@@ -40,16 +69,44 @@ Photos open in a full-screen viewer when you click them. Photos you have picked 
 
 ## Read receipts
 
-<span class="sb-badge sb-badge--since">Since 1.4.0</span> In a one-to-one chat, "Seen" appears next to the time of your latest message once the other person has read it. <span class="sb-badge sb-badge--pro">Pro</span> In a group chat, SpaceBay Pro shows "Seen by 3" under your newest message, counting the people who have read it. It needs SpaceBay 1.4.0 or later.
+In a one-to-one chat, "Seen" appears next to the time of your latest message once the other person has read it.
 
-Each member can turn this off: open the account menu → **Account settings**, clear **Send read receipts** and save. It works both ways:
+### Ticks, "Seen by" and "Played"
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay Pro 1.2.0 and SpaceBay 1.4.0 or newer, your own messages show ticks instead of the word "Seen":
+
+| What you see | One-to-one chat | Group chat |
+| --- | --- | --- |
+| One grey tick | Sent. | Sent. |
+| Two blue ticks | The other person has read it. | Every other member has read it. |
+
+If any member of a group has read receipts off, the ticks in that group stay grey.
+
+Under your newest message in a group chat, "Seen by 3" counts the people who have read it. Members who turned read receipts off are not counted.
+
+Your own voice messages and audio files show "Played" (in a group chat, "Played by 3") once someone else has started playing them. It is not instant: you see it after you load the chat again. Where a group message shows "Played by", it takes the place of "Seen by".
+
+### Who read it, and when
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay Pro 1.2.0 and SpaceBay 1.4.0 or newer, **Message info** also shows reading and listening times:
+
+- **On your own message:** each person who has read it, with the date and time, and who played its voice message or audio file. "No one has read it yet." shows until someone does. In a group, people who joined after the message was sent are not listed.
+- **On someone else's message:** when you read it and when you played it.
+
+Times are kept from this version on. A message that was read earlier says "Read" without a time. Members who turned read receipts off are not listed, and if yours are off you see "Turn on read receipts to see when messages are read."
+
+### Turning read receipts off
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Each member can turn receipts off: open the account menu → **Account settings**, clear **Send read receipts** and save. It works both ways:
 
 - Nobody in your chats sees when you have read their messages.
-- You do not see when they read yours.
-- In a group chat with Pro, a member who turned it off is not counted in "Seen by".
-- With Pro, your own voice messages also show "Played" (in a group chat, "Played by N") once someone has listened. It follows the same setting: a member who turned receipts off is not recorded as having played, and sees nothing themselves.
+- You do not see when they read yours. With Pro, your ticks stay grey.
+- With Pro, your listening is not recorded for "Played", and you see no "Played" yourself.
+- With Pro, the times you read messages are not recorded, and **Message info** shows you no one else's.
 
 The server leaves the read information out for a member who turned it off, so it is not only hidden on the page. The choice is part of the member's personal data export, and the suggested privacy policy text mentions it. See [Privacy and personal data](/spacebay/user-guide/privacy-and-gdpr/).
+
+Receipts are on for members who have not chosen. With Pro, an administrator can [change that default](/spacebay/user-guide/settings/messages/#read-receipts-by-default).
 
 ## Blocking a member
 

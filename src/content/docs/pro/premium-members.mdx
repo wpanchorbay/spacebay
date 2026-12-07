@@ -336,12 +336,12 @@ SpaceBay takes 0% of your payments, so nothing in this sum comes from SpaceBay.
 <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
 
 ```bash
-wp spacebay premium sync [--dry-run] [--user=<id>] [--force] [--remove-unlisted]
+wp spacebay premium sync [--dry-run] [--member=<id>] [--force] [--remove-unlisted]
 wp spacebay premium list [--format=csv]
 wp spacebay premium remove-synced --yes
 ```
 
-- `sync` does what the dashboard review and apply do. Add `--dry-run` to see the changes only, `--user=<id>` to check one person, and `--remove-unlisted` to also remove seats in spaces that are no longer premium.
+- `sync` does what the dashboard review and apply do. Add `--dry-run` to see the changes only, `--member=<id>` (a user ID) to sync one person, and `--remove-unlisted` to also remove seats in spaces that are no longer premium.
 - `--force` runs past the safety stop only. It does not add again members who left a space or were removed by staff, and it does not add a blocked member.
 - A real `sync` is refused until you have applied the first real run from the dashboard. `--dry-run` always works.
 - If the safety stop applies, `sync` removes no one and ends with exit code 2.
@@ -388,7 +388,7 @@ If your site's scheduled tasks do not run, the hourly check is late too. You can
 
 ## Troubleshooting
 
-- **A paying member is not in the space.** Check that they have the role, that the role is chosen in the settings and that you applied a real run. Check that they were not blocked in the space and did not leave it themselves. Then run `wp spacebay premium sync --user=<id> --dry-run` to see what SpaceBay would do.
+- **A paying member is not in the space.** Check that they have the role, that the role is chosen in the settings and that you applied a real run. Check that they were not blocked in the space and did not leave it themselves. Then run `wp spacebay premium sync --member=<id> --dry-run` to see what SpaceBay would do.
 - **A member whose plan ended is still in the space.** Your store plugin may allow a grace period, so the role is still there. You may also have set **Keep access after the role is removed**. Or the next check has not run yet. Seats added by staff, and space moderators, are also kept on purpose.
 - **The sync removed no one and showed a safety stop.** It would remove many members at once. Check the role and your payment plugin, then go on if the list is right.
 - **Someone the `spacebay_pro_is_premium` filter marks as premium is not in the space yet.** The filter is picked up by the daily full check. Run **Review changes** and **Apply** to do it now.

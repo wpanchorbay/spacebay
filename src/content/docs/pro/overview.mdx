@@ -3,7 +3,7 @@ title: "SpaceBay Pro overview"
 description: "What SpaceBay Pro adds to the free plugin, a Free versus Pro table, and what happens without Pro."
 ---
 
-SpaceBay Pro is an optional paid add-on. It adds calls, two-factor login, a signup form builder, custom profile fields, a badge editor, event place limits and reminders, and member shops.
+SpaceBay Pro is an optional paid add-on. It adds calls, two-factor login, a signup form builder, custom profile fields, a badge editor, event place limits and reminders, member shops, and premium members.
 
 SpaceBay is a free plugin on WordPress.org. **SpaceBay Pro** is a paid add-on. Everything not listed as Pro below is in the free plugin, with no limits on members, spaces, posts or events.
 
@@ -13,6 +13,14 @@ SpaceBay is a free plugin on WordPress.org. **SpaceBay Pro** is a paid add-on. E
 | Profiles, member directory, notifications and emails | Yes | Yes |
 | Private messages and group chats | Yes | Yes |
 | Voice and video calls in chats | No | Yes |
+| "Seen" under your last message in a one-to-one chat (with Pro 1.2.0, ticks take its place) | Yes | Ticks |
+| "Seen by N" under your newest message in group chats (needs SpaceBay 1.4.0) | No | Yes |
+| "Played" under your voice messages once they have been listened to (needs SpaceBay 1.4.0) | No | Yes |
+| Sent and read ticks on your messages (needs SpaceBay 1.4.0) | No | Yes |
+| [Who has seen a message, and when](/spacebay/user-guide/messages/#who-has-seen-it-and-when), in **Message info** (needs SpaceBay 1.4.0) | No | Yes |
+| [PDF previews](/spacebay/user-guide/messages/#pdf-previews-pro) of the first page in chats (needs SpaceBay 1.4.0) | No | Yes |
+| Voice messages and files in chats, Messenger (SpaceBay 1.4.0) | Yes | Yes |
+| Read receipts default for the site, own address for Messenger (needs SpaceBay 1.4.0) | No | Yes |
 | Community login, signup and password reset pages, members-only mode, limits on login attempts | Yes | Yes |
 | Signup form with name, email address and password, and an optional “I agree to the terms” tick box | Yes | Yes |
 | Signup form builder (choose fields, required fields and order) | No | Yes |
@@ -25,7 +33,9 @@ SpaceBay is a free plugin on WordPress.org. **SpaceBay Pro** is a paid add-on. E
 | Events with going, maybe and can't go answers, calendar, My events, past events, Add to calendar, notifications for new, changed and cancelled events | Yes | Yes |
 | Event place limits (“places left”, full events) | No | Yes |
 | Event reminders before the start | No | Yes |
-| Member shops: a Shop tab on profiles, products that link to the seller's own store, approval by admins, products in the feed and in spaces, a Shop page | No | Yes |
+| Member shops: a Shop tab on profiles, products that link to the seller's own store or to a product in your WooCommerce store, approval by admins, products in the feed and in spaces, a Shop page | No | Yes |
+| Premium members: people who pay get into your premium spaces by themselves, and leave when they stop (SpaceBay takes 0% of your payments). <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> | No | Yes |
+| [Paid premium plans](/spacebay/pro/premium-members/#sell-plans-with-woocommerce) sold through WooCommerce (needs WooCommerce 8.2 or newer) <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> | No | Yes |
 | Moderation, reports, blocked words, member approval and suspension, community moderators | Yes | Yes |
 | Setup wizard, branding, light and dark mode, privacy tools, REST API, hooks, template overrides, WP-CLI sample content | Yes | Yes |
 
@@ -39,13 +49,16 @@ SpaceBay is a free plugin on WordPress.org. **SpaceBay Pro** is a paid add-on. E
 - [Badge editor](/spacebay/pro/badge-editor/)
 - [Manual badges and points](/spacebay/pro/manual-badges-and-points/)
 - [Event place limits and reminders](/spacebay/pro/event-limits-and-reminders/)
+- [Premium members](/spacebay/pro/premium-members/)
 - [Import and export](/spacebay/pro/import-and-export/)
 - [Licence and activation](/spacebay/pro/licence-and-activation/)
 
 ## Versions
 
-SpaceBay Pro needs the free SpaceBay plugin. Pro 1.0.0 needs SpaceBay 1.3.0 or newer. See [Licence and activation](/spacebay/pro/licence-and-activation/).
+SpaceBay Pro needs the free SpaceBay plugin. Pro 1.2.0 needs SpaceBay 1.4.0 or newer. See [Licence and activation](/spacebay/pro/licence-and-activation/).
 
 ## Without Pro
+
+Administrators see previews of several Pro features in SpaceBay Free, such as the call buttons in a chat. Members and visitors never see them. Turn the previews off with [Show Pro feature previews](/spacebay/user-guide/settings/general/#administrators).
 
 When Pro is switched off or removed, the settings and data of its features are kept. Until Pro is active again these features are off: members log in with their password only, chats have no call buttons and the signup form shows the standard fields. Activate Pro and they come back as they were.

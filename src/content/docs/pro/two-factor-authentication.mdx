@@ -11,18 +11,18 @@ With two-factor authentication a password alone is not enough to log in. After t
 | Optional | Each member can turn it on under **Account settings → Password and security**. With **Require it for admins and moderators**, those accounts always need a code. |
 | Required for everyone | Every member needs a code at each login. |
 
-Members can get their code in two ways. You choose which ones are on offer:
+Members can get their code in two ways. Choose under **How members get their code**: **Authenticator app or email**, **Authenticator app only** or **Email only**.
 
 - **Authenticator app.** The member scans a QR code once with an app such as Google Authenticator, Microsoft Authenticator or Authy (or types the key shown next to it). The app then shows a new code every 30 seconds. This is the safest way and needs no email.
 - **Code by email.** A code is sent to the member's email address at each login. It works for 10 minutes. A new code can be requested after 30 seconds.
 
-<img src="/spacebay/assets/screenshots/account-security.png" alt="Account settings, Password and security: setting up an authenticator app with a QR code and a key" width="1440" height="900" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/account-security.png" alt="Account settings, Password and security: setting up an authenticator app with a QR code and a key" width="1656" height="1632" data-lightbox="true" data-no-border />
 
 *A member sets up an authenticator app.*
 
 - **Backup codes.** When a member turns two-factor authentication on, they get 10 backup codes to copy or download. Each works once at login, for example when their phone is lost. They can create new codes at any time.
 - **Required members without an app.** When email codes are on offer, they get a code by email until they set up an app. With *Authenticator app only*, they see a “Protect your account” page (`/community/secure-account`) and must set up the app before they can use the community.
-- **Changes need the password.** Turning it on or off and creating new backup codes ask for the current password. Turning it on logs out the member's other devices.
+- **Changes need the password.** Turning it on or off and creating new backup codes ask for the current password. Turning it on logs out the member's other devices. With **Ask for a code when members change their setup** on (off by default), turning it off and creating new backup codes also need a current code.
 - **The WordPress login page is protected too.** A member with two-factor authentication who logs in on `wp-login.php` (or on a form of another plugin that uses the WordPress login) is sent to the code step before they are logged in. Password logins over XML-RPC are refused for these accounts; application passwords keep working for apps.
 
 ## When someone is locked out

@@ -1,29 +1,30 @@
 ---
 title: "Feed and posts"
-description: "How the home feed works, writing posts with images, topics and mentions, formatting, link previews, comments, likes, saved posts, topics and hashtags."
+description: "How the home feed works, writing posts with images, photo sizes and shapes, topics and mentions, formatting, link previews, comments, likes, saved posts, topics and hashtags."
 ---
 
 Members post in the spaces they belong to. The **Home** feed shows posts from every space the member can read, newest first; **Recent activity** puts posts with new comments first. Each space has its own feed on its **Posts** tab, where pinned posts stay at the top.
 
-<img src="/spacebay/assets/screenshots/feed-post.png" alt="The home feed with the post box and a post with two images" width="1440" height="900" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/feed-post.png" alt="The home feed with the post box and a post with two images" width="1656" height="1560" data-lightbox="true" data-no-border />
 
 *The home feed.*
 
 ## Writing a post
 
 - Click the post box. It opens a window (full screen on a phone) where you write and press **Post**. <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>Enter</kbd> also posts.
-- Choose the space in the list at the bottom left of the window. The list opens above its button and works with the arrow keys, <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>Enter</kbd> and <kbd>Esc</kbd>. When you start from a space, the window says **Posting in** that space and shows no list. <span class="sb-badge sb-badge--since">Since 1.1.0</span>
+- Choose the space in the list beside your name at the top of the window. It works with the arrow keys, <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>Enter</kbd> and <kbd>Esc</kbd>. SpaceBay picks one for you when it can: the space you used last, otherwise General, or the only space you can post in. When you start from a space, the window says **Posting in** that space and shows no list. <span class="sb-badge sb-badge--since">Since 1.1.0</span>
 - The **Title (optional)** field is at the top. Fill it in to give the post a heading, or leave it empty.
 - A counter appears once you are close to the limit and shows how many characters you are over. When **Post** is off, a short note says why.
 - **Save draft** keeps an unfinished post in this browser. There is one draft per member, with the text, title, space and topics but not the images. It comes back when you open the window again (**Draft restored**, with **Discard draft** if you do not want it), and it is cleared when you post or log out. The post box shows **Continue your draft…** while a draft waits. <span class="sb-badge sb-badge--since">Since 1.1.0</span>
 - If you close the window with text in it, you are asked what to do: **Save draft**, or discard it. <span class="sb-badge sb-badge--since">Since 1.1.0</span>
 - The image button under **Add to your post** adds up to 10 JPG, PNG, GIF or WebP images. Large photos are resized and their hidden data, such as GPS location, is removed.
-- **Add topics** lets you choose up to three topics.
+- **Add topics**, beside the space list, opens a checklist where you tick up to three topics. The button then shows the topic, or how many you chose. <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+- **Bigger box** makes the writing area taller, and **Smaller box** puts it back. <span class="sb-badge sb-badge--since">Since 1.4.0</span>
 - When an admin turns on [Photo posts only](/spacebay/user-guide/settings/general/#posts-and-uploads), every new post needs at least one image and the text becomes an optional caption. <span class="sb-badge sb-badge--since">Since 1.1.0</span>
 - Type `@` and a name to mention a member. Only people who belong to the community can be mentioned; any other name stays plain text (since 1.1.0).
 - A post with only text, no title, images or link, and no longer than the short-post limit is shown in larger type. Admins can change this under [Posts and uploads](/spacebay/user-guide/settings/general/#posts-and-uploads).
 
-<img src="/spacebay/assets/screenshots/composer.png" alt="The post box with a title, text with a mention, two images, topics and a space picker" width="1440" height="900" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/composer.png" alt="The post box with a title, text with a mention, two images, topics and a space picker" width="1656" height="1560" data-lightbox="true" data-no-border />
 
 *The post box with images, topics and a mention.*
 
@@ -46,6 +47,41 @@ Members post in the spaces they belong to. The **Home** feed shows posts from ev
 <figcaption>Video (21 s): writing a post with a photo and a topic.</figcaption>
 </figure>
 
+## Photo sizes and shapes
+
+SpaceBay shows any photo, so members don't need to resize anything first. A shape such as 3:2 means width to height: a 3:2 photo is 3 units wide for every 2 units tall. These sizes look best:
+
+| Photo | Best size | Shape |
+|---|---|---|
+| Landscape | 2048 × 1365 pixels | 3:2 (4:3 and 16:9 work too) |
+| Square | 2048 × 2048 pixels | 1:1 |
+| Portrait | 1536 × 2048 pixels | 3:4 (4:5 works too) |
+
+- **Size:** a photo at least 1440 pixels wide stays sharp on high-resolution screens. Larger photos are made smaller, to 2048 pixels on the longest side, so a bigger file adds nothing. Uploads can be up to 8000 pixels on the longest side and up to the **Largest image upload (MB)** setting (5 MB unless an admin changes it, see [Posts and uploads](/spacebay/user-guide/settings/general/#posts-and-uploads)). Your server's own upload limit can make this lower.
+- **Phone photos:** the usual 3:4 or 4:3 photos from a phone camera are shown whole, with nothing cut off.
+
+### How a single photo is shown <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+A post with one photo shows it at the full width of the post, up to 520 pixels tall (less on a short screen). A photo that does not fill that frame, such as a portrait photo on a computer screen, is shown whole with a soft, blurred copy of itself filling the sides, so there are no empty bars. A small photo is not stretched bigger than it is, except a very tall one, which fills its frame.
+
+| The photo's shape | How it is shown |
+|---|---|
+| Between 3:4 (portrait) and 1.91:1 (wide landscape) | The whole photo, with nothing cut off. |
+| Taller than 3:4, such as a phone screenshot or a 9:16 story | The top part of the photo, cut to a 3:4 shape, with a **Tall photo** label. |
+| Wider than 1.91:1, such as a panorama | The whole photo, in a frame at least 200 pixels tall, with a **Panorama** label. |
+
+Click or tap a photo to open it full screen and see the whole of it.
+
+### How several photos are shown
+
+Two to four photos are shown together in a grid. The grid crops each photo to fill its tile, and opening a photo full screen shows it whole.
+
+- **Two photos:** two landscape photos (clearly wider than tall) are stacked; any other pair sits side by side.
+- **Three photos:** if the first is landscape, it goes on top with the other two below it; otherwise it takes the left side with the other two on the right.
+- **Four or more:** a 2 × 2 grid. With more than four, the last tile shows how many more there are, such as **+3**.
+
+Put your most important photo first, since it gets the biggest tile, and keep faces and text away from the edges.
+
 ## Link previews and videos
 
 YouTube and Vimeo links show a video player. Nothing is loaded from YouTube or Vimeo until someone presses play. Other links show a preview card with the page title, description and image when **Show link previews** is on in Settings. To build the card, your site requests the linked page once and stores the result for a day. Turn the setting off if you do not want your site to contact linked websites.
@@ -54,15 +90,34 @@ YouTube and Vimeo links show a video player. Nothing is loaded from YouTube or V
 
 Active members of a space can post. In a space's details, **Who can start posts** can be set to **Only space admins and moderators**, which suits announcement spaces; members can still like and comment. Authors can edit and delete their own posts. Space admins, moderators and WordPress administrators can edit, delete and pin any post in the space.
 
-<img src="/spacebay/assets/screenshots/space-feed.png" alt="A space feed with a pinned post and a post with an illustration" width="1440" height="2003" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/space-feed.png" alt="A space feed with a pinned post and a post with photos" width="1656" height="2982" data-lightbox="true" data-no-border />
 
 *A space feed with a pinned post.*
+
+## What you can do with a post <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+- **See more** opens a long post in the feed, and **See less** folds it again. The post's own page always shows the whole text.
+- Topics show under the title. Select one to filter the home feed.
+- **Share**, under the post, opens your device's share window. Where there is none, it copies the link. **Copy link** is also in the **Post options** menu (the three dots).
+- **Save** is the bookmark icon at the top of the post.
+- **Hide post** is the close icon at the top of a post in a feed. The card then says **Post hidden**, with **Snooze (space name) for 30 days**, **Report post** (when you may report it) and **Unhide post**.
+- **Snooze** keeps that space's posts out of your combined feeds for 30 days. The space's own page still shows them. **Undo** brings them back.
+
+Hidden posts and snoozed spaces are remembered in that browser only, not on the member's account. Another device still shows them.
+
+<img src="/spacebay/assets/screenshots/post-menu.png" alt="The options menu of a post" width="1656" height="1632" data-lightbox="true" data-no-border />
+
+*The menu of a post.*
+
+<img src="/spacebay/assets/screenshots/post-hidden.png" alt="A post a member has hidden, shown as a short card" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*A hidden post.*
 
 ## Comments, likes and saved posts
 
 Members of a space comment on its posts and reply to comments. Replies nest up to 5 levels deep, with a top-level comment counting as level 1. A reply to a comment on the last level is saved beside that comment, as a reply to the same parent, instead of below it. Developers can change the limit with the `spacebay_comment_max_depth` filter. Members can like posts and comments, and **Save** any post they can read; saved posts appear on the **Saved** page, which only they can see.
 
-<img src="/spacebay/assets/screenshots/comments.png" alt="A post with a comment and nested replies, each reply indented under the comment it answers" width="1440" height="900" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/comments.png" alt="A post with a comment and nested replies, each reply indented under the comment it answers" width="1656" height="1692" data-lightbox="true" data-no-border />
 
 *Comments and nested replies.*
 
@@ -84,10 +139,10 @@ To slow down spam, a member can publish 5 posts and 20 comments per minute. Word
 
 Create topics such as Questions, Ideas or Events in **SpaceBay → Topics**. Members add up to three topics to a post, and everyone can filter the home feed by topic. Hashtags are created automatically from `#words` in posts; clicking one shows every post with that hashtag.
 
-<img src="/spacebay/assets/screenshots/admin-topics.png" alt="The Topics screen in the admin" width="1440" height="900" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/admin-topics.png" alt="The Topics screen in the admin" width="1770" height="1170" data-lightbox="true" data-no-border />
 
 *SpaceBay → Topics.*
 
-<img src="/spacebay/assets/screenshots/mobile-feed-dark.png" alt="The feed on a phone in dark mode" width="390" height="844" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/mobile-feed-dark.png" alt="The feed on two phones, in light and dark mode" width="1240" height="1096" data-lightbox="true" data-no-border />
 
 *The feed on a phone, in dark mode.*

@@ -1,20 +1,44 @@
 ---
 title: "Messages settings"
-description: "Turn private messages and group chats on or off, choose who can message whom, and set up calls with Pro."
+description: "Turn private messages and group chats on or off, choose who can message whom, and set up voice messages, files and calls."
 ---
 
 Open **SpaceBay → Settings** and choose the **Messages** section in the left column. Select **Save changes** at the top right when you are done.
+
+<img src="/spacebay/assets/screenshots/settings-messages-pro.png" alt="The Messages settings with SpaceBay Pro active" width="1770" height="1932" data-lightbox="true" data-no-border />
+
+*The top of the Messages section, with SpaceBay Pro active.*
 
 | Setting | What it does |
 | --- | --- |
 | Private messages | Turns the Messages page on or off. On by default. See [Messages](/spacebay/user-guide/messages/). |
 | Who can message whom | **Members who share a space** (default), **Any member**, or **Only admins and moderators**. Admins and moderators can always message everyone and be messaged. |
 | Allow group chats / Most people in a group | Lets members start named group chats. Up to 20 people by default (3–100). |
-| Calls <span class="sb-badge sb-badge--pro">Pro</span> | **Off** (default), **Voice calls**, or **Voice and video calls**. Needs HTTPS. See [Voice and video calls](/spacebay/pro/voice-and-video-calls/). |
+| Voice messages | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Lets members record voice messages in chats. On by default. Needs HTTPS. |
+| Longest voice message | 1 to 15 minutes, 5 by default. A recording stops by itself at this length. Shown while voice messages are on. |
+| Files in chats | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Lets members send PDFs, audio files and photos with the paperclip button. On by default. |
+| Largest chat file | 1 to 50 MB, 10 by default. The real limit can be lower, because your PHP upload size caps it. Shown while files are on. |
+| Read receipts on by default <span class="sb-badge sb-badge--pro">Pro</span> | Applies to members who have not chosen. On by default. See [below](#read-receipts-by-default). |
+| Messenger address <span class="sb-badge sb-badge--pro">Pro</span> | Where the full-screen messaging app opens. See [below](#messenger-address). |
+| Calls <span class="sb-badge sb-badge--pro">Pro</span> | **Off**, **Voice calls**, **Video calls** or **Voice and video calls**. Needs HTTPS. The default is **Off**, but when you install Pro 1.2.0 on a site that uses HTTPS and has messages on, calls start as **Voice and video calls** and a notice says so. Sites that already had Pro keep their choice. Turning calls on makes the community check for news about three times as often or more. See [Voice and video calls](/spacebay/pro/voice-and-video-calls/). |
 | Most people in a call <span class="sb-badge sb-badge--pro">Pro</span> | 2–6, 4 by default. Every person sends sound and video to every other person, so big calls need fast internet. |
 | STUN server <span class="sb-badge sb-badge--pro">Pro</span> | Helps browsers find each other. The default is Google's free public server. |
 | TURN server, username and password <span class="sb-badge sb-badge--pro">Pro</span> | Optional relay for strict office or mobile networks. Members who make a call receive these details. |
 
-<img src="/spacebay/assets/screenshots/messages-settings.png" alt="The Messages settings with the call settings of SpaceBay Pro" width="1206" height="1408" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/messages-settings.png" alt="The Messages settings with the call settings of SpaceBay Pro" width="1175" height="1496" data-lightbox="true" data-no-border />
 
 *Settings → Messages, with SpaceBay Pro active.*
+
+## Read receipts by default
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay 1.4.0 or newer, **Read receipts on by default** decides what happens for members who have not chosen in their account settings. Turn it off and those members send no receipts and see none. Each member can still turn their own receipts on or off. See [Read receipts](/spacebay/user-guide/messages/#read-receipts).
+
+## Messenger address
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay 1.4.0 or newer, type an address for [Messenger](/spacebay/user-guide/messages/#messenger), such as `chat` or `team/chat`. Leave the box empty to keep it on its community page. SpaceBay checks the address as you type and says why one cannot be used:
+
+- Your site needs pretty permalinks.
+- Use lower-case letters, numbers and dashes, in one to four parts.
+- The address cannot be the community address or inside it, or an address that WordPress, the community or a page or post already uses.
+
+Type `/` to open Messenger at the root of your site. It then replaces your home page for everyone: visitors who are not logged in go to the login page, and conversations open at `/c/` followed by a number. Your pages, posts, wp-admin and the login page keep working. You cannot use `/` when the community already opens at the home address.

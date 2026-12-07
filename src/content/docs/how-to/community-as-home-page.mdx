@@ -1,0 +1,36 @@
+---
+title: "Make the community your home page"
+description: "Open SpaceBay at the home address of your site, and check that nothing else broke."
+---
+
+**Goal:** visitors who open your site address see the community.
+
+## What you need
+
+- A site that is mainly a community, or a subdomain for it. The community replaces your home page.
+- A few minutes to check your other pages afterwards.
+
+## Steps
+
+1. Read [Which one should I choose?](/spacebay/user-guide/community-home-location/#which-one-should-i-choose).
+2. Open **SpaceBay → Settings → General**.
+3. Under **Community home location**, select **At the home address**.
+4. Select **Save changes**.
+5. If you use a page cache or CDN, purge it.
+6. If you use Google or Facebook login, update the callback address in those apps.
+
+## Check that it worked
+
+- Open your site address in a private window. The community shows.
+- Open one of your WordPress pages and `wp-admin`. Both still work.
+- Open **Tools → Site Health** and look for address clashes reported by SpaceBay.
+
+## Common problems
+
+- **A page opens the community instead.** Its address is one the community uses, such as `/members/` or `/events/`. Rename the page.
+- **Logged-out visitors see the old home page.** A cache holds it. Exclude `/` and the community addresses, then clear the cache.
+- **You want the old home page back.** Choose **At a page address** and save.
+
+## Read more
+
+[Community home location](/spacebay/user-guide/community-home-location/) and [Troubleshooting](/spacebay/others/troubleshooting/#my-home-page-disappeared-or-a-page-does-not-open-after-choosing-at-the-home-address).

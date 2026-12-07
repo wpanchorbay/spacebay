@@ -1,0 +1,42 @@
+---
+title: "Sell premium access with a membership plugin"
+description: "Your membership plugin gives a paying person a role, and SpaceBay Pro adds that person to your premium spaces."
+---
+
+:::tip[SpaceBay Pro]
+This guide is for SpaceBay Pro 1.2.0 or newer. See [Premium members](/spacebay/pro/premium-members/).
+:::
+
+**Goal:** people who pay your membership plugin get into your premium spaces, and leave them when they stop paying.
+
+## What you need
+
+- SpaceBay Pro active. See [Install SpaceBay Pro](/spacebay/how-to/install-pro/).
+- A membership or store plugin that gives a WordPress role to a paying person and removes it later.
+- A separate role for premium. Do not use `subscriber`: new accounts usually get it.
+- One or more spaces for premium members. SpaceBay keeps them private.
+
+## Steps
+
+1. Set up your payment plugin so that a purchase gives your premium role. Follow a [recipe](/spacebay/pro/premium-members/#recipes).
+2. Open **SpaceBay → Settings → Premium members**.
+3. Turn on **Premium members**. Choose your **Premium roles** and **Premium spaces**. Set an **Upgrade address** that points to your sales page.
+4. Select **Save changes**.
+5. Under **Update seats**, select **Review changes** and read the list.
+6. Select **Apply**, then **Apply changes**. If no seat would change yet, select **Start premium** and confirm.
+
+## Check that it worked
+
+1. Create a test user and buy the membership as that user, with your payment plugin in test mode.
+2. Open the community as that user. The premium spaces are joined.
+3. Cancel the test membership so the role is removed. The user leaves the spaces, after any grace days you set.
+
+## Common problems
+
+- **Nothing happens after a purchase.** Check that the user got the role under **Users** in WordPress, and that you applied a first run or selected **Start premium**.
+- **Everyone became premium.** You chose the role every new account gets. Choose another role and review again.
+- **A run removes nobody.** A safety stop or a missing role holds removals. Read the warning on the settings screen.
+
+## Read more
+
+[Turn it on](/spacebay/pro/premium-members/#turn-it-on) and [Troubleshooting premium](/spacebay/pro/premium-members/#troubleshooting).

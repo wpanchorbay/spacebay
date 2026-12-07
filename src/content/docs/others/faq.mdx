@@ -23,9 +23,17 @@ On the community pages, which SpaceBay adds to your site. They work on phones an
 
 Yes. In **Settings → Appearance**, set **Layout** to **Inside your theme**. See [Compatibility](/spacebay/others/compatibility/).
 
+## Can members send voice messages and files?
+
+Yes. Since 1.4.0 members can send voice messages, photos and files in a chat. You can turn each off under **Settings → Messages**. See [Messages](/spacebay/user-guide/messages/#photos-files-and-voice-messages).
+
 ## Can members sell things?
 
-With SpaceBay Pro, members can open a shop and list products that link to their own store. SpaceBay never takes payments. See [Member shops](/spacebay/pro/member-shops/).
+With SpaceBay Pro, members can open a shop and list products that link to their own store. Since Pro 1.2.0 they can also link their own products from your WooCommerce store (WooCommerce 8.2 or newer). Buyers add those to the store's cart, and your store takes the payment. SpaceBay never takes payments, does not split orders and does not pay sellers. See [Member shops](/spacebay/pro/member-shops/) and [Selling store products](/spacebay/pro/member-shops/#selling-store-products).
+
+## How do I sell premium access?
+
+With SpaceBay Pro, in one of two ways. You can keep your membership or store plugin: it gives a member a WordPress role, and SpaceBay adds that member to your premium spaces. Or you can sell one-time plans through WooCommerce 8.2 or newer. SpaceBay takes 0% of your payments. See [Premium members](/spacebay/pro/premium-members/), [Sell premium access with a membership plugin](/spacebay/how-to/sell-premium-with-a-membership-plugin/) and [Sell premium plans with WooCommerce](/spacebay/how-to/sell-premium-plans-with-woocommerce/).
 
 ## Can people log in with Google or Facebook?
 
@@ -42,6 +50,8 @@ Yes, with the WordPress privacy tools. See [Privacy and personal data](/spacebay
 ## How do I move my community to another site?
 
 Since 1.2.0. On the old site open **SpaceBay → Import and export**, choose **Everything** and start the export. Download the file, then open the same screen on the new site, upload the file and look at the preview. When you start the import in **New** mode on an empty community, SpaceBay keeps the IDs of spaces, posts and events where it can and adds redirects from the old addresses. **Merge** adds the file to a community that already has content. **Replace** empties the community first, after saving a safety export. Every import shows a preview before it writes anything, and a Merge or New import can be undone from the same screen. See [Import and export](/spacebay/user-guide/import-and-export/).
+
+Then, on the old site, send the community address to the new site with a temporary (302) redirect and deactivate SpaceBay there. The steps are in [Move your community to another site](/spacebay/user-guide/import-and-export/#move-your-community-to-another-site).
 
 ## What is not moved?
 

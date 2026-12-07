@@ -8,7 +8,7 @@ SpaceBay 1.2.0 can export your community to a file and import it on another site
 ## What goes into an export
 
 - **Shops**, one for each member who has one.
-- **Products**, with their photos.
+- **Products**, with their photos. <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A product that links a WooCommerce product is saved with its page address and no price. It comes in as a link product, because WooCommerce product IDs differ between sites.
 - **Shop placements**: where each product shows, such as a space. A placement points to the space by its slug, so the space must exist on the new site.
 - **Profile fields**: the field definitions. The answers members gave belong to the member data.
 - **Pro settings**: the settings Pro stores with the SpaceBay settings.
@@ -26,6 +26,15 @@ Each Pro profile field becomes a column in the members list CSV. The column is c
 - **Profile fields** are only added. A field whose key already exists keeps its definition on your site, and no more than 20 fields fit.
 - **Shops and products of members who already exist on your site** wait for review: they come in pending, not trusted and not shown in the feed. Shops and products of accounts the import creates, and all of them in a Replace import, come in as they were.
 - **Admins and managers** get no shop from a file.
+
+## Premium members <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+The premium settings are Pro settings, so they are in a full export. Check them before you rely on them on the new site.
+
+- **Premium members always arrives switched off.** Role names may mean something else on the new site. Check the **Premium roles** and **Premium spaces**, turn it on, then review and apply, as in [Turn it on](/spacebay/pro/premium-members/#turn-it-on).
+- **Premium spaces and levels** are matched to the imported spaces. A space that cannot be found is left out and counted as skipped.
+- **Paid plans are not created by an import.** Add them again under **SpaceBay → Plans**.
+- **Premium given by hand is not carried.** Give it again on the new site.
 
 ## Replace
 

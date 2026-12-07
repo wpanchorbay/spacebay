@@ -30,7 +30,13 @@ SpaceBay Pro asks the licence server about the key before it saves it.
 
 The Licence screen always shows the status: **Active**, **Expired**, **Invalid**, **Site limit reached**, **Waiting to activate**, **Could not reach the server** or **Not checked yet**. **Last checked** shows when SpaceBay Pro last asked the server.
 
-On a multisite network, the network admin manages the licence.
+<img src="/spacebay/assets/screenshots/settings-licence.png" alt="The Licence section of the settings screen" width="1770" height="1542" data-lightbox="true" data-no-border />
+
+*Settings → Licence.*
+
+On a multisite network, the network admin manages the licence under **Network Admin → Settings → SpaceBay Pro licence**. A network admin can also use **SpaceBay → Settings → Licence**. Site admins see the status there.
+
+WordPress **Site Health** has a **SpaceBay Pro licence** check. It says whether the licence is active or why Pro gets no updates.
 
 ## When the licence server cannot be reached
 
@@ -67,8 +73,8 @@ While you have a working licence, Pro updates come through the WordPress Plugins
 2. Go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and click **Install Now**.
 3. Confirm **Replace current with uploaded**.
 
-Your community data is kept during updates. SpaceBay Pro 1.0.0 needs the free plugin at SpaceBay 1.3.0 or newer. Update the free plugin first, then Pro.
+Your community data is kept during updates. SpaceBay Pro 1.2.0 needs the free plugin at SpaceBay 1.4.0 or newer. Update the free plugin first, then Pro.
 
 ## What is sent
 
-SpaceBay Pro sends the licence key, the product name and your site's host name to wpanchorbay.com. It does this when you save a key, once a day, once an hour while a pending key waits, when you open the Licence screen (at most every 10 minutes) and when WordPress checks for updates. Without a key nothing is sent. See the [WPAnchorBay privacy policy](https://wpanchorbay.com/privacy-policy/).
+SpaceBay Pro sends the licence key, the product name and your site's host name to wpanchorbay.com. When it talks to the newer WPAnchorBay licence service, it also sends your site's address, the Pro version and, when you activate a key, the environment type (such as production or staging). It does this when you save a key, once a day, once an hour while a pending key waits, when you open the Licence screen (at most every 10 minutes) and when WordPress checks for updates. Without a key nothing is sent. See the [WPAnchorBay privacy policy](https://wpanchorbay.com/privacy-policy/).

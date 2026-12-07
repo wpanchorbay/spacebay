@@ -11,6 +11,7 @@ Every REST request checks the member's permission and the WordPress nonce. Posts
 | Comments | 20 a minute |
 | Edits of posts and comments | 20 a minute |
 | Image uploads | 20 a minute, up to 30 images not yet posted |
+| Chat uploads (files, voice messages, photos) | 20 a minute, up to 30 not yet sent, about 200 MB a day for each member (from midnight UTC, not a hard guarantee; managers only have the limit of 30) |
 | Likes and saves | 60 a minute |
 | Joining or leaving spaces | 20 a minute |
 | Invitations | 30 a minute |
@@ -55,16 +56,27 @@ For the other actions, administrators are not limited. Change limits with the `s
 
 ## Images and privacy
 
-Uploads are stored in a private folder, `wp-content/uploads/spacebay-private/<random folder>/`. Files get random names. The original file name is never kept. Your web server does not send files from this folder directly.
+Uploads are stored in a private folder, `wp-content/uploads/spacebay-private/<random folder>/`. Files get random names on disk. For post and profile images, and chat photos added with the image button, the original file name is not kept. For files sent in chats with the paperclip, or other files dropped onto a chat, SpaceBay keeps a cleaned-up copy of the name and shows it to the people in the chat. Your web server does not send files from this folder directly.
 
 A private image is shown through a checked address, `your-site-url/?spacebay_media=ID`. SpaceBay sends it only to people who may see it:
 
-- **Images in chats:** only the members of that conversation. Group members see only images in messages sent since they joined.
+- **Images and files in chats:** only the members of that conversation, and only for messages that conversation holds. Group members see only files in messages sent since they joined.
 - **Images in private spaces:** only people who can read the post.
 - **An upload not yet posted:** only the member who uploaded it.
-- **A reported message:** staff can see its images.
+- **A reported message:** community managers and moderators can open its photos and files only while a report on that message is open. When the report is dismissed, they can no longer open them. <span class="sb-badge sb-badge--since">Since 1.4.0</span>
 
 Logged-out visitors and other members get "Image not found".
+
+### Chat photos, voice messages and files
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Photos, voice messages and files sent in chats are kept in the same private folder and follow the same rules. They are never reachable by their own file address. They open only through the checked address, for the people who may see the message. Staff are no exception: they get in only while a report on the message is open.
+
+When a file is copied into another message, SpaceBay first checks that the person doing it may see the original file. Guessing the number of someone else's chat file does not work.
+
+Your web server must refuse direct addresses in the folder. Two **Tools → Site Health** tests help:
+
+- **SpaceBay chat files are private.** SpaceBay puts a small test file in the private folder, asks for it the way a visitor would, and deletes it. If the file can be opened, the test is **critical**: ask your host to block direct access to the folder, or add the nginx rule below. If the site cannot ask itself, the test is **recommended** and tells you to check by hand: open the address of a chat photo from a private window; it must not open.
+- **SpaceBay chats use HTTPS.** The test is **recommended** while the site address starts with `http://`, because messages, photos, files and the login cookie then cross the network unencrypted.
 
 Only avatars, cover images and images in posts of public, published spaces are normal public files. If a space turns private or is archived, its images move to private storage. They move back if the space opens again.
 
@@ -76,6 +88,6 @@ location ^~ /wp-content/uploads/spacebay-private/ { internal; }
 
 What SpaceBay does to protect members:
 
-- Photo details such as GPS location and camera are removed from every uploaded image.
+- Photo details such as GPS location and camera are removed from JPG, PNG and WebP photos added to posts, profiles or a chat with the image button. Files sent with the paperclip, other files dropped onto a chat, and voice messages are kept exactly as sent.
 - GIF images keep their animation, so they are checked for hidden code instead, and refused if any is found.
-- Images that are uploaded but never posted are removed after a day. Images are deleted with their post, and with their member.
+- Images that are uploaded but never posted are removed after a day, and chat uploads that are never sent after about six hours. Images are deleted with their post, and with their member.

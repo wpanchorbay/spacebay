@@ -3,7 +3,7 @@ title: "Voice and video calls"
 description: "Add voice and video calls to chats with SpaceBay Pro. Needs HTTPS. Calls go directly between browsers."
 ---
 
-Turn calls on under **Settings → Messages**. A phone and a camera button then appear at the top of each chat. The other people get a ringing call card wherever they are in the community; in group chats everyone is invited and can join. During a call members can mute, turn their camera off, make the call window smaller and keep browsing, or hang up. Finished and missed calls are noted in the chat.
+Choose what calls allow under **Settings → Messages**: off, voice calls, video calls (video only), or voice and video. On a new install of Pro on an HTTPS site with messages on, voice and video calls are on from the start. A phone button, a camera button or both, depending on the choice, then appear at the top of each chat. The other people get a ringing call card wherever they are in the community; in group chats everyone is invited and can join. During a call members can mute, turn their camera off, make the call window smaller and keep browsing, or hang up. Finished and missed calls are noted in the chat. <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> The call screen shows people with avatars of the same size and their names below. Your own name ends with **(You)**.
 
 Things to know before turning calls on:
 
@@ -15,6 +15,35 @@ Things to know before turning calls on:
 - **Who may stay in a call.** A member who leaves a chat, is removed from it or is blocked in a direct chat can no longer stay in a running call.
 - **Privacy.** In a direct connection the people in a call can see each other's network (IP) address. With a TURN server, calls can be relayed instead.
 
-<img src="/spacebay/assets/screenshots/messages-settings.png" alt="The Messages settings with the call settings of SpaceBay Pro" width="1206" height="1408" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/call-incoming.png" alt="The card shown while a call is ringing" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*An incoming call.*
+
+<img src="/spacebay/assets/screenshots/call-video.png" alt="A video call in progress" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*A video call.*
+
+<img src="/spacebay/assets/screenshots/call-audio.png" alt="A voice call in progress" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*A voice call.*
+
+## What your server needs for calls
+
+Calls fit small communities. The limit is the processor time of your server, not its memory or its bandwidth.
+
+- **Turning calls on makes every open page check for news at least three times as often**, for the whole community, also when nobody is in a call. With calls off a page asks every 15 seconds (30 after 2 minutes idle, 60 after 10 minutes idle or when the tab is hidden). With calls on it asks every 5 seconds (10 when idle, 20 when hidden).
+- **Inside a call** each browser asks about once a second, about 1.1 requests a second per person (worked out from the code). A call of 4 people is about 5 requests a second. Measured on a test laptop, before the last fixes to the call code: a request takes about 27 to 37 milliseconds of server time (median), and a call poll makes about 23 database queries.
+- **Calls at once** (estimated, best case: 0.05 seconds a request, some room kept free, no other pages open and no other traffic). Calls of 2, 4 and 6 people: on a server with 2 workers about 10, 5 and 3; with 4 workers about 21, 10 and 7; on a VPS with 1 processor about 5, 2 and 1. Open pages that are not in a call use part of this room. SpaceBay sets no cap on the number of calls at once.
+- **Internet speed for each person** (estimated). Voice needs about 0.05 Mbps for each other person in the call, up and down. Video at 640 by 480 needs about 0.75 Mbps for each other person. A call of 4 needs about 0.15 Mbps for voice and 2.25 Mbps for video; a call of 6 about 0.25 and 3.75.
+- **Measured and estimated.** Measured on a test laptop: the server time, the database queries and the memory of one request. Estimated: server load per call, calls at once on real hosts, internet speeds and the share of calls that need a TURN server. Not known: the limits of shared hosts, an object cache, security plugins and the real quality of calls on your network.
+- **Cleaning.** The signals of a call are deleted when it ends, and anything older than a day by the daily clean-up. The list of calls itself is not cleaned yet; a call is removed with its chat. There is no rate limit on signals yet; starting a call is limited to 10 a minute for each member (managers have no limit).
+
+On the roadmap: lighter calls, call recording for voice, video and group calls, cleaning old call rows and a rate limit for signals.
+
+<img src="/spacebay/assets/screenshots/messages-settings.png" alt="The Messages settings with the call settings of SpaceBay Pro" width="1175" height="1496" data-lightbox="true" data-no-border />
 
 *Settings → Messages, with SpaceBay Pro active.*
+
+## Call buttons in the chat info panel <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+The [chat info panel](/spacebay/user-guide/messages/#chat-info-panel-since-140) of the Messages page needs SpaceBay 1.4.0 or newer. With calls on, it has the same call buttons as the chat header, as labelled quick actions: **Voice call** and **Video call**. They follow your call setting, so a setting that allows only voice calls shows only **Voice call**, and one that allows only video calls shows only **Video call**. They show only when the member may write in the chat. They are turned off while the member is already in a call. A group with more people than the call limit has no call buttons, in the panel or in the header.

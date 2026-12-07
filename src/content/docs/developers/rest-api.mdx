@@ -11,6 +11,7 @@ This page is the short list of routes and who may call them. List routes take `p
 | --- | --- | --- |
 | `/me` | GET | Anyone. Returns the current member or `logged_in: false`. |
 | `/settings` | GET, POST, PUT | Administrators. |
+| `/addresses` | GET, DELETE | Administrators. The former community addresses, and removing one. <span class="sb-badge sb-badge--since">Since 1.4.0</span> |
 | `/auth/login` | POST | Visitors, while the community login pages are on. Returns `logged_in` with a redirect address, or a second step when an add-on asks for one (the code step of Pro). |
 | `/auth/signup` | POST | Visitors, while signing up is on. |
 | `/auth/forgot`, `/auth/reset` | POST | Visitors. Forgot always gives the same answer, whether the account exists or not. |
@@ -18,11 +19,19 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/me/security`, `/me/password` | GET, PUT | Logged-in members. Changing the password needs the current one. |
 | `/me/stats` | GET | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
 | `/me/pulse` | GET | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
-| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group or mutes it. |
+| `/me/sync` <span class="sb-badge sb-badge--since">Since 1.4.0</span> | GET | Logged-in members. What changed since a point in time, for live chat. See [Chat sync](#chat-sync). |
+| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. With Pro, each chat in `GET /conversations` also has `calls`: `off`, `voice`, `video` or `video_only`. |
+| `/conversations/{id}/info` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
+| `/conversations/{id}/media` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
 | `/conversations/{id}/messages`, `/conversations/{id}/read` | GET, POST | Members in the conversation. GET takes `before`, `after` and `limit`. |
 | `/conversations/{id}/members`, `/conversations/{id}/members/{user_id}` | POST, DELETE | Group owner adds and removes people; anyone can remove themselves. |
 | `/messages/{id}` | DELETE | The author, or a moderator. |
+| `/messages/{id}/hide` | POST | Members who can see the message. Hides it for the caller only ("Delete for me"). Answers `{ id, hidden: true }`. Since 1.4.0. Each message object has `can_delete`: true for the author and for staff. |
+| `/messages/{id}/info` | GET | <span class="sb-badge sb-badge--pro">Pro</span> Members who can see the message. Answers `receipts` (false when the caller's read receipts are off), `own` and `people`. For the caller's own message, `people` lists every other member who shares read receipts (`read` is false until they read it): `user_id`, `name`, `avatar`, `read`, `read_at` and `played_at` (a time is `null` when it is not known). For another member's message, when the caller's receipts are on, the answer also has the caller's own `read_at` and `played_at`. A deleted message, a message the caller cannot see and a system message answer 404. Pro 1.2.0. |
+| `/messages/{id}/played` | POST | <span class="sb-badge sb-badge--pro">Pro</span> Members of the conversation, for a message written by someone else. Records that the caller played its voice message or audio file; nothing is stored while the caller's read receipts are off. In `GET /conversations/{id}/messages`, the caller's own sound messages then have `played_by`, a list of user IDs. Pro 1.2.0. |
 | `/messages/recipients`, `/me/blocks` | GET, POST | Logged-in members. A member can block up to 500 members (since 1.1.2). With the member directory off, `/messages/recipients` finds only people who share a space or a chat with the caller. |
+| `/me/blocks` (POST fields) | POST | `user_id` and `blocked` (true or false), and since 1.4.0 `level`: `messages` (the default, only messages) or `full` (also profile, posts and comments, both ways). The answer has `blocked`, `block_level` (`full`, `messages` or an empty string) and `can_message`. Blocking again with another level changes the level. Staff cannot be blocked. `GET /members/{id}` also has `blocked` and `block_level` for the caller. |
+| `/conversations/{id}/messages` (read receipts) | GET | The answer has a `read` list of `{ user_id, last_read_id }` for the other members. Since 1.4.0 it leaves out the caller's own entry, anyone who turned read receipts off, and every entry when the caller turned them off. `PATCH /me/profile` takes `hide_receipts` (boolean). |
 | `/admin/stats` | GET | Administrators. |
 | `/spaces` | GET, POST | GET: anyone who can open the community (only spaces they may see). POST: administrators. |
 | `/spaces/{id}`, `/spaces/slug/{slug}` | GET, PATCH, DELETE | GET: people who may see the space. PATCH: space admins. DELETE: administrators. |
@@ -38,7 +47,8 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/posts/{id}/like`, `/bookmark`, `/pin` | POST | Like: space members. Save: logged-in readers. Pin: space moderators. |
 | `/posts/{id}/comments` | GET, POST | GET: readers of the space. POST: space members. |
 | `/comments/{id}`, `/comments/{id}/like` | PATCH, DELETE, POST | Edit and delete: the author and space moderators. Like: space members. |
-| `/media` | POST | Logged-in members. One image per request in the `file` field. |
+| `/media` | POST | Logged-in members. One file per request in the `file` field. Since 1.4.0, `purpose` is `image` (default), `message_image`, `file` or `voice`; `voice` also takes `duration` (seconds) and `peaks`. The other purposes are for private messages only. The media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. New errors: `spacebay_media_type`, `spacebay_media_size`, `spacebay_voice_off`, `spacebay_files_off`, `spacebay_voice_too_long`, `spacebay_voice_alone` (sending a message), `spacebay_chat_daily_limit` (429) and `spacebay_media_check` (503). The settings are `voice_messages`, `chat_files`, `voice_max_minutes` and `chat_file_max_mb`; the page config key is `messageMedia`. |
+| `/media/{id}` | DELETE | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Logged-in members. Removes your own upload that was never sent or posted. Returns 204. Errors: `spacebay_media_not_found` (404, also for another member's upload) and `spacebay_media_in_use` (409). |
 | `/topics`, `/topics/{id}` | GET, POST, PATCH, DELETE | GET: anyone who can open the community. Changes: administrators. |
 | `/me/profile` | GET, PATCH | Logged-in members, for their own profile. |
 | `/me/avatar`, `/me/cover` | POST, DELETE | Logged-in members. POST one image in the `file` field. |
@@ -61,6 +71,61 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/events/{id}/attendees` | GET | Readers of the space. `answer`: going or maybe. Paged. |
 | `/search` | GET | Anyone who can open the community. Parameters: `q` (2 to 100 characters), `type` (all, posts, spaces, members), `page`. |
 
+## Chat info panel <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+These routes serve the [chat info panel](/spacebay/user-guide/messages/#chat-info-panel-since-140). All of them need a logged-in member while private messages are on (otherwise 403 `spacebay_messages_off`), and the member must be in the conversation. For anyone else the answer is 404 `spacebay_conversation_not_found`, the same as on the other conversation routes. The answers are sent with `Cache-Control: no-store`.
+
+**`GET /conversations/{id}/info`**
+
+Returns these keys for both kinds of chat: `id`, `type` (`direct` or `group`), `title`, `has_title`, `avatar` (the other person's photo in a direct chat, an empty string in a group), `description` (empty in a direct chat), `created_at`, `created_by` (`id` and `name`; the name is "Former member" when that person is gone), `members_count`, `counts`, `muted`, `blocked`, and `can_edit` (true for the owner and admins of a group).
+
+`counts` holds `media`, `files`, `links` and `voice`. Links are counted in the latest 2,000 text messages. In a group the counts, like the lists below, cover only the time since the caller joined.
+
+A direct chat adds:
+
+- **`member`**: a short brief of the other person, or `null` when they are gone or not an active member. It has `id`, `name`, `slug`, `avatar`, `headline`, `hidden`, `bio`, `website`, `location`, `fields`, `member_since`, `last_active` and `online`. It is cut to what the caller may see on that person's profile, so a hidden profile has an empty bio, website, location and fields. `last_active` and `online` are `null` when the profile is hidden or the person turned off **Show when I am active**. `online` is true when they were active in the last five minutes. When points and badges are on and the profile is not hidden, `achievements` is added with `points`, `level`, `rank` and `badges`.
+- **`in_common`**: up to 20 spaces both people are active in and the caller may see, each with `id`, `title`, `slug`, `icon`, `color` and `icon_image`. It is empty when the profile is hidden.
+
+A group adds `members` (the first 50, each with `id`, `name`, `slug`, `avatar`, `headline`, `role` and `joined_at`), `members_total` and `has_more_members`. The `role` is `owner`, `admin` or `member`.
+
+Add-ons add their own keys with the filter `spacebay_conversation_info`. See [Hooks and filters](/spacebay/developers/hooks-and-filters/).
+
+**`GET /conversations/{id}/media`**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `type` | string | `media` (photos), `files` (PDFs, audio files and photos sent as files), `links` or `voice`. The default is `media`. |
+| `before` | integer | Only messages older than this message ID. The default `0` starts at the newest. |
+| `limit` | integer | 1 to 50. The default is 24. |
+
+The answer has `type`, `items` and `next_before`. Items come newest first. Pass `next_before` as `before` to get the next page; it is `null` on the last page. A page can be empty and still carry a `next_before`: the server reads a limited number of messages per request, so keep going while `next_before` is not `null`. A message with several files is not split between pages, so a page can hold more items than `limit`.
+
+- The items of `media`, `files` and `voice` are media objects: `id`, `url`, `mime`, `mime_type`, `file_size`, `kind` (`image`, `voice`, `audio` or `file`), `name`, `duration`, `peaks`, `preview` and `download_url`. Pictures also have `width` and `height`, and may have `sizes` and `color`. Each item adds `thumb` (a small picture address, or `url` when there is none), `message_id`, `user_id` (who sent it) and `created_at`.
+- The items of `links` have `url` (http or https only), `host`, `message_id`, `user_id` and `created_at`. SpaceBay does not fetch the linked pages. Each request reads at most 2,000 text messages; follow `next_before` for older ones. The links count covers the latest 2,000 text messages.
+
+The lists hold only published messages, so a deleted message and its files are gone. In a group, the caller sees nothing from before they joined. A direct chat shows everything.
+
+**Setting the group description**
+
+Send `description` to `PATCH /conversations/{id}` (up to 500 characters; plain text, tags are removed). It works for groups only and is ignored in a direct chat. Only the owner and admins may set it; anyone else gets 403 `spacebay_rest_forbidden`. Like a rename, it counts toward the limit on group changes. The answer is the conversation, as for the other PATCH changes. The description comes back in `/conversations/{id}/info`.
+
+## Chat sync
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> `GET /spacebay/v1/me/sync` returns what changed for the logged-in member since their last request. The portal uses it to keep chats live. The answer is never cached.
+
+| Parameter | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `cursor` | integer | `0` | The `cursor` of the last answer. |
+| `open` | string | empty | Up to 5 chat IDs on screen, separated by commas. |
+| `pulse` | boolean | `false` | Also return the same counts as `/me/pulse`. |
+
+- **Nothing new:** only `cursor` comes back (with `pulse` set, you get the empty change lists and the counts instead).
+- **Start again:** `reset` is `true` when `cursor` is 0, too old, ahead of the newest change, or more than 200 changes behind. Load your chats again, then go on with the new `cursor`.
+- **Changes:** `reset` is `false`. `conversations` lists changed chats, `gone` lists chats the member can no longer see, `notifications` says whether notifications changed, and `pulse` holds the counts.
+- **Open chats:** `open` has an entry for each named chat that changed, with `items` (messages), `has_more` (always `false`), `read` (who has read up to which message), `hidden` (messages the member deleted for themselves) and `reload` (load the chat again). Message items pass through the `spacebay_conversation_messages` filter. When messages are turned off, `conversations`, `gone` and `open` stay empty.
+
+An answer can repeat data you already have, so apply changes in a way that is safe to repeat.
+
 ## Community home location <span class="sb-badge sb-badge--since">Since 1.3.0</span>
 
 The settings route has one new setting and one new read-only field. For what they do, see [Community home location](/spacebay/user-guide/community-home-location/).
@@ -69,6 +134,23 @@ The settings route has one new setting and one new read-only field. For what the
 - **`portal_root_clashes`** (read-only). `GET /settings` returns it for users with `manage_options`: an array of rows with `address`, `kind` (`page`, `post`, `rule`, `archive` or `post_type`), `source` (a page title, a post type label or "Rewrite rule"), `edit_url` (empty when there is none) and `detail` (for a rule its pattern and query, otherwise empty). It is not a setting, is not saved and is not accepted on `POST /settings`. It is not part of an export.
 
 The 400 error `spacebay_portal_root_clash` has `data.params` set to `["portal_at_root"]`. `data.pages` and `data.addresses` hold the same list of addresses, each once, for example `["/members/", "/events/"]`. `data.clashes` holds the rows described above, and is an empty array unless the user has `manage_options`. An address can have several rows.
+
+## Former addresses
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> These two routes serve the [Former addresses](/spacebay/user-guide/community-home-location/#former-addresses) list in Settings. They are internal, so they may change. The caller needs the SpaceBay capability `spacebay_manage` (administrators by default); otherwise the answer is `spacebay_rest_forbidden` (401 for a visitor, 403 for a logged-in user).
+
+- **`GET /addresses`** returns `{ "addresses": [ ... ] }`, newest first. While the community is at the home address, a former page address that is also a community page name (such as `events`) is left out.
+- **`DELETE /addresses?base=slug%3Aforum`** removes one and returns the same object with those that are left. `base` is required and is `root` or `slug:` followed by the page address; another form answers 400 `rest_invalid_param`. An address that is not listed, or not removable, changes nothing.
+
+| Field | Meaning |
+| --- | --- |
+| `base` | `slug:<page address>` or `root` (the home address). |
+| `label` | The former address for people, such as `/forum/` or `Home address` (translated). |
+| `url` | The full former address on this site. |
+| `changed_to` | The address that replaced it, written like `label`. |
+| `changed_at` | When the change was recorded, ISO 8601, UTC. |
+| `changed_by` | Display name of the user who changed it; empty when nobody is known. |
+| `removable` | `false` for the current page address word while the community is at the home address with pretty permalinks. |
 
 ## Import and export <span class="sb-badge sb-badge--since">Since 1.2.0</span>
 
@@ -100,6 +182,112 @@ These endpoints exist only while SpaceBay Pro is active. They use the same `/wp-
 | `/members/{id}/badges` | POST | Admins and community moderators. `badge` (key) and `on` (true to give, false to take away). |
 | `/members/{id}/points` | POST | Community managers. `points` (−10,000 to 10,000, not 0) and an optional `note`. |
 | `/shop/products`, `/shop/products/{id}`, `/shop/featured`, `/shop/sellers/{id}` | GET | Anyone who can open the community, while shops are on. Only published products of open shops; sellers and admins also see their pending and rejected products. |
+| `/shop/store-products` | GET | Sellers with an open shop, while selling through WooCommerce is on (since Pro 1.2.0). Lists the published WooCommerce products the caller may link, with `search` and `page`. 60 requests a minute. |
 | `/shop/me`, `/shop/request` | GET, POST | Logged-in members, for their own shop. |
-| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. |
+| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. Since Pro 1.2.0 the body can hold `wc_product_id`, the ID of a WooCommerce product the seller may edit; `0` makes it a link product again. A store product takes its price and its address from the store, and the response has a `store` object. |
 | `/shop/admin/summary`, `/shop/admin/sellers`, `/shop/admin/sellers/{id}`, `/shop/admin/products`, `/shop/admin/products/{id}/review`, `/shop/admin/products/{id}/placement` | GET, POST | Community managers. |
+
+### Premium members endpoints <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+The premium routes are under their own base, `/wp-json/spacebay-pro/v1/`. The routes in this table need the `spacebay_manage` capability (community managers). A visitor who is not logged in gets 401, and a member without the capability gets 403. For what the feature does, see [Premium members](/spacebay/pro/premium-members/).
+
+| Endpoint | Method | What it does |
+| --- | --- | --- |
+| `/premium/status` | GET | The state of the feature. |
+| `/premium/sync` | POST | Runs one batch of a sync. |
+| `/premium/grants` | GET | Lists premium given by hand. |
+| `/premium/grants` | POST | Gives a member premium by hand. |
+| `/premium/grants/{user_id}` | PATCH | Changes, pauses, resumes or ends a grant. |
+| `/premium/grants/{user_id}` | DELETE | Removes a grant. |
+| `/premium/hand-seats` | GET | Lists seats in premium spaces that SpaceBay did not give. |
+
+**`GET /premium/status`** returns `enabled`, `confirmed`, `premium_users`, `synced_seats`, `last_sweep` (a time, or `null`), `breaker`, `warnings`, `roles` and `spaces`.
+
+**`POST /premium/sync`** takes these parameters:
+
+| Parameter | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `dry_run` | boolean | `true` | Only report the changes. |
+| `remove_unlisted` | boolean | `false` | Also remove synced seats in spaces that are no longer premium. |
+| `force` | boolean | `false` | Run past the safety stop. |
+| `notify` | boolean | `false` | Tell the members this run adds. Ignored on a dry run. |
+| `cursor` | integer | `0` | Where the batch starts. Use `batch.next_cursor` of the last answer. |
+| `run` | string | empty | The `batch.run` token of the first batch. Send it with every later batch. |
+
+A real run (`dry_run` false) is refused with 409 `spacebay_pro_premium_off` while Premium members is off. In a real run, a later batch with a missing or expired token gets 409 `spacebay_pro_premium_run`. In a dry run, a bad token starts a new run instead. The answer has `dry_run`, `adds`, `removes`, `kept`, `badge_adds`, `badge_removes`, `breaker` (`tripped` and `would_remove`) and `batch` (`done`, `next_cursor` and `run`). `next_cursor` is `null` after the last batch.
+
+**`GET /premium/grants`** takes `status` (`active`, `paused`, `ended` or `all`, default `all`), `page` (default 1) and `search` (up to 100 characters; matches login, email and names). It returns `items`, `total` and `pages`, 20 grants a page, newest first.
+
+**`POST /premium/grants`** takes:
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `user_id` | integer | Required. The member. |
+| `role` | string | A premium role, up to 100 characters. Empty (the default) means the spaces every premium member gets. |
+| `until` | integer | The end, as a Unix time. `0` (the default) means no end. It must be in the future. |
+| `note` | string | A note, up to 120 characters. |
+
+It returns the grant. A user that does not exist gets 404 `spacebay_pro_grant_no_user`. On multisite, a user who is not on this site gets 400 `spacebay_pro_grant_not_member`. A member who already has a grant gets 409 `spacebay_pro_grant_exists`. A `role` that is not a premium role gets 400 `rest_invalid_param`.
+
+**`PATCH /premium/grants/{user_id}`** takes `role`, `until` and `note` as above, and two flags: `paused` (true pauses, false resumes) and `end` (true ends the grant now, with no grace days). It returns the grant. A member with no grant gets 404 `spacebay_pro_grant_missing`. A past `until` is refused with 400 `rest_invalid_param`, unless it is the date already stored.
+
+**`DELETE /premium/grants/{user_id}`** removes the grant record and returns `{ "deleted": true }`. The access goes at the next sync, which is queued at once. A member with no grant gets 404 `spacebay_pro_grant_missing`.
+
+A grant is returned as:
+
+```json
+{
+  "user_id": 42,
+  "user_name": "Sam Rivera",
+  "role": "gold",
+  "role_name": "Gold",
+  "until": 1798761600,
+  "paused": false,
+  "status": "active",
+  "by_name": "Admin",
+  "at": 1790000000,
+  "note": "Press pass"
+}
+```
+
+`role_name` is empty when `role` is empty. `until` is `0` for no end. `status` is `active`, `paused` or `ended`. `by_name` is the manager who gave it, and `at` is when (a Unix time).
+
+**`GET /premium/hand-seats`** lists active seats in premium spaces that the sync did not make. The sync never removes them. Take a seat away with the free route `DELETE /spaces/{id}/members/{user_id}`. Parameters: `space_id` (default 0 for all premium spaces) and `page` (default 1). A `space_id` that is not a premium space gets 400 `spacebay_pro_not_premium_space`. It returns `items`, `total` and `pages` (20 a page). Each item has `user_id`, `user_name`, `space_id`, `space_title`, `role` (the member's role in the space) and `joined_at` (an ISO time).
+
+### Premium plans (spacebay-pro)
+
+<span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> Routes for [paid plans](/spacebay/pro/premium-members/#sell-plans-with-woocommerce), under `/wp-json/spacebay-pro/v1/`. All of them need a logged-in user.
+
+| Endpoint | Method | What it does |
+| --- | --- | --- |
+| `/premium/plans` | GET | Community managers get every plan with its product's state and the plan settings. Members get the plans for sale, the currency and `blocker` (why they cannot buy now). A manager can add `view=member`. |
+| `/premium/plans` | POST | Creates a plan: `name`, `price`, `period`, `level`, `enabled`. |
+| `/premium/plans/{id}` | POST, PUT, PATCH | Changes a plan. |
+| `/premium/plans/{id}` | DELETE | Deletes a plan. A plan that was ever ordered is archived instead. |
+| `/premium/plans/{id}/archive` | POST | Stops selling a plan. |
+| `/premium/plans/{id}/recreate` | POST | Makes the plan's product again. Takes `name` and `price`. |
+| `/premium/me` | GET | The member's premium: `is_premium`, `can_buy`, `paid` (plan records) and `open_order`. |
+| `/premium/checkout` | POST | Starts a checkout for `plan_id` and returns `checkout_url`. |
+| `/premium/checkout` | DELETE | Leaves the plan checkout and brings the shop cart back. |
+| `/premium/orders` | GET | The member's plan orders, newest first. Takes `page`. |
+| `/premium/orders/{id}` | GET | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
+| `/premium/orders/{id}/cancel` | POST | Cancels an unpaid (pending or failed) plan order. |
+
+Creating, changing, deleting, archiving and recreating plans needs the `spacebay_manage` capability plus the WooCommerce rights `edit_products` and `publish_products`. A manager without the WooCommerce rights gets 403 `spacebay_pro_plan_products_forbidden`.
+
+| Error code | Status | When |
+| --- | --- | --- |
+| `spacebay_pro_plan_invalid` | 400 | A plan field is not valid. |
+| `spacebay_pro_plan_limit` | 400 | The site already has 50 plans. |
+| `spacebay_pro_plan_no_store` | 409, 503 | 409 when creating or recreating a plan without WooCommerce 8.2 or newer, active; 503 when the store is not available at checkout. |
+| `spacebay_pro_plan_not_found` | 404 | No such plan. |
+| `spacebay_pro_plan_product_ok` | 409 | The plan already has its product. |
+| `spacebay_pro_plan_product_missing`, `spacebay_pro_plan_product_wrong_type` | 409 | A change of name or price when the plan's product is gone or is no longer a simple product. Recreate the product first. |
+| `spacebay_pro_plan_product_save` | 500 | The product could not be saved. |
+| `spacebay_pro_plan_busy` | 409 | The checkout is still being prepared. Try again in a moment. |
+| `spacebay_pro_plan_open_order` | 409 | The member has an unfinished plan order (pending, on hold or failed). `order_id` names it. |
+| `spacebay_pro_plan_cannot_buy` | 403 | The member may not buy (for example a suspended account, or `spacebay_pro_can_buy_premium` said no). |
+| `spacebay_pro_plan_archived`, `_disabled`, `_product`, `_price`, `_level`, `_premium_off` | 403 | The plan cannot be sold now: archived, off, its product is not usable, its price is 0, its level is not a premium role, or **Premium members** is off. |
+| `spacebay_pro_plan_stale_checkout` | 409 | From the store's checkout (Store API), not these routes: the checkout page is from an earlier plan checkout. Reload it. |
+| `spacebay_pro_premium_order_not_found` | 404 | No such order, or it belongs to another member. |
+| `spacebay_pro_premium_order_not_cancellable` | 409 | The order is not pending or failed. |

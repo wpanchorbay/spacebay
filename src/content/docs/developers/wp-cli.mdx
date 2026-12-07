@@ -114,3 +114,15 @@ wp spacebay two-factor reset <user>
 ```
 
 See [Two-factor authentication](/spacebay/pro/two-factor-authentication/).
+
+## Premium members commands <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+With SpaceBay Pro, you can bring premium seats and badges in line with the premium roles, list the seats SpaceBay gave, and remove them:
+
+```bash
+wp spacebay premium sync [--dry-run] [--member=<id>] [--force] [--remove-unlisted]
+wp spacebay premium list [--format=<format>]
+wp spacebay premium remove-synced --yes
+```
+
+`--format` is `table` (the default) or `csv`. A `sync` that the safety stop holds back removes no one and ends with exit code 2. The options and what each command does are in [Premium members](/spacebay/pro/premium-members/#wp-cli).

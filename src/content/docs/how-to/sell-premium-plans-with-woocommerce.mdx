@@ -1,0 +1,43 @@
+---
+title: "Sell premium plans with WooCommerce"
+description: "Create a premium plan, make a test purchase, then refund it and check that access ends."
+---
+
+:::tip[SpaceBay Pro]
+This guide is for SpaceBay Pro 1.2.0 or newer. See [Sell plans with WooCommerce](/spacebay/pro/premium-members/#sell-plans-with-woocommerce).
+:::
+
+**Goal:** members buy a one-time plan from the Premium page and get into your premium spaces.
+
+## What you need
+
+- SpaceBay Pro active, and WooCommerce 8.2 or newer.
+- A payment method in your store that has a test mode.
+- The WooCommerce rights to edit and publish products.
+- At least one space for premium members.
+
+## Steps
+
+1. Open **SpaceBay → Settings → Premium members**. Turn on **Premium members**, choose the **Premium spaces** and select **Save changes**. You do not need a premium role to sell plans.
+2. Under **Update seats**, select **Review changes**, then **Apply** and **Apply changes**. If no seat would change, select **Start premium** and confirm.
+3. Open **SpaceBay → Plans** and select **Add plan** (or **Add your first plan**).
+4. Fill in **Name**, **Price**, **How long it lasts** and **Level**. Turn on **Offer this plan for sale** and select **Save plan**.
+5. With your payment method in test mode, log in as a test member.
+6. In the community, open the **Premium** page. Under **Plans**, select **Buy plan** and pay at the checkout.
+
+## Check that it worked
+
+1. The member lands on **Your plan order**. Once the order is paid, the member is in the premium spaces.
+2. As an administrator, refund the whole test order in WooCommerce.
+3. The member loses the premium spaces at once.
+
+## Common problems
+
+- **No Plans section on the Premium page.** Only logged-in members see plans. Check that the plan is offered for sale, that its price is above 0 and that premium has started.
+- **The order stays on hold.** It was paid with bank transfer, cheque or cash on delivery. Mark it **Processing** or **Completed** when the money arrives. These methods show only with **Allow offline payment methods** on.
+- **A partial refund did not remove access.** That is expected: only a full refund, a cancellation or a failed payment does.
+- **A coupon is refused.** The coupon must name the plan's product in its product list.
+
+## Read more
+
+[Create a plan](/spacebay/pro/premium-members/#create-a-plan) and [When a plan order gives access](/spacebay/pro/premium-members/#when-a-plan-order-gives-access).

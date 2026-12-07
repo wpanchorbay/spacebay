@@ -156,6 +156,27 @@ export default defineConfig({
           ],
         },
         {
+          label: "How-to guides",
+          items: [
+            { label: "All guides", slug: "how-to" },
+            { label: "Launch your community", slug: "how-to/launch-your-community" },
+            { label: "Community as home page", slug: "how-to/community-as-home-page" },
+            { label: "Install SpaceBay Pro", slug: "how-to/install-pro" },
+            { label: "Premium with a membership plugin", slug: "how-to/sell-premium-with-a-membership-plugin" },
+            { label: "Premium plans with WooCommerce", slug: "how-to/sell-premium-plans-with-woocommerce" },
+            { label: "Free or trial premium", slug: "how-to/give-free-premium" },
+            { label: "Voice and video calls", slug: "how-to/set-up-calls" },
+            { label: "Open member shops", slug: "how-to/open-member-shops" },
+            { label: "Messenger at its own address", slug: "how-to/messenger-at-its-own-address" },
+            { label: "Google and Facebook login", slug: "how-to/google-and-facebook-login" },
+            { label: "Two-factor for admins", slug: "how-to/protect-admins-with-two-factor" },
+            { label: "Approve members, stop spam", slug: "how-to/approve-members-and-stop-spam" },
+            { label: "Signup form and profile fields", slug: "how-to/custom-signup-form" },
+            { label: "Points and badges", slug: "how-to/reward-members" },
+            { label: "Move to a new site", slug: "how-to/move-to-a-new-site" },
+          ],
+        },
+        {
           label: "Developers",
           items: [
             { label: "Hooks and filters", slug: "developers/hooks-and-filters" },
@@ -181,6 +202,7 @@ export default defineConfig({
             { label: "Badge editor", slug: "pro/badge-editor" },
             { label: "Manual badges and points", slug: "pro/manual-badges-and-points" },
             { label: "Event limits and reminders", slug: "pro/event-limits-and-reminders" },
+            { label: "Premium members", slug: "pro/premium-members" },
           ],
         },
         {

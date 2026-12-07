@@ -13,19 +13,229 @@ Members send private messages from **Messages** in the sidebar, where a red numb
 <figcaption>Video (20 s): opening a group chat and sending a message.</figcaption>
 </figure>
 
-<img src="/spacebay/assets/screenshots/messages.png" alt="The Messages page with a list of chats and an open group chat, Meetup planning, with five people" width="1366" height="860" data-lightbox="true" />
+<img src="/spacebay/assets/screenshots/messages.png" alt="The Messages page with a list of chats and an open group chat, Meetup planning, with five people" width="1890" height="1722" data-lightbox="true" data-no-border />
 
 *Messages: conversations on the left, the open chat on the right.*
 
 - **One-to-one and group chats.** Pick one person for a private chat, or several to start a group and give it a name. The person who starts a group can add and remove people; anyone can leave. People added to a group later see only messages from the day they joined. One-to-one chats keep the full history. When the owner leaves, the longest-standing member takes over.
-- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 images. Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. Members can delete their own messages.
-- **Live updates.** An open chat checks for new messages every 3 seconds while the conversation is going, and less often once it has been quiet for a minute (every 6 seconds, then every 15). The unread badge refreshes every 15 seconds while the member is using the community (every 5 seconds when Pro calls are on) and every 30 to 60 seconds when the page is open but nobody is using it. Coming back to the page checks at once. "Seen" appears under your last message once the other person has read it.
+- **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 attachments (see [Photos, files and voice messages](#photos-files-and-voice-messages)). Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. See [The message menu](#the-message-menu) for copying, downloading, reporting and deleting.
+- **Live updates.** New messages appear without reloading the page. See [How live updates work](#how-live-updates-work).
 - **Emails.** If a message is still unread after 15 minutes, the member gets one email for that conversation (not one per message). Members can turn this off under **Account settings → Email notifications**, or mute the conversation (see below).
 - **Muting.** Open a chat and choose the three-dot **Conversation options** button in its header, then **Mute this conversation**. Muting is private to the member who does it and only changes their own view. A muted conversation sends no unread-messages email and its messages are left out of the red unread number in the sidebar. It keeps its place in the list with a small crossed-out bell, and its own unread count still shows next to it. Muting does not stop messages arriving, hide the chat or block the person. To undo it, open the same menu and choose **Turn notifications on**.
-- **Safety.** Members can **block** someone from their profile or the chat menu; neither can then message the other. **Report** under a message sends it to the moderation queue, where moderators can keep or delete it. Moderators only see messages that were reported. Suspended or waiting members cannot send messages.
+- **Safety.** Members can [block](#blocking-a-member) someone, and **report** a message from its menu. A report sends the message to the moderation queue, where moderators can keep or delete it. Moderators only see messages that were reported. Suspended or waiting members cannot send messages.
 
 Since 1.1.0, a member can only start a chat with, or add to a group, people who belong to the community. Replies in a chat that already exists stay open. A member can start 10 chats and reach 30 new people an hour; managers are not limited. The first email to someone who has not yet written in a chat is plain: it has no message text, no chat title and no sender name.
 
+## How live updates work
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> The community asks your site what changed and updates what is on screen. This runs for active members while messages are turned on.
+
+- **One tab does the work.** With the community open in several tabs of one browser, one tab checks for all of them, and a tab you are looking at takes over. On a site without HTTPS, or in an older browser, each tab checks for itself.
+- **An open chat** checks every 3 seconds. After a quiet minute it checks every 6 seconds, and after 5 quiet minutes every 15.
+- **With no chat open,** the unread counts refresh every 15 seconds while you use the community (every 5 with Pro calls on). They slow to 30 seconds after 2 idle minutes and 60 after 10 (every 10 with calls). A hidden tab checks every 60 seconds (every 20 with calls).
+- **Deleted messages update in open chats.** A message deleted for everyone turns into "Message deleted". A message you delete for yourself disappears from your chat. A chat you leave disappears from your list.
+
+Coming back to the page checks at once. See [Read receipts](#read-receipts) for "Seen".
+
+## Photos, files and voice messages
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> A chat message can carry up to 10 attachments. A count under the previews shows how many you have added. If you pick or drop more, the first ones are added and the chat says how many were not.
+
+- **Photos.** The image button makes a photo smaller (longest side 1,600 pixels) and removes its hidden details, such as the GPS location. It is saved as WebP when your server can write WebP and the result is smaller, otherwise as JPEG. A PNG that can be see-through stays a PNG. GIFs are kept as they are, and other animated pictures keep their frames. If the new copy is not smaller, the original picture is kept without its hidden details. The **Largest image upload** setting applies (5 MB by default).
+- **Files.** The paperclip sends a PDF, an audio file (MP3, M4A, OGG, WAV or WebM) or a photo (JPG, PNG, GIF or WebP). SpaceBay checks the type from the file's content, not its name. A file is sent exactly as it is, so a photo sent this way can still show where it was taken. The chat says so before you send. The other people see the file's name. SVG, HTML, ZIP and office files are refused. The type check is not a virus scan: SpaceBay looks for HTML code at the start and end of a file, and in the whole file only for animated pictures.
+- **Drag and drop.** Drag photos and files from your computer onto an open chat. Photos are treated as with the image button, and other files as with the paperclip.
+
+### PDF previews <span class="sb-badge sb-badge--pro">Pro</span>
+
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A PDF sent with the paperclip shows its first page above the file name, with the number of pages and the size. The sender's browser draws the picture before the file uploads, so sending can take a few seconds longer. The picture is kept as private as the PDF, is deleted with it and counts toward the daily upload limit.
+
+The file is sent without a picture when the PDF is locked with a password or damaged, is larger than 25 MB or right at your size limit, or the device is too slow to draw it. PDFs sent before Pro was active have no picture either.
+
+The picture comes from the sender's browser, so open the PDF itself when you handle a report. An export does not carry the pictures.
+
+<img src="/spacebay/assets/screenshots/messages-voice-pdf.png" alt="A chat with a voice message and a PDF preview" width="1890" height="1512" data-lightbox="true" data-no-border />
+
+*A voice message and a PDF preview in a chat.*
+
+### Voice messages
+
+When the message box is empty, a microphone button takes the place of the send button. While recording you can pause, listen to what you have so far and carry on, or stop and listen back before you send. A voice message is sent on its own, without text or other attachments. The player has bars you can click, a speed button (1x, 1.5x, 1.75x, 2x) and plays one message at a time. Audio files use the same player. The speed is remembered in that browser. In the chat list and in emails, a message with no text shows *Voice message*, *Sent a photo*, *Sent an audio file* or *Sent a file*.
+
+Recording needs an HTTPS page and permission to use the microphone. If you leave an unsent recording, your browser keeps it for 3 days. Logging out deletes it.
+
+<img src="/spacebay/assets/screenshots/voice-recording.png" alt="Recording a voice message in a chat" width="1890" height="1422" data-lightbox="true" data-no-border />
+
+*Recording a voice message.*
+
+### Limits
+
+| Limit | Default | Where to change it |
+| --- | --- | --- |
+| Length of a voice message | 5 minutes | **Longest voice message**, 1 to 15 minutes |
+| Size of a file or voice message | 10 MB (your server may allow less) | **Largest chat file**, 1 to 50 MB |
+| Chat uploads per member per day (files, voice messages and chat photos) | 200 MB, starting again at midnight UTC. Community managers have no limit. | The `spacebay_chat_daily_upload_mb` filter; 0 means no limit |
+
+The daily limit counts what is sent. It is a guide, not a hard guarantee: several uploads at the same moment can pass it a little. Normal image uploads for posts and profiles are not counted. A member who passes it is asked to try again tomorrow.
+
+Checking files needs the PHP extension `fileinfo`. Without it, files, voice messages and photos sent with the image button are refused, and the member is told to ask you. A picture sent in a chat can only be used in that chat.
+
+Administrators can turn voice messages and files off under [Settings → Messages](/spacebay/user-guide/settings/messages/). Who can open an attachment is explained in [Security and limits](/spacebay/user-guide/security-and-limits/#images-and-privacy).
+
+### Deleting, exports and privacy
+
+- **Deleting.** When a message is deleted for everyone, its files are deleted. Deleting a conversation deletes its files. Erasing a member with the WordPress privacy tools deletes the files that member uploaded. A file that was uploaded but never sent is deleted by the daily clean-up after a day. With **Delete all data on uninstall** on, deleting the plugin removes the private folder too.
+- **Exports.** **Tools → Export Personal Data** lists the member's uploads and names each one as image, voice message, audio file or file. An SBX export holds chat files and voice messages only when private messages are part of it, and an import brings them back.
+- **Privacy.** Photos sent with the paperclip, PDFs and audio files keep the details they hold, and a voice message is a recording of the member's voice. Say so in your privacy policy.
+
+## Messenger
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Messenger is the messaging app on its own, full screen, without the community menus. It opens at `/community/messenger` (with your community address in place of `community`), and the Messages screen has an icon button for it, named **Open the Messenger app** when you point at it. With SpaceBay Pro you can give it an [address of its own](/spacebay/user-guide/settings/messages/#messenger-address), such as `/chat`.
+
+<img src="/spacebay/assets/screenshots/messenger-full.png" alt="The full-screen Messenger with the chat list and an open chat" width="1890" height="1422" data-lightbox="true" data-no-border />
+
+*Messenger, full screen.*
+
+## The message menu
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Every chat message has a three-vertical-dots button beside it. On a computer it shows when you point at the message. On a phone, press and hold the message. The menu has:
+
+- **Copy text.** Copies the words of the message. It is only there when the message has text.
+- **Download.** Shown for a message with a photo, a voice message or a file. With more than one attachment there is one Download item for each, named after the file when it has a name.
+- **Message info.** Shows the first lines of the message, who sent it (with their @username) and when. For each photo, file or voice message it also shows what is known about it: name, type, size, dimensions and length. With SpaceBay Pro it also shows [who has seen it, and when](#who-has-seen-it-and-when).
+- **Report.** Only on messages written by other people. It opens the report dialog. See [Moderation and reports](/spacebay/user-guide/moderation/).
+- **Delete for me.** Hides the message for you only, on all your devices. The other people in the chat still see it.
+- **Delete for everyone.** Only on your own messages (community managers and moderators also see it on other people's). SpaceBay asks you to confirm first. The message is removed for everyone and a "Message deleted" note stays in the chat. This cannot be undone.
+
+Photos open in a full-screen viewer when you click them. Photos you have picked but not yet sent, in the tray above the message box, open in the same viewer.
+
+<img src="/spacebay/assets/screenshots/photo-viewer.png" alt="A chat photo open in the full-window viewer with a download button" width="1890" height="1512" data-lightbox="true" data-no-border />
+
+*The photo viewer.*
+
+## Read receipts
+
+In a one-to-one chat, "Seen" appears next to the time of your latest message once the other person has read it.
+
+### Ticks, "Seen by" and "Played"
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay Pro 1.2.0 and SpaceBay 1.4.0 or newer, your own messages show ticks instead of the word "Seen":
+
+| What you see | One-to-one chat | Group chat |
+| --- | --- | --- |
+| One grey tick | Sent. | Sent. |
+| Two blue ticks | The other person has read it. | Every other member has read it. |
+
+If any member of a group has read receipts off, the ticks in that group stay grey.
+
+Under your newest message in a group chat, "Seen by 3" counts the people who have read it. Members who turned read receipts off are not counted.
+
+Your own voice messages and audio files show "Played" (in a group chat, "Played by 3") once someone else has started playing them. In an open chat it appears at the next live update. Where a group message shows "Played by", it takes the place of "Seen by".
+
+### Who has seen it, and when
+
+<span class="sb-badge sb-badge--pro">Pro</span> With SpaceBay Pro 1.2.0 and SpaceBay 1.4.0 or newer, **Message info** also shows when it was seen and played:
+
+- **On your own message:** each person in the chat, with a **Seen** field and, for a voice message or audio file, a **Played** field. They read "Not seen yet" and "Not played yet" until it happens, then show the date and time. Those who have seen or played it come first. In a group, people who joined after the message was sent are not listed.
+- **On someone else's message:** when you saw it and when you played it.
+
+Times are kept from this version on. A message that was seen earlier shows "Time not recorded". Members who turned read receipts off are not listed, and if yours are off you see "Turn on read receipts to see when messages are seen and played."
+
+<img src="/spacebay/assets/screenshots/message-info-voice.png" alt="The information window for a voice message, with sent, seen and played times" width="1890" height="1572" data-lightbox="true" data-no-border />
+
+*Message info on a voice message.*
+
+### Turning read receipts off
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Each member can turn receipts off: open the account menu → **Account settings**, clear **Send read receipts** and save. It works both ways:
+
+- Nobody in your chats sees when you have read their messages.
+- You do not see when they read yours. With Pro, your ticks stay grey.
+- With Pro, your listening is not recorded for "Played", and you see no "Played" yourself.
+- With Pro, the times you read messages are not recorded, and **Message info** shows you no one else's.
+
+The server leaves the read information out for a member who turned it off, so it is not only hidden on the page. The choice is part of the member's personal data export, and the suggested privacy policy text mentions it. See [Privacy and personal data](/spacebay/user-guide/privacy-and-gdpr/).
+
+Receipts are on for members who have not chosen. With Pro, an administrator can [change that default](/spacebay/user-guide/settings/messages/#read-receipts-by-default).
+
+## Blocking a member
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> Blocking has two levels:
+
+| Level | What it does |
+| --- | --- |
+| **Block messages only** (the default) | Neither of you can message the other. Everything else stays as it is: you still see each other's profiles, posts and comments. |
+| **Block completely** | No messages, and you do not see each other's posts or comments, or find each other in the member directory. The person you blocked can no longer open your profile. |
+
+To block, open the member's profile and choose the block button. A window asks "Block name?" and lets you pick the level, with **Block messages only** selected first. Choose **Block** to confirm. The other person is not told. A member can block up to 500 people, and community managers and moderators cannot be blocked.
+
+<img src="/spacebay/assets/screenshots/block-options.png" alt="The options for blocking a member" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*Choosing how to block a member.*
+
+On a blocked member's profile the block button is replaced by **Unblock**, which lifts the block at once. You can still open the profile of someone you blocked, so you can always unblock. The three-dot **Conversation options** menu in a one-to-one chat also has Block and Unblock; it always blocks messages only. To block completely, use the profile. To change the level, unblock and block again.
+
 Choose who can message whom and whether group chats are allowed under **Settings → Messages**.
 
-Voice and video calls in chats are part of SpaceBay Pro: see [Voice and video calls](/spacebay/pro/voice-and-video-calls/).
+## Chat info panel <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+Every open chat has an info panel with details about the person or the group, the files shared in the chat and a few options.
+
+<img src="/spacebay/assets/screenshots/chat-info-panel.png" alt="The Messages page with a one-to-one chat open and the Details panel on the right, showing the person's name, active status, quick actions, About, spaces in common and shared media. The call buttons come with SpaceBay Pro" width="2169" height="2442" data-lightbox="true" data-no-border />
+
+*A one-to-one chat with the panel open on the right. The phone and camera buttons in the chat header come with [SpaceBay Pro](/spacebay/pro/voice-and-video-calls/).*
+
+### Opening and closing it
+
+- Click the name and picture at the top of the chat, or the panel icon in the chat header (**Chat info** in a one-to-one chat, **Group info** in a group). Either one opens and closes the panel.
+- Close it with the **X** at the top of the panel. When the panel is a slide-over, **Escape** and a click outside it close it too.
+- The panel is open by default when the Messages area is at least about 1,030 pixels wide. It is the width of the Messages area that counts, not of the whole screen. The panel then sits beside the chat, and SpaceBay remembers whether you left it open or closed, for your account in that browser.
+- When there is less room, the panel starts closed and opens as a slide-over on top of the chat, 360 pixels wide, with a dark layer behind it. On a phone-sized screen it fills the screen and has a **Back to chat** arrow instead of the X. Your choice is not remembered while the panel is a slide-over.
+
+### In a one-to-one chat
+
+The panel shows these parts, from the top:
+
+- **Summary.** The person's photo, name (a link to their profile), headline, active status and the date they joined.
+- **Active status.** It reads **Active now** when the person was active in the last five minutes, and **Active** with a time, such as "2 hours ago", after that. It is left out when the person hides their active status or their profile is hidden. See [Hiding your active status](#hiding-your-active-status).
+- **Quick actions.** **View profile**, and **Mute** or **Unmute**. Mute works like **Mute this conversation** in the chat menu (see above). With SpaceBay Pro, the call buttons are here too.
+- **About.** The person's bio (four lines, with **Show more** for the rest), location, website and profile fields. Nothing shows when their profile is hidden or they filled in none of these.
+- **Achievements.** Their level, their points and up to six badges they earned, with **+N more** when there are more, and a **See all** link to their profile. It shows only while points and badges are on, and not for a hidden profile.
+- **Spaces in common.** The spaces you are both active in and that you may see, up to 20. A click opens the space.
+- **Shared in this chat.** See [Shared media](#shared-media).
+- **Privacy and support.** **Block** (or **Unblock**), **Report member**, the **Show when I am active** switch, and **Delete conversation**, which asks you to click again to confirm.
+
+### In a group chat
+
+- **Summary.** The group's pictures, its name and the number of members. The owner and admins see **Rename group**. So does every member when **Any member can add people** is on under **Settings → Messages**.
+- **Quick actions.** **Add people**, when you may add people and the group has room, and **Mute** or **Unmute**.
+- **Description.** Everyone in the group can read it (four lines, with **Show more**). The owner and admins see **Add** or **Edit** and can write up to 500 characters. Other members can only read it.
+- **Created by.** A line that says who created the group and on what date.
+- **Shared in this chat.** See [Shared media](#shared-media).
+- **Members.** The heading shows how many people are in the group. You come first, then the owner, the admins and the other members by name. The owner and admins carry an **Owner** or **Admin** label. A search box appears once the group has more than eight members. The list shows ten people, with **Show all** for the rest. The panel loads the first 50 people. In a bigger group it says "and N more members", and search covers only the people listed.
+- **Manager actions.** The owner and admins see a menu beside every member except themselves and the owner. **Make admin** or **Remove admin** changes the role, and **Remove from group** asks you to click again to confirm.
+- **Leave group.** Asks you to click again to confirm. If you own the group, the panel then tells you that ownership passes to an admin, or to the member who has been in the group longest.
+
+<img src="/spacebay/assets/screenshots/chat-info-panel-group.png" alt="The Messages page with a group chat open and the Details panel on the right, showing the group description and a list of members with Owner and Admin labels. The call buttons come with SpaceBay Pro" width="2169" height="2052" data-lightbox="true" data-no-border />
+
+*A group chat with the panel open. The phone and camera buttons in the chat header come with [SpaceBay Pro](/spacebay/pro/voice-and-video-calls/).*
+
+### Shared media
+
+The **Shared in this chat** card appears once the chat has something shared. It has four tabs, each with a count:
+
+| Tab | What it lists |
+| --- | --- |
+| **Media** | Photos sent with the image button. |
+| **Files** | PDFs, audio files and photos sent as files. |
+| **Links** | Web addresses found in text messages. SpaceBay does not open the pages. The count covers the latest 2,000 text messages; **See all** can go further back. |
+| **Voice** | Voice messages, with a player. |
+
+Each tab shows a short preview: 6 photos, 4 files, 4 links or 3 voice messages. When there is more, **See all** opens a list that covers the panel, grouped by month, with **Load more** at the bottom. A photo opens in a larger view. Deleted messages and their files are not listed.
+
+In a group, a member sees only what was shared after they joined, in the lists and in the counts. A one-to-one chat shows everything.
+
+### Hiding your active status
+
+Under **Account settings → Profile**, clear **Show when I am active** to hide when you were last active and that you are online. The same switch is in the **Privacy and support** part of the panel in a one-to-one chat. It is on by default. When it is off, other members see no active status for you, in the panel or on your profile. You can still see your own.
+
+Voice and video calls in chats are part of SpaceBay Pro: see [Voice and video calls](/spacebay/pro/voice-and-video-calls/). With Pro, the panel also shows the call buttons and the person's shop: see [Member shops](/spacebay/pro/member-shops/#a-shop-in-the-chat-panel-pro-since-pro-120).

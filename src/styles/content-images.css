@@ -15,16 +15,6 @@
   border: none;
 }
 
-/* ── Phone screenshots: a fixed height, centred, instead of the full column width ── */
-
-.sl-markdown-content img[src*="mobile"] {
-  display: block;
-  width: auto;
-  height: auto;
-  max-height: 520px;
-  margin: 1rem auto;
-}
-
 /* ── Lightbox trigger cursor ── */
 
 .sl-markdown-content img[data-lightbox="true"] {
@@ -68,6 +58,13 @@
   cursor: default;
   transform: scale(0.92);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Framed screenshots carry their own window and background: no extra border or corner. */
+.spacebay-lightbox-overlay img[src*="/screenshots/"] {
+  border: none;
+  border-radius: 0;
+  background: none;
 }
 
 .spacebay-lightbox-overlay[data-visible] img {

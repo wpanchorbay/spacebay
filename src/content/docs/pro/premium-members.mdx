@@ -17,7 +17,7 @@ When someone becomes premium, they join your premium spaces. When premium ends, 
 - Premium members join your premium spaces, and can get a premium badge.
 - Members who are not premium, and visitors who are not logged in, see a **Premium** link in the community menu. It opens a page that lists the premium spaces they can see, with your own button text and link. Visitors see the link only when you set an **Upgrade address**. They also get a **Log in** link that brings them back to this page. Visitors never see secret spaces in the list. A member sees a secret space only if they are in it or were invited to it.
 - A free member cannot join a premium space. They see an **Upgrade to join** button, a locked view and a **Premium** pill. See [Joining a premium space](#joining-a-premium-space).
-- A request to join a premium space from a premium member is approved by itself. Other members cannot ask to join. They see **Upgrade to join** instead.
+- A request to join a premium space from a premium member is approved by itself, unless the member left that space or was removed from it. Then the request waits for staff. Other members cannot ask to join. They see **Upgrade to join** instead.
 - Optional: keep access for a few days after the role is removed (grace days), give different roles different spaces (levels), and give premium by hand with an end date.
 - Optional: only premium members can start new chats.
 
@@ -84,7 +84,7 @@ SpaceBay shows a warning in these cases:
 
 ## Premium spaces are private
 
-<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A premium space is always private or secret. When you tick a public space, the screen says it will become private, and saving the settings makes it private. You cannot set it back to public until you remove it from premium.
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A premium space is always private or secret. When you tick a public space, the screen says it will become private, and saving the settings with **Premium members** on makes it private. You cannot set it back to public until you remove it from premium.
 
 ## Keep access after the role is removed
 
@@ -227,7 +227,7 @@ A store plugin can ask `spacebay_pro_can_buy_premium( $user_id )` before checkou
 
 - People who manage the space can still join.
 - An invited person can still accept the invite. So an invite from a space admin lets a free member in.
-- A member whose level opens the space can join, and join again after leaving.
+- A member whose level opens the space can ask to join, and the request is approved by itself. After the member left the space or was removed from it, a new request waits for staff to approve it.
 
 The check works only while Pro runs. When Pro is off, or **Premium members** is off or not yet applied, nobody is refused for lack of premium, and joins work as they do for any other space.
 
@@ -328,13 +328,13 @@ add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
 - **Turning the feature off removes no one.** The only bulk removal is `wp spacebay premium remove-synced --yes`.
 - **Removals are silent.** Members are not told when SpaceBay removes them from a space.
 - **On a multisite network, each site uses its own roles.** A super admin is not premium just for being one.
-- **Export and import.** The premium settings go with an export, including the grace days and the levels. The premium spaces, and the spaces inside each level, are matched to the spaces that are imported (a space that cannot be matched is dropped from the list). Premium given by hand is not exported or imported, and neither is the record of who SpaceBay seated. After an import, give premium by hand again if you need it. If the file has any premium setting, **Premium members** arrives **turned off** on the new site, because a role with the same name can mean something else there. Check the roles, turn it on and run the review. See [Import and export](/spacebay/pro/import-and-export/).
+- **Export and import.** The premium settings go with an export, including the grace days and the levels. The premium spaces, and the spaces inside each level, are matched to the spaces that are imported (a space that cannot be matched is dropped from the list). Premium given by hand is not exported or imported, and neither is the record of who SpaceBay seated. An import does not create your paid plans either. After an import, add your plans again under **SpaceBay → Plans**, and give premium by hand again if you need it. If the file has any premium setting, **Premium members** arrives **turned off** on the new site, because a role with the same name can mean something else there. Check the roles, turn it on and run the review. See [Import and export](/spacebay/pro/import-and-export/).
 
 ## Known limits
 
 - **A member in the grace days cannot rejoin a space they left.** Grace keeps the seats a member has. It does not open new ones. This is by design.
 - **An invite from a space admin lets a free member in.** The join check does not stop an invited person.
-- **Premium given by hand is not exported.** Give it again on the new site.
+- **Premium given by hand and paid plans are not carried by an import.** Give premium again and add the plans again on the new site.
 - **A premium member can buy again.** The page does not say that this adds time, or show their plan name and end date.
 - **The join check is off** when Pro is off, or when **Premium members** is off or not yet applied.
 - **The list of seats given by hand is slow on a very large site.**

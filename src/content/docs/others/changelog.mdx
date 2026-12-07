@@ -21,6 +21,7 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 - New: Site Health checks that the private files folder cannot be read directly, and that the site uses HTTPS.
 - Developers: new filter `spacebay_receipts_hidden_default` (hidden, user ID) sets read receipts for members who have not chosen. The user option `spacebay_hide_receipts` is now 1 (off), 0 (on) or not set.
 - Developers: new extension hook `messages.voice.play` runs when a member starts a sound from someone else (receives `{ message, media }`).
+- Developers: add-ons can store an extra private picture beside a chat file and show it: the action `spacebay_chat_media_uploaded`, the filters `spacebay_media_item` and `spacebay_private_media_variant`, the slots `messages.file.top` and `messages.file.meta` and the JS filter `messages.upload.fields`.
 - Developers: extension API version 7. New slot `messages.bubble.receipt` (props message, conversation, reads, seen, lastMine) under every chat message.
 - New: a "more" button beside every chat message (on hover, or a long press on a phone) with Copy text, Report, Delete for me and Delete for everyone. Delete for me hides a message for you only, on all your devices. Delete for everyone is for your own messages and asks you to confirm. For developers: REST `POST /messages/{id}/hide`, and the message object has `can_delete`.
 - New: drag photos and files from your computer onto an open chat to attach them.
@@ -56,6 +57,7 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 
 ### SpaceBay Pro 1.2.0 <span class="sb-badge sb-badge--pro">Pro</span>
 
+- New: PDF previews in chat. A PDF sent with the paperclip shows its first page, the number of pages and the size. A password-locked or damaged PDF is sent as a plain file.
 - New: "Message info" also shows who has seen your message and when, and who played your voice message or audio file and when. Messages seen before this update show "Time not recorded". It follows the "Send read receipts" setting both ways. Needs SpaceBay 1.4.0.
 - New: your chat messages show a tick when sent and two blue ticks when read. In a group chat they turn blue once every other member has read the message; they stay grey if someone has read receipts off. Needs SpaceBay 1.4.0.
 - New: "Read receipts on by default", under Settings, Messages, sets receipts for members who have not chosen in their account settings. Needs SpaceBay 1.4.0.

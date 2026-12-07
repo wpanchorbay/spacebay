@@ -100,6 +100,8 @@ if ( ! defined( 'SPACEBAY_EXTENSION_API' ) || (int) SPACEBAY_EXTENSION_API < 2 )
 
 **The voice play hook.** <span class="sb-badge sb-badge--since">Since 1.4.0</span> The portal hook `messages.voice.play` runs when a member starts a voice message or audio file sent by someone else. It receives `{ message, media }`. SpaceBay Pro uses it to record "Played".
 
+**Chat files.** <span class="sb-badge sb-badge--since">Since 1.4.0</span> The portal slots `messages.file.top` (above a file row) and `messages.file.meta` (the size line under the name) get `media` and `place` (`bubble`, `moderation` or `info`). The JS filter `messages.upload.fields` adds form fields to a chat upload: it receives the fields so far and `{ file, purpose, signal, maxBytes }`, and may return a Promise. A Blob value goes up as a file. SpaceBay waits at most 8 seconds; on a failure or a timeout the file goes up without your fields.
+
 **The read receipt slot.** <span class="sb-badge sb-badge--since">Since 1.4.0</span> The portal slot `messages.bubble.receipt` sits in the line under every chat message, after the time. Its own content is the word "Seen" under your last message in a one-to-one chat. Your component receives these props:
 
 | Prop | What it is |

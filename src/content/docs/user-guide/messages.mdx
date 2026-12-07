@@ -19,12 +19,23 @@ Members send private messages from **Messages** in the sidebar, where a red numb
 
 - **One-to-one and group chats.** Pick one person for a private chat, or several to start a group and give it a name. The person who starts a group can add and remove people; anyone can leave. People added to a group later see only messages from the day they joined. One-to-one chats keep the full history. When the owner leaves, the longest-standing member takes over.
 - **Writing.** Enter sends, Shift+Enter adds a new line. Messages support **bold**, *italic*, links, lists and up to 10 attachments (see [Photos, files and voice messages](#photos-files-and-voice-messages)). Blocked words are hidden with stars, or the message is refused if blocked words are set to refuse. See [The message menu](#the-message-menu) for copying, downloading, reporting and deleting.
-- **Live updates.** An open chat checks for new messages every 3 seconds while the conversation is going, and less often once it has been quiet for a minute (every 6 seconds, then every 15). The unread badge refreshes every 15 seconds while the member is using the community (every 5 seconds when Pro calls are on) and every 30 to 60 seconds when the page is open but nobody is using it. Coming back to the page checks at once. See [Read receipts](#read-receipts) for "Seen".
+- **Live updates.** New messages appear without reloading the page. See [How live updates work](#how-live-updates-work).
 - **Emails.** If a message is still unread after 15 minutes, the member gets one email for that conversation (not one per message). Members can turn this off under **Account settings → Email notifications**, or mute the conversation (see below).
 - **Muting.** Open a chat and choose the three-dot **Conversation options** button in its header, then **Mute this conversation**. Muting is private to the member who does it and only changes their own view. A muted conversation sends no unread-messages email and its messages are left out of the red unread number in the sidebar. It keeps its place in the list with a small crossed-out bell, and its own unread count still shows next to it. Muting does not stop messages arriving, hide the chat or block the person. To undo it, open the same menu and choose **Turn notifications on**.
 - **Safety.** Members can [block](#blocking-a-member) someone, and **report** a message from its menu. A report sends the message to the moderation queue, where moderators can keep or delete it. Moderators only see messages that were reported. Suspended or waiting members cannot send messages.
 
 Since 1.1.0, a member can only start a chat with, or add to a group, people who belong to the community. Replies in a chat that already exists stay open. A member can start 10 chats and reach 30 new people an hour; managers are not limited. The first email to someone who has not yet written in a chat is plain: it has no message text, no chat title and no sender name.
+
+## How live updates work
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> The community asks your site what changed and updates what is on screen. This runs for active members while messages are turned on.
+
+- **One tab does the work.** With the community open in several tabs of one browser, one tab checks for all of them, and a tab you are looking at takes over. On a site without HTTPS, or in an older browser, each tab checks for itself.
+- **An open chat** checks every 3 seconds. After a quiet minute it checks every 6 seconds, and after 5 quiet minutes every 15.
+- **With no chat open,** the unread counts refresh every 15 seconds while you use the community (every 5 with Pro calls on). They slow to 30 seconds after 2 idle minutes and 60 after 10 (every 10 with calls). A hidden tab checks every 60 seconds (every 20 with calls).
+- **Deleted messages update in open chats.** A message deleted for everyone turns into "Message deleted". A message you delete for yourself disappears from your chat. A chat you leave disappears from your list.
+
+Coming back to the page checks at once. See [Read receipts](#read-receipts) for "Seen".
 
 ## Photos, files and voice messages
 
@@ -94,7 +105,7 @@ If any member of a group has read receipts off, the ticks in that group stay gre
 
 Under your newest message in a group chat, "Seen by 3" counts the people who have read it. Members who turned read receipts off are not counted.
 
-Your own voice messages and audio files show "Played" (in a group chat, "Played by 3") once someone else has started playing them. It is not instant: you see it after you load the chat again. Where a group message shows "Played by", it takes the place of "Seen by".
+Your own voice messages and audio files show "Played" (in a group chat, "Played by 3") once someone else has started playing them. In an open chat it appears at the next live update. Where a group message shows "Played by", it takes the place of "Seen by".
 
 ### Who has seen it, and when
 

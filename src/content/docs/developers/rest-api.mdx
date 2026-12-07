@@ -19,6 +19,7 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/me/security`, `/me/password` | GET, PUT | Logged-in members. Changing the password needs the current one. |
 | `/me/stats` | GET | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
 | `/me/pulse` | GET | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
+| `/me/sync` <span class="sb-badge sb-badge--since">Since 1.4.0</span> | GET | Logged-in members. What changed since a point in time, for live chat. See [Chat sync](#chat-sync). |
 | `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. With Pro, each chat in `GET /conversations` also has `calls`: `off`, `voice`, `video` or `video_only`. |
 | `/conversations/{id}/info` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
 | `/conversations/{id}/media` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
@@ -107,6 +108,23 @@ The lists hold only published messages, so a deleted message and its files are g
 
 Send `description` to `PATCH /conversations/{id}` (up to 500 characters; plain text, tags are removed). It works for groups only and is ignored in a direct chat. Only the owner and admins may set it; anyone else gets 403 `spacebay_rest_forbidden`. Like a rename, it counts toward the limit on group changes. The answer is the conversation, as for the other PATCH changes. The description comes back in `/conversations/{id}/info`.
 
+## Chat sync
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> `GET /spacebay/v1/me/sync` returns what changed for the logged-in member since their last request. The portal uses it to keep chats live. The answer is never cached.
+
+| Parameter | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `cursor` | integer | `0` | The `cursor` of the last answer. |
+| `open` | string | empty | Up to 5 chat IDs on screen, separated by commas. |
+| `pulse` | boolean | `false` | Also return the same counts as `/me/pulse`. |
+
+- **Nothing new:** only `cursor` comes back.
+- **Start again:** `reset` is `true` when `cursor` is 0, too old, ahead of the newest change, or more than 200 changes behind. Load your chats again, then go on with the new `cursor`.
+- **Changes:** `reset` is `false`. `conversations` lists changed chats, `gone` lists chats the member can no longer see, `notifications` says whether notifications changed, and `pulse` holds the counts.
+- **Open chats:** `open` has an entry for each named chat that changed, with `items` (messages), `has_more` (always `false`), `read` (who has read up to which message), `hidden` (messages the member deleted for themselves) and `reload` (load the chat again). Message items pass through the `spacebay_conversation_messages` filter. When messages are turned off, no chat parts are sent.
+
+An answer can repeat data you already have, so apply changes in a way that is safe to repeat.
+
 ## Community home location <span class="sb-badge sb-badge--since">Since 1.3.0</span>
 
 The settings route has one new setting and one new read-only field. For what they do, see [Community home location](/spacebay/user-guide/community-home-location/).
@@ -170,7 +188,7 @@ These endpoints exist only while SpaceBay Pro is active. They use the same `/wp-
 
 ### Premium members endpoints <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
 
-The premium routes are under their own base, `/wp-json/spacebay-pro/v1/`. Every one of them needs the `spacebay_manage` capability (community managers). A visitor who is not logged in gets 401, and a member without the capability gets 403. For what the feature does, see [Premium members](/spacebay/pro/premium-members/).
+The premium routes are under their own base, `/wp-json/spacebay-pro/v1/`. The routes in this table need the `spacebay_manage` capability (community managers). A visitor who is not logged in gets 401, and a member without the capability gets 403. For what the feature does, see [Premium members](/spacebay/pro/premium-members/).
 
 | Endpoint | Method | What it does |
 | --- | --- | --- |
@@ -234,3 +252,24 @@ A grant is returned as:
 `role_name` is empty when `role` is empty. `until` is `0` for no end. `status` is `active`, `paused` or `ended`. `by_name` is the manager who gave it, and `at` is when (a Unix time).
 
 **`GET /premium/hand-seats`** lists active seats in premium spaces that the sync did not make. The sync never removes them. Take a seat away with the free route `DELETE /spaces/{id}/members/{user_id}`. Parameters: `space_id` (default 0 for all premium spaces) and `page` (default 1). A `space_id` that is not a premium space gets 400 `spacebay_pro_not_premium_space`. It returns `items`, `total` and `pages` (20 a page). Each item has `user_id`, `user_name`, `space_id`, `space_title`, `role` (the member's role in the space) and `joined_at` (an ISO time).
+
+### Premium plans (spacebay-pro)
+
+<span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> Routes for [paid plans](/spacebay/pro/premium-members/#sell-plans-with-woocommerce), under `/wp-json/spacebay-pro/v1/`. All of them need a logged-in user.
+
+| Endpoint | Method | What it does |
+| --- | --- | --- |
+| `/premium/plans` | GET | Community managers get every plan with its product's state and the plan settings. Members get the plans for sale, the currency and `blocker` (why they cannot buy now). A manager can add `view=member`. |
+| `/premium/plans` | POST | Creates a plan: `name`, `price`, `period`, `level`, `enabled`. |
+| `/premium/plans/{id}` | POST, PUT, PATCH | Changes a plan. |
+| `/premium/plans/{id}` | DELETE | Deletes a plan. A plan that was ever ordered is archived instead. |
+| `/premium/plans/{id}/archive` | POST | Stops selling a plan. |
+| `/premium/plans/{id}/recreate` | POST | Makes the plan's product again. Takes `name` and `price`. |
+| `/premium/me` | GET | The member's premium: `is_premium`, `can_buy`, `paid` (plan records) and `open_order`. |
+| `/premium/checkout` | POST | Starts a checkout for `plan_id` and returns `checkout_url`. |
+| `/premium/checkout` | DELETE | Leaves the plan checkout and brings the shop cart back. |
+| `/premium/orders` | GET | The member's plan orders, newest first. Takes `page`. |
+| `/premium/orders/{id}` | GET | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
+| `/premium/orders/{id}/cancel` | POST | Cancels an unpaid (pending or failed) plan order. |
+
+Changing plans also needs the WooCommerce rights to edit and publish products. Another member's order gets 404.

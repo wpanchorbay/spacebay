@@ -95,7 +95,7 @@ A former address is not redirected when a page or post of your site now answers 
 
 The current **Page address** word follows its own rule while the community is at the home address. With pretty permalinks, links under it are redirected to the home address whether or not the list shows it, unless the word is also a community page name such as `events`.
 
-A redirect from a former home address to a page address adds `sb_from=root` to the address. If nothing is found at an address that carries it, SpaceBay does not redirect again. This prevents a loop in a browser that still remembers the permanent redirect of 1.3.0 or 1.3.1.
+A redirect from a former home address to a page address adds `sb_from=root` to the address. If nothing is found at an address that carries it, SpaceBay does not send it on from a former home address again. A later change of the **Page address** still redirects it. This prevents a loop in a browser that still remembers the permanent redirect of 1.3.0 or 1.3.1.
 
 ### See and remove former addresses
 

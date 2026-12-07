@@ -118,10 +118,10 @@ Send `description` to `PATCH /conversations/{id}` (up to 500 characters; plain t
 | `open` | string | empty | Up to 5 chat IDs on screen, separated by commas. |
 | `pulse` | boolean | `false` | Also return the same counts as `/me/pulse`. |
 
-- **Nothing new:** only `cursor` comes back.
+- **Nothing new:** only `cursor` comes back (with `pulse` set, you get the empty change lists and the counts instead).
 - **Start again:** `reset` is `true` when `cursor` is 0, too old, ahead of the newest change, or more than 200 changes behind. Load your chats again, then go on with the new `cursor`.
 - **Changes:** `reset` is `false`. `conversations` lists changed chats, `gone` lists chats the member can no longer see, `notifications` says whether notifications changed, and `pulse` holds the counts.
-- **Open chats:** `open` has an entry for each named chat that changed, with `items` (messages), `has_more` (always `false`), `read` (who has read up to which message), `hidden` (messages the member deleted for themselves) and `reload` (load the chat again). Message items pass through the `spacebay_conversation_messages` filter. When messages are turned off, no chat parts are sent.
+- **Open chats:** `open` has an entry for each named chat that changed, with `items` (messages), `has_more` (always `false`), `read` (who has read up to which message), `hidden` (messages the member deleted for themselves) and `reload` (load the chat again). Message items pass through the `spacebay_conversation_messages` filter. When messages are turned off, `conversations`, `gone` and `open` stay empty.
 
 An answer can repeat data you already have, so apply changes in a way that is safe to repeat.
 
@@ -272,16 +272,21 @@ A grant is returned as:
 | `/premium/orders/{id}` | GET | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
 | `/premium/orders/{id}/cancel` | POST | Cancels an unpaid (pending or failed) plan order. |
 
-Creating, changing, deleting, archiving and recreating plans needs the `spacebay_manage` capability plus the WooCommerce rights `edit_products` and `publish_products`. Without them the answer is 403 `spacebay_pro_plan_products_forbidden`.
+Creating, changing, deleting, archiving and recreating plans needs the `spacebay_manage` capability plus the WooCommerce rights `edit_products` and `publish_products`. A manager without the WooCommerce rights gets 403 `spacebay_pro_plan_products_forbidden`.
 
 | Error code | Status | When |
 | --- | --- | --- |
 | `spacebay_pro_plan_invalid` | 400 | A plan field is not valid. |
 | `spacebay_pro_plan_limit` | 400 | The site already has 50 plans. |
-| `spacebay_pro_plan_no_store` | 409, 503 | 409 when changing plans without WooCommerce 8.2 or newer; 503 when the store is not available at checkout. |
+| `spacebay_pro_plan_no_store` | 409, 503 | 409 when creating or recreating a plan without WooCommerce 8.2 or newer, active; 503 when the store is not available at checkout. |
 | `spacebay_pro_plan_not_found` | 404 | No such plan. |
 | `spacebay_pro_plan_product_ok` | 409 | The plan already has its product. |
+| `spacebay_pro_plan_product_missing`, `spacebay_pro_plan_product_wrong_type` | 409 | A change of name or price when the plan's product is gone or is no longer a simple product. Recreate the product first. |
 | `spacebay_pro_plan_product_save` | 500 | The product could not be saved. |
 | `spacebay_pro_plan_busy` | 409 | The checkout is still being prepared. Try again in a moment. |
+| `spacebay_pro_plan_open_order` | 409 | The member has an unfinished plan order (pending, on hold or failed). `order_id` names it. |
+| `spacebay_pro_plan_cannot_buy` | 403 | The member may not buy (for example a suspended account, or `spacebay_pro_can_buy_premium` said no). |
+| `spacebay_pro_plan_archived`, `_disabled`, `_product`, `_price`, `_level`, `_premium_off` | 403 | The plan cannot be sold now: archived, off, its product is not usable, its price is 0, its level is not a premium role, or **Premium members** is off. |
+| `spacebay_pro_plan_stale_checkout` | 409 | From the store's checkout (Store API), not these routes: the checkout page is from an earlier plan checkout. Reload it. |
 | `spacebay_pro_premium_order_not_found` | 404 | No such order, or it belongs to another member. |
 | `spacebay_pro_premium_order_not_cancellable` | 409 | The order is not pending or failed. |

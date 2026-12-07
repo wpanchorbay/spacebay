@@ -170,7 +170,7 @@ curl --user 'USERNAME:APPLICATION PASSWORD' \
 
 SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The other routes are listed under [REST API](/spacebay/developers/rest-api/#premium-plans-spacebay-pro). A site can have up to 50 plans. Deleting a plan that was ever ordered archives it instead.
 
-Two store settings have no dashboard field either. Change them with `PUT /spacebay/v1/settings`, with the same rights:
+Two store settings have no dashboard field either. Change them with `PUT /spacebay/v1/settings`, with the same rights. Without the WooCommerce rights the old value is kept, with no error:
 
 - `premium_paid_grace_days`: days (0 to 30) a plan keeps access after its end. The default is 0.
 - `premium_offline_payments`: `true` lets members use bank transfer, cheque or cash on delivery for plans. The default is `false`.
@@ -191,7 +191,7 @@ Good to know:
 
 ### The order page
 
-The order page shows the plan, the total and the payment status. While the payment is waiting, it checks again every few seconds for about a minute. An order that is pending or failed has **Pay now** and **Cancel order**. A plan order that is still unpaid 24 hours after it was made is cancelled.
+The order page shows the plan, the total and the payment status. While the payment is waiting, it checks again every few seconds for about a minute. An order that is pending or failed has **Pay now** and **Cancel order**. A plan order that is still pending or failed 24 hours after it was made is cancelled by the hourly check. An order on hold is not cancelled.
 
 ### When a plan order gives access
 
@@ -201,7 +201,7 @@ The order page shows the plan, the total and the payment status. While the payme
 - **An order that goes back to on hold or pending** pauses access until it is paid.
 - **Buying the same level again** adds the time after the current end.
 
-Bank transfer, cheque and cash on delivery are not offered for plans unless you turn them on. When they are on, the order waits on hold until you mark it Completed.
+Bank transfer, cheque and cash on delivery are not offered for plans unless you turn them on. When they are on, the order waits on hold until you mark it Processing or Completed.
 
 Paid plan records are part of the WordPress personal data export and erase tools.
 

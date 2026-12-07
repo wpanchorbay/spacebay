@@ -147,33 +147,24 @@ You need WooCommerce 8.2 or newer, **Premium members** turned on and a first rea
 
 ### Create a plan
 
-:::caution
-Pro 1.2.0 has no dashboard screen for plans yet. You create and change plans through the REST API.
-:::
-
-You need the right to manage SpaceBay settings and the WooCommerce rights to edit and publish products. One way is to send the request with a WordPress application password:
-
-```bash
-curl --user 'USERNAME:APPLICATION PASSWORD' \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Premium, 1 month","price":"10","period":"1m","level":"","enabled":true}' \
-  https://example.com/wp-json/spacebay-pro/v1/premium/plans
-```
+In the dashboard, open **SpaceBay > Plans** and add a plan. You need the right to manage SpaceBay settings and the WooCommerce rights to edit and publish products. Without the WooCommerce rights you can only read the screen.
 
 | Field | What it means |
 | --- | --- |
-| `name` | The plan name members see. Needed. |
-| `price` | The price in your store's currency. Needed. A plan priced at 0 is not offered. |
-| `period` | `1m` (default), `3m`, `6m`, `1y` or `lifetime`. |
-| `level` | Empty gives what every premium member gets. A premium role slug gives that [level](#levels). |
-| `enabled` | `true` to sell it. A new plan is off unless you send this. |
+| Name | The plan name members see. |
+| Price | The price in your store's currency. A plan priced at 0 is not offered. |
+| How long it lasts | 1 month, 3 months, 6 months, 1 year or Lifetime. |
+| Level | What every premium member gets, or the extra [level](#levels) of one premium role. |
+| Offer this plan for sale | Whether members can buy it. |
 
-SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The other routes are listed under [REST API](/spacebay/developers/rest-api/#premium-plans-spacebay-pro). A site can have up to 50 plans. Deleting a plan that was ever ordered archives it instead.
+SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The screen says when something is wrong with a plan's product and offers the repair: **Make product again** when it is missing or of another type, **Publish product** when it is not published, and **Link product again** when it is no longer marked as that plan's product. A site can have up to 50 plans, archived plans included. Deleting a plan that was ever ordered archives it instead, and an archived plan cannot be brought back.
 
-Two store settings have no dashboard field either. Change them with `PUT /spacebay/v1/settings`, with the same rights. Without the WooCommerce rights the old value is kept, with no error:
+The same screen has two payment terms:
 
-- `premium_paid_grace_days`: days (0 to 30) a plan keeps access after its end. The default is 0.
-- `premium_offline_payments`: `true` lets members use bank transfer, cheque or cash on delivery for plans. The default is `false`.
+- **Days of access after a paid plan ends:** 0 to 30. The default is 0.
+- **Allow offline payment methods:** lets members use bank transfer, cheque or cash on delivery for plans. The order waits on hold, and gives no access, until you mark it completed. It is off by default.
+
+Developers can do the same through the [REST API](/spacebay/developers/rest-api/#premium-plans-spacebay-pro). Over REST, the two payment terms are the settings `premium_paid_grace_days` and `premium_offline_payments`. Without the WooCommerce rights the old value is kept, with no error.
 
 ### How a member buys a plan
 
@@ -330,7 +321,6 @@ add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
 - **A member in the grace days cannot rejoin a space they left.** Grace keeps the seats a member has. It does not open new ones. This is by design.
 - **An invite from a space admin lets a free member in.** The join check does not stop an invited person.
 - **Premium given by hand is not exported.** Give it again on the new site.
-- **There is no dashboard screen for plans yet.** See [Create a plan](#create-a-plan).
 - **A premium member can buy again.** The page does not say that this adds time, or show their plan name and end date.
 - **The join check is off** when Pro is off, or when **Premium members** is off or not yet applied.
 - **The list of seats nobody at SpaceBay gave is slow on a very large site.**

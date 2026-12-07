@@ -59,8 +59,11 @@ These are for a throwaway local demo site only. Never use them anywhere else.
 - **Free-plugin screenshots are taken with SpaceBay Pro deactivated.** Pro adds a **Shop** item to the navigation and
   shop strips to some pages, and the free docs must not show them.
 - **Pro screenshots are taken with SpaceBay Pro active.** These are `plugins-row`, `messages-settings`,
-  `admin-profile-fields`, `shop-admin`, `shop-page`, `admin-login-settings` and `account-security`. The chat shots are free-plugin shots, so they show no PDF page preview
-  (that is Pro).
+  `admin-profile-fields`, `shop-admin`, `shop-page`, `admin-login-settings`, `account-security`, and the new Pro shots:
+  calls, voice and PDF chats, badges, event limits, member shops, the Licence section and `premium-*`. The older chat
+  shots are free-plugin shots, so they show no PDF page preview (that is Pro).
+- Premium data comes from `premium.php`, the plan order from `buy.mjs`, the call shots from `call-docs.mjs`
+  (all in the framing tools folder; run them on a throwaway site only).
 - Pro data: the shop **Mercer Print Studio** (owner Sam Mercer) with 3 products and 1 more awaiting review, and 1
   pending shop request. This data is not in `seed/`; it is set up on the site before the Pro shots.
 
@@ -68,7 +71,7 @@ These are for a throwaway local demo site only. Never use them anywhere else.
 
 - Chrome through Playwright, gravatar and web fonts blocked, the WordPress admin bar hidden on community pages.
 - Desktop capture sizes differ per shot (see `shoot.mjs`); `SCREENSHOTS.md` lists the size of each framed file.
-  Each phone screen is 430x932 at 4x; the finished light and dark pair is 2480x2096, shown at 1240x1048.
+  Each phone screen is 430x932 at 4x; the finished light and dark pair is 2480x2192, shown at 1240x1096.
 - Dates in the data are relative to today, so seed again and take all shots on the same day.
 - Look at each file before it goes in: no real names, no emoji in the header greeting, nothing cut off.
 

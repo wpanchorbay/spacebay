@@ -27,6 +27,10 @@ When someone becomes premium, they join your premium spaces. When premium ends, 
 
 A member sees "You're a premium member" or "Join premium" at the top. Each space is a card with a **Locked** pill when the member cannot open it yet, a privacy pill, the member count, the description and a line about the level that opens it. Managers see "You manage this community, so every space is open to you".
 
+<img src="/spacebay/assets/screenshots/premium-plans.png" alt="The Premium page a member sees, with plans and locked spaces" width="1656" height="1782" data-lightbox="true" data-no-border />
+
+*The Premium page.*
+
 ## How it works
 
 **With a role, SpaceBay follows the role your store plugin sets.** It does not know about renewals or cards. If the role is there, the person is premium. A paid plan and [premium given by hand](#give-premium-by-hand) make a person premium too, without a role.
@@ -49,11 +53,19 @@ You can look at the result first. Nothing changes for any member until you apply
 
 **When no seat would change.** Before your first Apply, for example when nobody has a premium role yet, the button reads **Start premium**. Select it, read the **Start premium?** window (*No seats change now. From now on SpaceBay keeps premium seats up to date by itself.*) and select **Start premium**. SpaceBay says *Premium has started.* After premium has started, a review with nothing to add or remove has its button off, reading **Nothing to change**.
 
+<img src="/spacebay/assets/screenshots/premium-start-confirm.png" alt="The Start premium confirmation window" width="1770" height="1422" data-lightbox="true" data-no-border />
+
+*The Start premium window.*
+
 If you changed a setting and have not saved it, the review button reads **Save and review changes**. It saves first, then starts the review. If the save fails, no review runs.
 
 Until you apply the first real run, turning the feature on changes nothing: no seats, no menu link, no upgrade notice. The status block says *On, not started: review and apply to begin*. This is on purpose: it lets you check the roles and the spaces first.
 
 The review has three lists: **Added**, **Removed** and **Kept as they are**. Each kept member has a reason, for example *Blocked in this space*, *Left or was removed by staff*, *Space admin or moderator*, *Account is suspended or waiting for approval*, *Has an invite waiting*, *Space is archived* or *Space is no longer premium, so the seat stays*. It also counts the badges to be given and taken back.
+
+<img src="/spacebay/assets/screenshots/premium-review.png" alt="The review of who would be added and removed, with the Apply button" width="1770" height="1632" data-lightbox="true" data-no-border />
+
+*Reviewing the changes before you apply them.*
 
 The **Status** block shows how many **Premium members** you have, the **Seats added for premium** and the time of the **Last check**.
 
@@ -81,6 +93,10 @@ SpaceBay shows a warning in these cases:
 | Upgrade button text | Up to 60 characters. Empty means *Upgrade*. The button shows to people who are not premium. |
 | Messages | Off by default. When on, only premium members can start new conversations. A member who is not premium can still write in conversations they already have, and can write to staff. Staff are never stopped. This also covers new group chats and adding people to a group. |
 | Also remove from spaces no longer premium | A choice for one review, not a saved setting. See [What SpaceBay does and does not do](#what-spacebay-does-and-does-not-do). |
+
+<img src="/spacebay/assets/screenshots/premium-settings.png" alt="The Premium members settings" width="1770" height="1932" data-lightbox="true" data-no-border />
+
+*Settings → Premium members.*
 
 ## Premium spaces are private
 
@@ -133,6 +149,10 @@ A developer can narrow the spaces of one member with the `spacebay_pro_premium_s
 
 A member has one record. It can be **Active**, **Paused** or **Ended**. A record has the buttons **Pause** or **Resume**, **Change date**, **End** and **Delete**.
 
+<img src="/spacebay/assets/screenshots/premium-given-by-hand.png" alt="The list of members given premium by hand" width="1175" height="2211" data-lightbox="true" data-no-border />
+
+*Premium given by hand.*
+
 - **It counts like a role.** The seats, the badge and the chat rule all follow it. If the member also has a premium role, they get both.
 - **Pausing, ending, deleting and an end date that passes** remove access at the next check, with no grace days. The hourly check picks up an end date within an hour.
 - **Resuming** seats the member again at once, without a new welcome notice.
@@ -161,6 +181,10 @@ In the dashboard, open **SpaceBay → Plans** and select **Add plan** (on an emp
 | Offer this plan for sale | Whether members can buy it. |
 
 SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The screen says when something is wrong with a plan's product and offers the repair: **Make product again** when it is missing or of another type, **Publish product** when the plan is switched on but its product is not published, and **Link product again** when it is no longer marked as that plan's product. A site can have up to 50 plans, archived plans included. Deleting a plan that was ever ordered archives it instead, and an archived plan cannot be brought back.
+
+<img src="/spacebay/assets/screenshots/premium-plans-admin.png" alt="The Plans screen in the SpaceBay admin with three plans" width="1770" height="1632" data-lightbox="true" data-no-border />
+
+*SpaceBay → Plans.*
 
 The same screen has two payment terms:
 
@@ -196,6 +220,10 @@ The page is titled **Your plan order**. A heading says where the order stands, w
 | This order was cancelled | The order was cancelled. |
 | This order was refunded | The order was refunded. |
 
+<img src="/spacebay/assets/screenshots/premium-order.png" alt="A plan order page, waiting for confirmation of the payment" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*An order waiting for confirmation.*
+
 While the payment is waiting, the page checks again every few seconds for about a minute. Then it says you can leave the page, and that your plan starts as soon as the payment is confirmed. An order that is pending or failed has **Pay now** and **Cancel order**. A paid order has **See your premium spaces**, which opens the Premium page. Every order has **Back to the community**. A plan order that is still pending or failed 24 hours after it was made is cancelled by the hourly check. An order on hold is not cancelled.
 
 ### When a plan order gives access
@@ -228,6 +256,10 @@ A store plugin can ask `spacebay_pro_can_buy_premium( $user_id )` before checkou
 - People who manage the space can still join.
 - An invited person can still accept the invite. So an invite from a space admin lets a free member in.
 - A member whose level opens the space can ask to join, and the request is approved by itself. After the member left the space or was removed from it, a new request waits for staff to approve it.
+
+<img src="/spacebay/assets/screenshots/premium-locked-space.png" alt="A locked premium space as a member without premium sees it" width="1656" height="1422" data-lightbox="true" data-no-border />
+
+*A locked premium space.*
 
 The check works only while Pro runs. When Pro is off, or **Premium members** is off or not yet applied, nobody is refused for lack of premium, and joins work as they do for any other space.
 

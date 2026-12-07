@@ -44,8 +44,10 @@ You can look at the result first. Nothing changes for any member until you apply
 1. Set up your payment plugin so that buying a plan gives the buyer a role. Use one of the [recipes](#recipes) below. If you only sell [plans with WooCommerce](#sell-plans-with-woocommerce), skip this step.
 2. Go to **SpaceBay → Settings → Premium members**.
 3. Turn on **Premium members**. Choose the **Premium roles** and the **Premium spaces**, and a **Premium badge** if you want one. Each role shows how many people have it. Select **Save changes**.
-4. Under **Review changes**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of up to 200 members (smaller when you have many premium spaces). Large sites run in batches by themselves, so you do nothing extra.
-5. Read the list. If it is right, select **Apply**, then **Apply changes**. If there is nothing to add or remove, the button is off and reads **Nothing to change**. In the dialog you can tick **Tell the added members**. It is off by default, so an Apply is silent. When it is ticked, the people the Apply adds get the [welcome notice](#welcome-notice). From then on SpaceBay keeps premium members in sync by itself.
+4. Under **Update seats**, select **Review changes**. SpaceBay lists who would be added and who would be removed, and changes nothing. A long list is checked in batches of up to 200 members (smaller when you have many premium spaces). Large sites run in batches by themselves, so you do nothing extra.
+5. Read the list. If it is right, select **Apply**, then **Apply changes**. In the dialog you can tick **Tell the added members**. It is off by default, so an Apply is silent. When it is ticked, the people the Apply adds get the [welcome notice](#welcome-notice). From then on SpaceBay keeps premium members in sync by itself.
+
+**When no seat would change.** Before your first Apply, for example when nobody has a premium role yet, the button reads **Start premium**. Select it, read the **Start premium?** window (*No seats change now. From now on SpaceBay keeps premium seats up to date by itself.*) and select **Start premium**. SpaceBay says *Premium has started.* After premium has started, a review with nothing to add or remove has its button off, reading **Nothing to change**.
 
 If you changed a setting and have not saved it, the review button reads **Save and review changes**. It saves first, then starts the review. If the save fails, no review runs.
 
@@ -74,7 +76,7 @@ SpaceBay shows a warning in these cases:
 | Extra spaces for each level | Optional. For each premium role you chose, the spaces that role opens on top of the shared list. See [Levels](#levels). |
 | When a level stops opening a space | **Keep current members** (default) or **Remove them**. It applies when you save changes to the levels. See [Levels](#levels). |
 | Keep access after the role is removed | 0 to 30 days. Default 0: access ends as soon as the role goes. See [Keep access after the role is removed](#keep-access-after-the-role-is-removed). |
-| Premium badge | Optional. A hint reads: pick a badge made for premium members, and create one in Settings > Points and badges. Only a badge given by hand can be chosen, so free members cannot earn it by activity. SpaceBay takes the badge back only if it gave it. |
+| Premium badge | Optional. The setting says *Only badges given by hand can be used*, so free members cannot earn it by activity. If you have no such badge, make one in **SpaceBay → Settings → Points and badges**. SpaceBay takes the badge back only if it gave it. |
 | Upgrade address | Where the upgrade button goes, for example your membership page. It must start with `http://` or `https://`. When it is empty, the **Upgrade to join** buttons take a logged-in member to the Premium page, which suits [plans](#sell-plans-with-woocommerce). |
 | Upgrade button text | Up to 60 characters. Empty means *Upgrade*. The button shows to people who are not premium. |
 | Messages | Off by default. When on, only premium members can start new conversations. A member who is not premium can still write in conversations they already have, and can write to staff. Staff are never stopped. This also covers new group chats and adding people to a group. |
@@ -124,20 +126,21 @@ A developer can narrow the spaces of one member with the `spacebay_pro_premium_s
 <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> You can give one member premium without a role, for a trial or a thank-you.
 
 1. Go to **SpaceBay → Settings → Premium members** and find **Given by hand**.
-2. Select **Give premium** and pick the member.
+2. Under **Give premium**, search for the member and select **Choose**.
 3. Under **Same access as**, choose **Every premium member** (the shared spaces) or one of your premium roles (the shared spaces plus that level's extras).
-4. Add an end date and a note if you like. A note holds up to 120 characters.
+4. Fill in **Until (optional)** and **Note (optional)** if you like. A note holds up to 120 characters.
+5. Select **Give premium**.
 
-A member has one record. It can be active, paused or ended. You can pause it, resume it, change the end date, end it now or delete it.
+A member has one record. It can be **Active**, **Paused** or **Ended**. A record has the buttons **Pause** or **Resume**, **Change date**, **End** and **Delete**.
 
 - **It counts like a role.** The seats, the badge and the chat rule all follow it. If the member also has a premium role, they get both.
 - **Pausing, ending, deleting and an end date that passes** remove access at the next check, with no grace days. The hourly check picks up an end date within an hour.
 - **Resuming** seats the member again at once, without a new welcome notice.
 - **Nothing changes in your store.** A person you give premium by hand is not billed.
 
-### Seats nobody at SpaceBay gave
+### Seats given by hand in premium spaces
 
-The same screen lists people who sit in a premium space and were not added by SpaceBay, for example someone a space admin added. You can see and remove them there. On a very large site this list is slow, because the database has to leave out every seat SpaceBay gave.
+The same screen has the list **Seats given by hand in premium spaces**: people your team added to a premium space themselves, for example someone a space admin added. The premium sync never removes them. Select **Remove** next to a person to take the seat away. When there are none, the list says *No seats given by hand.* On a very large site this list is slow, because the database has to leave out every seat SpaceBay gave.
 
 ## Sell plans with WooCommerce
 
@@ -147,7 +150,7 @@ You need WooCommerce 8.2 or newer, **Premium members** turned on and a first rea
 
 ### Create a plan
 
-In the dashboard, open **SpaceBay > Plans** and add a plan. You need the right to manage SpaceBay settings and the WooCommerce rights to edit and publish products. Without the WooCommerce rights you can only read the screen.
+In the dashboard, open **SpaceBay → Plans** and select **Add plan** (on an empty screen, **Add your first plan**). Fill in the fields and select **Save plan**. You need the right to manage SpaceBay settings and the WooCommerce rights to edit and publish products. Without the WooCommerce rights you can only read the screen.
 
 | Field | What it means |
 | --- | --- |
@@ -182,7 +185,18 @@ Good to know:
 
 ### The order page
 
-The order page shows the plan, the total and the payment status. While the payment is waiting, it checks again every few seconds for about a minute. An order that is pending or failed has **Pay now** and **Cancel order**. A plan order that is still pending or failed 24 hours after it was made is cancelled by the hourly check. An order on hold is not cancelled.
+The page is titled **Your plan order**. A heading says where the order stands, with the **Plan**, **Total**, **Order number** and **Date** under it.
+
+| Heading | When |
+| --- | --- |
+| Your plan is active | The payment is complete. |
+| Waiting for the payment… | The order is waiting to be paid. |
+| Waiting for confirmation | The payment still has to be confirmed, for example a bank transfer on hold. |
+| The payment did not go through | The payment failed. |
+| This order was cancelled | The order was cancelled. |
+| This order was refunded | The order was refunded. |
+
+While the payment is waiting, the page checks again every few seconds for about a minute. Then it says you can leave the page, and that your plan starts as soon as the payment is confirmed. An order that is pending or failed has **Pay now** and **Cancel order**. A paid order has **See your premium spaces**, which opens the Premium page. Every order has **Back to the community**. A plan order that is still pending or failed 24 hours after it was made is cancelled by the hourly check. An order on hold is not cancelled.
 
 ### When a plan order gives access
 
@@ -239,7 +253,7 @@ No plugin cost, which suits a small community.
 2. Connect Stripe in the Paid Memberships Pro settings.
 3. Create a membership level with your price and billing period.
 4. Edit the level and tick the Roles add-on option to create a role for it. The add-on creates the role itself. You do not link the level to a role you made. The role is named after the level, for example "Premium".
-5. In SpaceBay, go to **Settings → Premium members** and switch Premium members on. Tick that role under **Premium roles**, pick the spaces, then select **Save changes**, **Review changes**, **Apply** and, in the dialog, **Apply changes**.
+5. Go to **SpaceBay → Settings → Premium members** and turn on **Premium members**. Tick that role under **Premium roles**, pick the spaces, then select **Save changes**, **Review changes**, **Apply** and, in the dialog, **Apply changes**. If nobody has the role yet, the buttons read **Start premium** instead. See [Turn it on](#turn-it-on).
 6. Tip: in the level's **Confirmation message**, add a **Go to the community** link to your community address. New buyers then land in the community, where their seats are waiting.
 
 This was tested with Paid Memberships Pro 3.2.2 and Roles add-on 1.5.4. What happens next:
@@ -323,7 +337,7 @@ add_filter( 'spacebay_pro_premium_welcome_notice', '__return_false' );
 - **Premium given by hand is not exported.** Give it again on the new site.
 - **A premium member can buy again.** The page does not say that this adds time, or show their plan name and end date.
 - **The join check is off** when Pro is off, or when **Premium members** is off or not yet applied.
-- **The list of seats nobody at SpaceBay gave is slow on a very large site.**
+- **The list of seats given by hand is slow on a very large site.**
 
 ## Very low prices
 

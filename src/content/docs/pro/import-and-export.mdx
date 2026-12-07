@@ -27,6 +27,15 @@ Each Pro profile field becomes a column in the members list CSV. The column is c
 - **Shops and products of members who already exist on your site** wait for review: they come in pending, not trusted and not shown in the feed. Shops and products of accounts the import creates, and all of them in a Replace import, come in as they were.
 - **Admins and managers** get no shop from a file.
 
+## Premium members <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+The premium settings are Pro settings, so they are in a full export. Check them before you rely on them on the new site.
+
+- **Premium members always arrives switched off.** Role names may mean something else on the new site. Check the **Premium roles** and **Premium spaces**, turn it on, then review and apply, as in [Turn it on](/spacebay/pro/premium-members/#turn-it-on).
+- **Premium spaces and levels** are matched to the imported spaces. A space that cannot be found is left out and counted as skipped.
+- **Paid plans are not created by an import.** Add them again under **SpaceBay → Plans**.
+- **Premium given by hand is not carried.** Give it again on the new site.
+
 ## Replace
 
 A Replace import also empties the Pro shop data first, so the shops and products of the file are not mixed with the ones on your site. Pro settings and profile field definitions are not emptied; the values of the file are applied afterwards.

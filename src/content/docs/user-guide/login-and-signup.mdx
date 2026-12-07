@@ -32,6 +32,18 @@ Go to **SpaceBay → Settings → Login and signup** and turn on **Let people si
 
 To stop spam signups, the form has a hidden field that only automated signups fill in, and one network address can create at most 5 accounts an hour.
 
+## Visitors who try to take part <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+A visitor who is not logged in and tries to like, comment, save, RSVP or message sees a small window, for example **Log in to like this post**. It offers **Log in**, **Create account** (when signing up is open) and **Not now**. After logging in or signing up on the community pages, they come back to the page they were on.
+
+A logged-in member who has not joined the space is asked to join it instead. For a private space the window says to ask to join, and a space manager answers.
+
+## Plugins that approve new accounts <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+Some plugins hold new accounts until someone approves them, such as New User Approve. SpaceBay asks these plugins when someone signs up or logs in with Google or Facebook. A held person is not logged in until the plugin lets them in. The account is still created. Password logins always ask these plugins.
+
+A plugin that refuses logins only through the WordPress `authenticate` filter is not asked for sign-up and social login. To log new members in at once, turn off **Let other plugins approve new logins** under **SpaceBay → Settings → Login and signup**. The switch is on by default.
+
 ## Password and security for members
 
 Members change their password under **Account settings → Password and security**. They enter their current password first. Changing the password logs out their other devices.

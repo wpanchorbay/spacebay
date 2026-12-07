@@ -93,6 +93,7 @@ Hooks marked <span class="sb-badge sb-badge--pro">Pro</span> come from SpaceBay 
 | `spacebay_comment_max_length` | Filter | Change the longest comment allowed, in characters. Receives the *Maximum comment length* setting. The result is kept between 1 and 100,000. Since 1.1.0. |
 | `spacebay_message_max_length` | Filter | Change the longest chat message allowed, in characters. Starts at 5,000; there is no setting. The result is kept between 1 and 100,000. Since 1.1.0. |
 | `spacebay_receipts_hidden_default` | Filter | Since 1.4.0. Whether read receipts are off for a member who has not chosen. Receives `$hidden` (`false`) and the user ID. SpaceBay Pro sets it from **Read receipts on by default** at priority 10 and ignores the incoming value, so use a later priority to override Pro. The user option `spacebay_hide_receipts` is 1 (off), 0 (on) or not set. |
+| `spacebay_message_max_media` | Filter | Since 1.4.0. The most attachments one chat message may carry. Starts at 10; the value is kept between 1 and 30. |
 | `spacebay_voice_draft_days` | Filter | Since 1.4.0. Days the browser keeps an unsent voice recording before deleting it. Receives `3`; the value is kept between 1 and 14. |
 | `spacebay_chat_pending_ttl` | Filter | Since 1.4.0. Seconds the server keeps a chat upload that was never sent. Receives `21600` (6 hours); at least 3600. |
 | `spacebay_chat_daily_upload_mb` | Filter | Since 1.4.0. Megabytes a member may upload to chats in a day (200). Receives the number and the user ID; 0 means no limit. Community managers have no limit. |

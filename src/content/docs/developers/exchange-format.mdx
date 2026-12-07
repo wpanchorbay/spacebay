@@ -88,6 +88,8 @@ With SpaceBay Pro 1.0.0, a full export also holds `pro.profile_fields`, `pro.sho
 
 <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A product that links a WooCommerce product has no WooCommerce ID in the file, because those IDs differ between sites. It is exported with its `url` (the store's product page) and an empty `price`, and it is imported as a link product.
 
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> `pro.settings` also holds the premium settings. On import, space IDs in `premium_spaces` and `premium_role_spaces` are mapped to the new spaces, unknown ones are skipped, and `premium_enabled` is set to off.
+
 ## Media
 
 Since 1.4.0, the media of private messages (photos, files and voice messages) is part of an export when messages are in scope. Their `settings` also hold `kind`, `name` (up to 255 characters), `duration_ms`, `peaks` (up to 64 values) and `preview`. `kind` is only a hint when importing.

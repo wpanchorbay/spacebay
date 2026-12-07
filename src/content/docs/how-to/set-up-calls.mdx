@@ -1,0 +1,41 @@
+---
+title: "Set up voice and video calls"
+description: "Turn calls on, add a TURN server for strict networks and test a call with two browsers."
+---
+
+:::tip[SpaceBay Pro]
+This guide is for SpaceBay Pro. See [Voice and video calls](/spacebay/pro/voice-and-video-calls/).
+:::
+
+**Goal:** members can call each other from a chat.
+
+## What you need
+
+- SpaceBay Pro active, a site on HTTPS and **Private messages** on.
+- For strict office, school or mobile networks: a TURN server from a provider, or your own.
+- Two test accounts that can message each other.
+
+## Steps
+
+1. Read [What your server needs for calls](/spacebay/pro/voice-and-video-calls/#what-your-server-needs-for-calls). Calls add load to your server.
+2. Open **SpaceBay → Settings → Messages**.
+3. Under **Calls**, choose **Voice calls**, **Video calls** or **Voice and video calls**.
+4. If you have a TURN server, enter **TURN server (optional)**, **TURN username** and **TURN password**.
+5. Select **Save changes**.
+
+## Check that it worked
+
+1. Log in as the first test account in one browser, and as the second in another browser.
+2. Open their chat in the first browser and select the call button at the top.
+3. Answer the ringing card in the second browser. Allow the microphone and camera.
+4. Repeat with one device on mobile data, to test a different network.
+
+## Common problems
+
+- **No call button.** **Calls** is **Off**, the member may not write in that chat, or the group is larger than **Most people in a call**.
+- **The browser does not ask for the microphone.** The site is not on HTTPS, or the member blocked the permission earlier.
+- **The call rings but never connects.** Add a TURN server.
+
+## Read more
+
+[Voice and video calls](/spacebay/pro/voice-and-video-calls/) and [Message settings](/spacebay/user-guide/settings/messages/).

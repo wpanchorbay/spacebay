@@ -11,14 +11,17 @@ Updates come from WordPress.org. New versions appear on **Dashboard → Updates*
 
 ### SpaceBay Pro <span class="sb-badge sb-badge--pro">Pro</span>
 
-Pro has no built-in updater. To update it:
+With a working licence, Pro updates come through the WordPress Plugins screen. Without one, update Pro by hand:
 
 1. Download the new **spacebay-pro.zip** from your wpanchorbay.com account.
 2. Go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and click **Install Now**.
 3. Confirm **Replace current with uploaded**.
 
+See [Licence and activation](/spacebay/pro/licence-and-activation/#updates).
 
-Your community data is kept during updates. SpaceBay Pro 1.2.0 needs SpaceBay 1.4.0 or newer, so update the free plugin first.
+Your community data is kept during updates. SpaceBay Pro 1.2.0 needs SpaceBay 1.4.0 or newer, so update the free plugin first. Pro 1.2.0 adds two tables: one for played voice messages and one for the times messages were seen.
+
+### Notes for each SpaceBay version
 
 Updating from 1.0.0 to 1.1.0 changes no database tables. If your site is behind a proxy or CDN, open **Tools → Site Health** after updating: SpaceBay tells you whether it can tell visitors apart, and the `spacebay_client_ip` filter fixes it (see [Hooks and filters](/spacebay/developers/hooks-and-filters/)).
 
@@ -26,16 +29,23 @@ Updating from 1.1.0 to 1.1.1 adds one small table (the member decision log), a `
 
 SpaceBay 1.1.2 was never released on its own, so an update from 1.1.1 goes straight to 1.2.0 and brings the 1.1.2 changes with it. One change needs a look after updating. The login, sign-up and Pro code forms now accept requests only from your own site address. If members also reach the site through a `www.` or subdomain address, add that address with the WordPress `allowed_http_origins` filter, or their login is refused. See [Security and limits](/spacebay/user-guide/security-and-limits/).
 
+Updating to 1.2.0 adds the **Import and export** screen, with database tables for import and export jobs and for redirects from old addresses.
+
 Updating to 1.3.0 adds the **Community home location** setting under **SpaceBay → Settings → General**. It starts on **At a page address**, so your community stays where it was. Choose **At the home address** only if you want the community to be the home page of the site. See [Community home location](/spacebay/user-guide/community-home-location/).
 
-Updating from 1.1.1 to 1.2.0 adds the **Import and export** screen. The update adds database tables for import and export jobs and for redirects from old addresses.
-
-Updating to 1.4.0 adds two tables (messages a member deleted for themselves, and the change feed for live chat), a group description column and two indexes. SpaceBay now records changes of the community address and redirects former ones; earlier changes are not known. If your community was at the home address and a CDN cached the old permanent redirect, purge the CDN. See [Former addresses](/spacebay/user-guide/community-home-location/#former-addresses). SpaceBay Pro 1.2.0 needs SpaceBay 1.4.0, so update the free plugin first.
+Updating to 1.4.0 adds two tables (messages a member deleted for themselves, and the change feed for live chat), a group description column and two indexes. SpaceBay now records changes of the community address and redirects former ones; earlier changes are not known. If your community was at the home address and a CDN cached the old permanent redirect, purge the CDN. See [Former addresses](/spacebay/user-guide/community-home-location/#former-addresses).
 
 ## Deactivate and uninstall
 
 Deactivating keeps all data. Deleting the plugin keeps all data unless **Delete all data when the plugin is deleted** is on in Settings. When it is on, deleting removes SpaceBay tables, settings, capabilities (including the moderator capability given to single members), cached data and the uploaded images in `wp-content/uploads/spacebay/` from every site in a network. <span class="sb-badge sb-badge--since">Since 1.4.0</span> That includes the list of former addresses.
 
-**SpaceBay Pro** <span class="sb-badge sb-badge--pro">Pro</span> keeps its data the same way. When **Delete all data when the plugin is deleted** is on, deleting Pro also removes the calls tables, the custom profile fields and members' two-factor settings. With that setting off, deleting Pro keeps its data, so installing Pro again brings the features back as they were.
+**SpaceBay Pro** <span class="sb-badge sb-badge--pro">Pro</span> keeps its data the same way. When **Delete all data when the plugin is deleted** is on, deleting Pro also removes:
+
+- the calls tables, the custom profile fields and members' two-factor settings;
+- shops, shop products and their photos;
+- the played and seen times of messages;
+- premium records, premium given by hand and the records of plan checkouts.
+
+Space memberships and badges stay. With that setting off, deleting Pro keeps this data, so installing Pro again brings the features back as they were. The licence key is the exception: deleting Pro always removes it from your site.
 
 When a WordPress user is deleted, their SpaceBay profile, photo, cover, notifications, posts, comments, likes, images, memberships, points, badges, event answers and the events they organized are deleted too. Images uploaded but never posted are removed after a day.

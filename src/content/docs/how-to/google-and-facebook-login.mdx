@@ -1,0 +1,37 @@
+---
+title: "Add Google and Facebook login"
+description: "Create the apps, copy the keys into SpaceBay and test both buttons."
+---
+
+**Goal:** the login and signup pages show **Continue with Google** and **Continue with Facebook**.
+
+## What you need
+
+- A published privacy policy page.
+- A Google account and a Facebook developer account.
+- The community login pages on, under **SpaceBay → Settings → Login and signup**.
+
+## Steps
+
+1. Open **SpaceBay → Settings → Login and signup**.
+2. Turn on **Continue with Google** and copy the **Callback address**.
+3. Create the Google app and paste the callback address. Follow [Set up Google](/spacebay/user-guide/social-login/#set-up-google).
+4. Copy the **Client ID** and **Client secret** into SpaceBay.
+5. Turn on **Continue with Facebook** and copy its **Callback address**.
+6. Create the Facebook app, switch it to **Live** and copy the **App ID** and **App secret** into SpaceBay. Follow [Set up Facebook](/spacebay/user-guide/social-login/#set-up-facebook).
+7. Select **Save changes**.
+
+## Check that it worked
+
+Log out. Open the login page and use each button with a test account that is not an administrator.
+
+## Common problems
+
+- **A redirect address error.** The address in the app must match the **Callback address** exactly.
+- **Only you can log in with Facebook.** The app is still in development. Switch it to **Live**.
+- **An administrator cannot use the buttons.** That is on purpose. Administrators and community managers log in with their password.
+- **A new person cannot sign up.** **Let people sign up** is off.
+
+## Read more
+
+[Log in with Google or Facebook](/spacebay/user-guide/social-login/).

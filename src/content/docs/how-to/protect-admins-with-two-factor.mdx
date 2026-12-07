@@ -1,0 +1,39 @@
+---
+title: "Protect admins with two-factor login"
+description: "Require a login code for administrators and moderators, and keep a way back in."
+---
+
+:::tip[SpaceBay Pro]
+This guide is for SpaceBay Pro. See [Two-factor authentication](/spacebay/pro/two-factor-authentication/).
+:::
+
+**Goal:** accounts that manage or moderate the community need a 6-digit code to log in.
+
+## What you need
+
+- SpaceBay Pro active and the community login pages on.
+- An authenticator app on your phone.
+- Access to `wp-config.php`, in case you lock yourself out.
+
+## Steps
+
+1. Open **SpaceBay → Settings → Login and signup** and find **Two-factor authentication**.
+2. Choose **Optional** and turn on **Require it for admins and moderators**.
+3. Under **How members get their code**, choose **Authenticator app or email** or **Authenticator app only**. If you offer codes by email, first check that your site's emails arrive.
+4. Select **Save changes**.
+5. In the community, open **Account settings → Password and security** and set up your authenticator app.
+6. Copy or download your backup codes and keep them somewhere safe.
+
+## Check that it worked
+
+Open a private window and log in with your password. SpaceBay asks for a code. Enter the code from your app.
+
+## Common problems
+
+- **An admin lost their phone.** Use a backup code. Or open **Users** in WordPress and select **Reset two-factor** under their name.
+- **You are locked out.** Add `define( 'SPACEBAY_DISABLE_TWO_FACTOR', true );` to `wp-config.php`, log in, fix the cause and remove the line.
+- **No code by email.** Set up an SMTP plugin.
+
+## Read more
+
+[When someone is locked out](/spacebay/pro/two-factor-authentication/#when-someone-is-locked-out).

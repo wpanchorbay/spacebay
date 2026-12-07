@@ -7,7 +7,7 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 
 ### SpaceBay 1.4.0
 
-- New: "Message info" in a chat message's "more" menu shows who sent it and when, and for each photo, file or voice message the details that are known: name, type, size, dimensions and length.
+- New: "Message info" in a chat message's "more" menu shows the start of the message, who sent it (with their @username) and when, and for each photo, file or voice message the details that are known: name, type, size, dimensions and length.
 - New: blocking has two levels. "Block messages only" (the default) stops messages both ways. "Block completely" also hides your profiles, posts and comments from each other. A blocked profile shows Unblock. For developers: REST `POST /me/blocks` takes `level`, and its answer and `GET /members/{id}` have `block_level`.
 - Developers: new slot `messages.message.info` (props message, conversation) in "Message info", and a new action `spacebay_conversation_read` (conversation ID, user ID, message ID, previous message ID) when a member's read position moves forward.
 - New: "Seen" under your last message in a one-to-one chat now follows a setting. Under Account, "Send read receipts" turns it off. It goes both ways: if you turn it off, you no longer see when others read your messages, and they do not see when you read theirs. The server leaves the data out, not just the page.
@@ -49,7 +49,7 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 
 ### SpaceBay Pro 1.2.0 <span class="sb-badge sb-badge--pro">Pro</span>
 
-- New: "Message info" also shows who has seen your message and when, and who played your voice message or audio file and when. For messages seen before this update it says "Seen" without a time. It follows the "Send read receipts" setting both ways. Needs SpaceBay 1.4.0.
+- New: "Message info" also shows who has seen your message and when, and who played your voice message or audio file and when. Messages seen before this update show "Time not recorded". It follows the "Send read receipts" setting both ways. Needs SpaceBay 1.4.0.
 - New: your chat messages show a tick when sent and two blue ticks when read. In a group chat they turn blue once every other member has read the message; they stay grey if someone has read receipts off. Needs SpaceBay 1.4.0.
 - New: "Read receipts on by default", under Settings, Messages, sets receipts for members who have not chosen in their account settings. Needs SpaceBay 1.4.0.
 - New: your own voice messages show "Played" ("Played by N" in group chats) once others have listened. It follows the "Send read receipts" setting both ways: a member who turned it off is not recorded and sees none. Needs SpaceBay 1.4.0.

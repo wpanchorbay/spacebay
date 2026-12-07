@@ -12,7 +12,7 @@ Replace a file in `public/assets/screenshots/` with a new one of the same name a
 | `index` | `portal-admin-light.png` | The SpaceBay portal home page with a welcome banner and the community feed | 1632x1440 |
 | `pro/custom-profile-fields` | `admin-profile-fields.png` | The Profile fields screen with a Company text field and a Role choice list | 1956x1947 |
 | `pro/member-shops` | `shop-admin.png` | SpaceBay Shops screen with a product and the Where it shows choices | 1866x1452 |
-| `pro/member-shops` | `shop-page.png` | The Shop page in the community with a product card | 1632x1332 |
+| `pro/member-shops` | `shop-page.png` | The Shop page in the community with product cards | 1632x1332 |
 | `pro/signup-form-builder` | `admin-login-settings.png` | The signup form builder: a list of fields with Show switches and Required tick boxes, next to a preview of the form | 1956x2412 |
 | `pro/two-factor-authentication` | `account-security.png` | Account settings, Password and security: setting up an authenticator app with a QR code and a key | 1632x1512 |
 | `pro/voice-and-video-calls` | `messages-settings.png` | The Messages settings with the call settings of SpaceBay Pro | 1151x1376 |

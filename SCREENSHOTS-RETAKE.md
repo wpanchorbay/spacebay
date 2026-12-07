@@ -1,7 +1,16 @@
 # Retaking the screenshots
 
 How the screenshots in `public/assets/screenshots/` are made, so they can be taken again. The file names and sizes
-are in `SCREENSHOTS.md`; keep them. Capture only, no pixel editing.
+are in `SCREENSHOTS.md`; keep them. The interface is captured from the running
+site and its pixels are never edited or composited. Each desktop capture is then framed: placed in a browser window
+mock-up (with a `yourcommunity.com` address) on the blue-violet gradient, rendered at 2x or more and reduced with an
+exact box average (never LANCZOS), then run through `oxipng`; `pngquant` is kept only when `ssimulacra2` scores it 90
+or more. The framing tools are in `/home/forhad/artifacts/spacebay/docs-shots/src/` (`shoot.mjs`, `build.mjs`,
+`frame.css`, `finish.py`). Framed images carry `data-no-border` so the docs add no second border. The phone shots
+(files with `mobile` in the name) are made by `phone.mjs` in the same folder: each is one landscape picture with the
+same screen in light and dark mode, in two phone mock-ups. They are
+optimised with `oxipng` only. Run it with the site named, because its default is the shared 8182 site:
+`CONTAINER=<your container> BASE=<your site URL> ICON=<community icon attachment id> node phone.mjs`.
 
 ## Where the tools live
 
@@ -25,8 +34,9 @@ from the Playwright MCP install (see `shots/lib.mjs`).
 
 - Name: **Creators Hub**. Site time zone `Europe/London`. Brand colour `#3f22ff`. English, light theme unless the
   file is a dark one.
-- 31 members with English names. Their avatars are illustrations made with DiceBear "avataaars" by Pablo Stanley
-  (free for commercial use; credit DiceBear and Pablo Stanley wherever the avatars are published). The covers, post
+- 31 members with English names (the names are fictional; the people in the photos are not those members). Their
+  photos are from [Unsplash](https://unsplash.com) under the free Unsplash License; photographers and photo pages are
+  listed in `/home/forhad/artifacts/spacebay/docs-shots/people/SOURCES.md`. The covers, post
   images and other illustrations were made by Kolpona.
 - 8 spaces: Announcements, General, Introductions, Showcase, Product Ideas, Events & Meetups, Photography Club
   (private) and Beta Testers (secret).
@@ -49,15 +59,16 @@ These are for a throwaway local demo site only. Never use them anywhere else.
 - **Free-plugin screenshots are taken with SpaceBay Pro deactivated.** Pro adds a **Shop** item to the navigation and
   shop strips to some pages, and the free docs must not show them.
 - **Pro screenshots are taken with SpaceBay Pro active.** These are `plugins-row`, `messages-settings`,
-  `admin-profile-fields`, `shop-admin`, `shop-page`, `admin-login-settings` and `account-security`.
+  `admin-profile-fields`, `shop-admin`, `shop-page`, `admin-login-settings` and `account-security`. The chat shots are free-plugin shots, so they show no PDF page preview
+  (that is Pro).
 - Pro data: the shop **Mercer Print Studio** (owner Sam Mercer) with 3 products and 1 more awaiting review, and 1
   pending shop request. This data is not in `seed/`; it is set up on the site before the Pro shots.
 
 ## Rules for every shot
 
 - Chrome through Playwright, gravatar and web fonts blocked, the WordPress admin bar hidden on community pages.
-- Desktop shots are 1440x900 unless `SCREENSHOTS.md` says otherwise. `portal-mobile` is 375x812 at 2x (750x1624);
-  the other phone shots are 390x844 at 1x.
+- Desktop capture sizes differ per shot (see `shoot.mjs`); `SCREENSHOTS.md` lists the size of each framed file.
+  Each phone screen is 430x932 at 4x; the finished light and dark pair is 2480x2096, shown at 1240x1048.
 - Dates in the data are relative to today, so seed again and take all shots on the same day.
 - Look at each file before it goes in: no real names, no emoji in the header greeting, nothing cut off.
 

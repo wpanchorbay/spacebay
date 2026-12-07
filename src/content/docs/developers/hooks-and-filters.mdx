@@ -183,7 +183,7 @@ For hooks that add features to the portal and admin screens, see [Extending Spac
 - **Who answers a request.** SpaceBay takes its addresses on the `parse_request` action at priority 20, for GET and HEAD requests. For the home address it steps aside when WordPress or a plugin has already set query vars for the request, or when the query string has a name outside the allowed list. A plugin that must win on one address can return `false` from `spacebay_portal_take_request`, or hook `parse_request` after priority 20, or `template_redirect` before priority 5. The filter does not hide the clash: the address is still listed.
 - **Stored values.** The last check is in the option `spacebay_portal_root_clashes`. The option `spacebay_portal_root_rescan` asks for a new check, and the transient `spacebay_portal_root_checked` keeps the 12 hours.
 - **Pro routes.** SpaceBay Pro adds `secure-account` to `spacebay_portal_routes`, and `shop` only when shops are on and the **Shop page** option is on.
-- **Extension API.** The constant `SPACEBAY_EXTENSION_API` is `9`. Version 5 came with <span class="sb-badge sb-badge--since">1.3.0</span> and versions 6 to 9 with <span class="sb-badge sb-badge--since">1.4.0</span>. See [Extending SpaceBay](/spacebay/developers/extending-spacebay/).
+- **Extension API.** The constant `SPACEBAY_EXTENSION_API` is `9`. Version 5 came with <span class="sb-badge sb-badge--since">1.3.0</span> and versions 6 to 9 with <span class="sb-badge sb-badge--since">1.4.0</span>. Version 8 added the [chat sync feed](/spacebay/developers/rest-api/#chat-sync), and version 9 the `spacebay_former_address_redirect` filter. See [Extending SpaceBay](/spacebay/developers/extending-spacebay/).
 
 ## Former addresses
 

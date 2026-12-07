@@ -272,4 +272,16 @@ A grant is returned as:
 | `/premium/orders/{id}` | GET | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
 | `/premium/orders/{id}/cancel` | POST | Cancels an unpaid (pending or failed) plan order. |
 
-Changing plans also needs the WooCommerce rights to edit and publish products. Another member's order gets 404.
+Creating, changing, deleting, archiving and recreating plans needs the `spacebay_manage` capability plus the WooCommerce rights `edit_products` and `publish_products`. Without them the answer is 403 `spacebay_pro_plan_products_forbidden`.
+
+| Error code | Status | When |
+| --- | --- | --- |
+| `spacebay_pro_plan_invalid` | 400 | A plan field is not valid. |
+| `spacebay_pro_plan_limit` | 400 | The site already has 50 plans. |
+| `spacebay_pro_plan_no_store` | 409, 503 | 409 when changing plans without WooCommerce 8.2 or newer; 503 when the store is not available at checkout. |
+| `spacebay_pro_plan_not_found` | 404 | No such plan. |
+| `spacebay_pro_plan_product_ok` | 409 | The plan already has its product. |
+| `spacebay_pro_plan_product_save` | 500 | The product could not be saved. |
+| `spacebay_pro_plan_busy` | 409 | The checkout is still being prepared. Try again in a moment. |
+| `spacebay_pro_premium_order_not_found` | 404 | No such order, or it belongs to another member. |
+| `spacebay_pro_premium_order_not_cancellable` | 409 | The order is not pending or failed. |

@@ -16,6 +16,8 @@ Replace a file in `public/assets/screenshots/` with a new one of the same name a
 | `pro/signup-form-builder` | `admin-login-settings.png` | The signup form builder: a list of fields with Show switches and Required tick boxes, next to a preview of the form | 1440x900 |
 | `pro/two-factor-authentication` | `account-security.png` | Account settings, Password and security: setting up an authenticator app with a QR code and a key | 1440x900 |
 | `pro/voice-and-video-calls` | `messages-settings.png` | The Messages settings with the call settings of SpaceBay Pro | 1206x1408 |
+| `user-guide/messages` | `chat-info-panel.png` | The Messages page with a one-to-one chat open and the Details panel open beside it: the person's name, active status and quick actions, About, spaces in common, shared media with its tabs, and Privacy and support. Use a person with a bio and a space in common. | 1366x860 |
+| `user-guide/messages` | `chat-info-panel-group.png` | The Messages page with a group chat open and the Details panel open beside it: description, "Created by" line, shared media, and the member list with an Owner and an Admin label. Capture it as the owner so the member menu shows. | 1366x860 |
 | `user-guide/community-portal` | `portal-dark.png` | The portal in dark mode | 1440x900 |
 | `user-guide/community-portal` | `portal-mobile.png` | The portal on a phone | 750x1624 |
 | `user-guide/events` | `events-calendar.png` | The Events page on the Calendar tab, a month calendar with events | 1440x900 |

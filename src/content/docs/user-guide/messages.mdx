@@ -123,4 +123,66 @@ On a blocked member's profile the block button is replaced by **Unblock**, which
 
 Choose who can message whom and whether group chats are allowed under **Settings → Messages**.
 
-Voice and video calls in chats are part of SpaceBay Pro: see [Voice and video calls](/spacebay/pro/voice-and-video-calls/).
+## Chat info panel <span class="sb-badge sb-badge--since">Since 1.4.0</span>
+
+Every open chat has an info panel with details about the person or the group, the files shared in the chat and a few options.
+
+<img src="/spacebay/assets/screenshots/chat-info-panel.png" alt="The Messages page with a one-to-one chat open and the Details panel on the right, showing the person's name, active status, quick actions, About, spaces in common and shared media" width="1366" height="860" data-lightbox="true" />
+
+*A one-to-one chat with the panel open on the right.*
+
+### Opening and closing it
+
+- Click the name and picture at the top of the chat, or the panel icon in the chat header (**Chat info** in a one-to-one chat, **Group info** in a group). Either one opens and closes the panel.
+- Close it with the **X** at the top of the panel. When the panel is a slide-over, **Escape** and a click outside it close it too.
+- The panel is open by default when the Messages area is at least about 1,030 pixels wide. It is the width of the Messages area that counts, not of the whole screen. The panel then sits beside the chat, and SpaceBay remembers whether you left it open or closed, for your account in that browser.
+- When there is less room, the panel starts closed and opens as a slide-over on top of the chat, 360 pixels wide, with a dark layer behind it. On a phone-sized screen it fills the screen and has a **Back to chat** arrow instead of the X. Your choice is not remembered while the panel is a slide-over.
+
+### In a one-to-one chat
+
+The panel shows these parts, from the top:
+
+- **Summary.** The person's photo, name (a link to their profile), headline, active status and the date they joined.
+- **Active status.** It reads **Active now** when the person was active in the last five minutes, and **Active** with a time, such as "2 hours ago", after that. It is left out when the person hides their active status or their profile is hidden. See [Hiding your active status](#hiding-your-active-status).
+- **Quick actions.** **View profile**, and **Mute** or **Unmute**. Mute works like **Mute this conversation** in the chat menu (see above). With SpaceBay Pro, the call buttons are here too.
+- **About.** The person's bio (four lines, with **Show more** for the rest), location, website and profile fields. Nothing shows when their profile is hidden or they filled in none of these.
+- **Achievements.** Their level, their points and up to six badges they earned, with **+N more** when there are more, and a **See all** link to their profile. It shows only while points and badges are on, and not for a hidden profile.
+- **Spaces in common.** The spaces you are both active in and that you may see, up to 20. A click opens the space.
+- **Shared in this chat.** See [Shared media](#shared-media).
+- **Privacy and support.** **Block** (or **Unblock**), **Report member**, the **Show when I am active** switch, and **Delete conversation**, which asks you to click again to confirm.
+
+### In a group chat
+
+- **Summary.** The group's pictures, its name and the number of members. The owner and admins see **Rename group**. So does every member when **Any member can add people** is on under **Settings → Messages**.
+- **Quick actions.** **Add people**, when you may add people and the group has room, and **Mute** or **Unmute**.
+- **Description.** Everyone in the group can read it (four lines, with **Show more**). The owner and admins see **Add** or **Edit** and can write up to 500 characters. Other members can only read it.
+- **Created by.** A line that says who created the group and on what date.
+- **Shared in this chat.** See [Shared media](#shared-media).
+- **Members.** The heading shows how many people are in the group. You come first, then the owner, the admins and the other members by name. The owner and admins carry an **Owner** or **Admin** label. A search box appears once the group has more than eight members. The list shows ten people, with **Show all** for the rest. The panel loads the first 50 people. In a bigger group it says "and N more members", and search covers only the people listed.
+- **Manager actions.** The owner and admins see a menu beside every member except themselves and the owner. **Make admin** or **Remove admin** changes the role, and **Remove from group** asks you to click again to confirm.
+- **Leave group.** Asks you to click again to confirm. If you own the group, the panel then tells you that ownership passes to an admin, or to the member who has been in the group longest.
+
+<img src="/spacebay/assets/screenshots/chat-info-panel-group.png" alt="The Messages page with a group chat open and the Details panel on the right, showing the group description, shared media and a list of members with Owner and Admin labels" width="1366" height="860" data-lightbox="true" />
+
+*A group chat with the panel open.*
+
+### Shared media
+
+The **Shared in this chat** card appears once the chat has something shared. It has four tabs, each with a count:
+
+| Tab | What it lists |
+| --- | --- |
+| **Media** | Photos sent with the image button. |
+| **Files** | PDFs, audio files and photos sent as files. |
+| **Links** | Web addresses found in text messages. SpaceBay does not open the pages. The count covers the latest 2,000 text messages; **See all** can go further back. |
+| **Voice** | Voice messages, with a player. |
+
+Each tab shows a short preview: 6 photos, 4 files, 4 links or 3 voice messages. When there is more, **See all** opens a list that covers the panel, grouped by month, with **Load more** at the bottom. A photo opens in a larger view. Deleted messages and their files are not listed.
+
+In a group, a member sees only what was shared after they joined, in the lists and in the counts. A one-to-one chat shows everything.
+
+### Hiding your active status
+
+Under **Account settings → Profile**, clear **Show when I am active** to hide when you were last active and that you are online. The same switch is in the **Privacy and support** part of the panel in a one-to-one chat. It is on by default. When it is off, other members see no active status for you, in the panel or on your profile. You can still see your own.
+
+Voice and video calls in chats are part of SpaceBay Pro: see [Voice and video calls](/spacebay/pro/voice-and-video-calls/). With Pro, the panel also shows the call buttons and the person's shop: see [Member shops](/spacebay/pro/member-shops/#a-shop-in-the-chat-panel-pro-since-120).

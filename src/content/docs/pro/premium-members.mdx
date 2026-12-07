@@ -157,12 +157,12 @@ In the dashboard, open **SpaceBay > Plans** and add a plan. You need the right t
 | Level | What every premium member gets, or the extra [level](#levels) of one premium role. |
 | Offer this plan for sale | Whether members can buy it. |
 
-SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The screen says when something is wrong with a plan's product and offers the repair: **Make product again** when it is missing or of another type, **Publish product** when it is not published, and **Link product again** when it is no longer marked as that plan's product. A site can have up to 50 plans, archived plans included. Deleting a plan that was ever ordered archives it instead, and an archived plan cannot be brought back.
+SpaceBay makes a hidden WooCommerce product for each plan. The name and price live on that product, so you can also change them in WooCommerce. Keep it a simple product, or the plan cannot be sold. The screen says when something is wrong with a plan's product and offers the repair: **Make product again** when it is missing or of another type, **Publish product** when the plan is switched on but its product is not published, and **Link product again** when it is no longer marked as that plan's product. A site can have up to 50 plans, archived plans included. Deleting a plan that was ever ordered archives it instead, and an archived plan cannot be brought back.
 
 The same screen has two payment terms:
 
 - **Days of access after a paid plan ends:** 0 to 30. The default is 0.
-- **Allow offline payment methods:** lets members use bank transfer, cheque or cash on delivery for plans. The order waits on hold, and gives no access, until you mark it completed. It is off by default.
+- **Allow offline payment methods:** lets members use bank transfer, cheque or cash on delivery for plans. The order waits on hold, and gives no access, until you mark it Processing or Completed. It is off by default.
 
 Developers can do the same through the [REST API](/spacebay/developers/rest-api/#premium-plans-spacebay-pro). Over REST, the two payment terms are the settings `premium_paid_grace_days` and `premium_offline_payments`. Without the WooCommerce rights the old value is kept, with no error.
 

@@ -1,9 +1,9 @@
 ---
 title: "Member shops"
-description: "Let members open a shop on their profile and list products that link to their own store. SpaceBay never takes payments."
+description: "Let members open a shop on their profile and list products that link to their own store or come from your WooCommerce store. SpaceBay never takes payments."
 ---
 
-Members can open a shop on their profile and show what they make or sell. Every product has a name, an optional price, up to four photos, a description and a link to the page where people buy it: their own online store, a marketplace page or a social page. The button on the product opens that page in a new tab. **SpaceBay never takes payments** and has no cart or checkout.
+Members can open a shop on their profile and show what they make or sell. Every product has a name, an optional price, up to four photos, a description and a link to the page where people buy it: their own online store, a marketplace page or a social page. The button on the product opens that page in a new tab. **SpaceBay never takes payments** and has no cart or checkout of its own. <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A seller can also link a product from your site's WooCommerce store. See [Selling store products](#selling-store-products).
 
 <figure class="sb-video">
 <video controls muted playsinline preload="none" poster="/spacebay/assets/videos/video-shop-product.jpg" width="1280" height="720" aria-label="Video of a member adding a product to their shop">
@@ -12,6 +12,8 @@ Members can open a shop on their profile and show what they make or sell. Every 
 </video>
 <figcaption>Video (28 s): a member adds a product with a photo to their shop.</figcaption>
 </figure>
+
+A shop is a board of links to other sites, and it needs no WooCommerce. For a link product the price is free text, so a seller can write "From 20 EUR". A bare zero (`0`, `0.00` or `$0`) shows as **Free**; `0 EUR` stays as typed. The product card says "Opens the seller's website", and a product with no photo shows the first letter of its name. A member whose shop is open has a profile and is listed as a member even if they joined no space.
 
 ## Shop settings
 
@@ -23,6 +25,7 @@ Go to **SpaceBay → Settings → Shops**. Shops are off until you turn on **Mem
 | New products | Approve each product | See below. |
 | Products per shop | 50 | The most products one member can have, including those waiting for review. A number from 1 to 1000. |
 | Shop page | On | Adds **Shop** to the community menu, with every published product and a search. |
+| Sell through WooCommerce <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> | On | Sellers can link their own WooCommerce products. It works while Member shops is on and WooCommerce 8.2 or newer is active. See [Selling store products](#selling-store-products). |
 
 New products can be handled in two ways:
 
@@ -30,6 +33,49 @@ New products can be handled in two ways:
 - **Publish automatically**: products show right away.
 
 In both modes, a product with a [blocked word](/spacebay/user-guide/moderation/) waits for review, and a product an admin rejected only comes back after an admin approves it. Shop names with blocked words are refused.
+
+## Selling store products
+
+<span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> A seller can link a product from your site's WooCommerce store. Buyers add it to the store's cart, and the store takes the payment.
+
+**What it needs**
+
+- WooCommerce 8.2 or newer, active on the same site.
+- **Member shops** on, and **Sell through WooCommerce** on under **SpaceBay → Settings → Shops**. It is on by default. If WooCommerce is missing or too old, the switch is off and says why.
+
+**How a seller links a product**
+
+1. On the Shop tab, the seller clicks **Add product** and types a name.
+2. Under **Where people buy it** they choose **This site's store** instead of **Another website**. The choice shows only when the seller has a product to link.
+3. They search under **Product in this site's store** and pick one of their products.
+
+The list holds only published products the seller may edit in WooCommerce. A member sees their own products. A person who may edit every product, such as an admin or shop manager, sees them all. A product with a password, an External product and a product with no page on your site are not listed. An External product sends buyers to another website, which is what **Another website** is for.
+
+The seller still writes the name, description and photos. The price and stock come from the store, so the seller does not type a price.
+
+**What buyers see**
+
+- The store price. When a simple product is on sale, the old price is shown too. A product with several prices shows "From" and the lowest one.
+- **See details** on the card of a simple product that is in stock. It opens the details, with **Add to cart**. The product goes into the store's cart, and **View cart** and **Checkout** links appear.
+- **See options** for a product that needs a choice first, such as a variable product, or that has no price. It opens the product page in the store.
+- "Out of stock" or "Not available right now" when it cannot be bought.
+
+**Who gets paid.** The payment is handled by your site's store, with the payment methods you set up there. SpaceBay does not create or change WooCommerce products or orders, does not split an order and does not pay sellers. How you pass money on to a seller is up to you.
+
+**When a product is not available.** A store product shows "Not available right now" and hides its address when:
+
+- WooCommerce is off or older than 8.2, or **Sell through WooCommerce** is off.
+- The product is deleted, no longer published or has a password.
+- It became an External product.
+- It is a simple product without a price. Other types, such as a variable or grouped product, stay available and just show no price.
+- The seller can no longer edit it in WooCommerce.
+- Your store is in WooCommerce's "coming soon" mode, also when that covers only the store pages. Community managers and WooCommerce store managers still see it, and so do visitors with WooCommerce's private share link.
+
+An admin cannot approve a product that is not available. Coming soon mode does not stop a review: community managers can check and approve products before the store opens. SpaceBay says "This store product is not available right now, so it cannot be approved. Check it in the store first."
+
+**Review and trust.** Choosing or changing the linked store product counts as a change, so it waits for review when new products are approved by hand. A price or stock change in the store needs no review. Trusted sellers skip review as before. A seller can link only a product they may edit, also when an admin saves the product for them.
+
+**Switching back.** A seller can change a store product back to **Another website**. They then have to add a web address.
 
 ## Opening a shop
 
@@ -82,6 +128,6 @@ The Shop page and the secure account page work when you choose **At the home add
 
 **Product photos.** Photos are private unless the product is public, so pending, rejected and unlisted products do not show their photos. A manager who edits a product cannot attach the seller's other uploads.
 
-**Import and export.** Shops, products and where they show go into SpaceBay's export and come back with an import. See [Import and export with Pro](/spacebay/pro/import-and-export/).
+**Import and export.** Shops, products and where they show go into SpaceBay's export and come back with an import. A store product comes back as a link product with its saved address, because WooCommerce product IDs differ between sites. See [Import and export with Pro](/spacebay/pro/import-and-export/).
 
 **Privacy.** Shops and products are part of the WordPress personal data export and erasure. Deleting a member deletes their shop, products and photos. On a network of sites, a user's shop and products are also removed when the user is removed from a site.

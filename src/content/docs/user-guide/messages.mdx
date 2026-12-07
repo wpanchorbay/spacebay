@@ -30,13 +30,13 @@ Since 1.1.0, a member can only start a chat with, or add to a group, people who 
 
 <span class="sb-badge sb-badge--since">Since 1.4.0</span> A chat message can carry up to 10 attachments. A count under the previews shows how many you have added. If you pick or drop more, the first ones are added and the chat says how many were not.
 
-- **Photos.** The image button makes a photo smaller (longest side 1,600 pixels) and removes its hidden details, such as the GPS location. GIFs are kept as they are, and other animated pictures keep their frames. The **Largest image upload** setting applies (5 MB by default).
-- **Files.** The paperclip sends a PDF, an audio file (MP3, M4A, OGG, WAV or WebM) or a photo (JPG, PNG, GIF or WebP). SpaceBay checks the type from the file's content, not its name. A file is sent exactly as it is, so a photo sent this way can still show where it was taken. The chat says so before you send. The other people see the file's name.
+- **Photos.** The image button makes a photo smaller (longest side 1,600 pixels) and removes its hidden details, such as the GPS location. It is saved as WebP when your server can write WebP and the result is smaller, otherwise as JPEG. A PNG that can be see-through stays a PNG. GIFs are kept as they are, and other animated pictures keep their frames. If the new copy is not smaller, the original picture is kept without its hidden details. The **Largest image upload** setting applies (5 MB by default).
+- **Files.** The paperclip sends a PDF, an audio file (MP3, M4A, OGG, WAV or WebM) or a photo (JPG, PNG, GIF or WebP). SpaceBay checks the type from the file's content, not its name. A file is sent exactly as it is, so a photo sent this way can still show where it was taken. The chat says so before you send. The other people see the file's name. SVG, HTML, ZIP and office files are refused. The type check is not a virus scan: SpaceBay looks for HTML code at the start and end of a file, and in the whole file only for animated pictures.
 - **Drag and drop.** Drag photos and files from your computer onto an open chat. Photos are treated as with the image button, and other files as with the paperclip.
 
 ### Voice messages
 
-When the message box is empty, a microphone button takes the place of the send button. While recording you can pause, listen to what you have so far and carry on, or stop and listen back before you send. A voice message is sent on its own, without text or other attachments. The player has bars you can click, a speed button (1x, 1.5x, 1.75x, 2x) and plays one message at a time.
+When the message box is empty, a microphone button takes the place of the send button. While recording you can pause, listen to what you have so far and carry on, or stop and listen back before you send. A voice message is sent on its own, without text or other attachments. The player has bars you can click, a speed button (1x, 1.5x, 1.75x, 2x) and plays one message at a time. Audio files use the same player. The speed is remembered in that browser. In the chat list and in emails, a message with no text shows *Voice message*, *Sent a photo*, *Sent an audio file* or *Sent a file*.
 
 Recording needs an HTTPS page and permission to use the microphone. If you leave an unsent recording, your browser keeps it for 3 days.
 
@@ -48,7 +48,17 @@ Recording needs an HTTPS page and permission to use the microphone. If you leave
 | Size of a file or voice message | 10 MB (your server may allow less) | **Largest chat file**, 1 to 50 MB |
 | Chat uploads per member per day (files, voice messages and chat photos) | 200 MB, starting again at midnight UTC. Community managers have no limit. | The `spacebay_chat_daily_upload_mb` filter; 0 means no limit |
 
+The daily limit counts what is sent. It is a guide, not a hard guarantee: several uploads at the same moment can pass it a little. Normal image uploads for posts and profiles are not counted. A member who passes it is asked to try again tomorrow.
+
+Checking files needs the PHP extension `fileinfo`. Without it, files, voice messages and photos sent with the image button are refused, and the member is told to ask you. A picture sent in a chat can only be used in that chat.
+
 Administrators can turn voice messages and files off under [Settings → Messages](/spacebay/user-guide/settings/messages/). Who can open an attachment is explained in [Security and limits](/spacebay/user-guide/security-and-limits/#images-and-privacy).
+
+### Deleting, exports and privacy
+
+- **Deleting.** When a message is deleted for everyone, its files are deleted. Deleting a conversation deletes its files. Erasing a member with the WordPress privacy tools deletes the files that member uploaded. A file that was uploaded but never sent is deleted by the daily clean-up after a day. With **Delete all data on uninstall** on, deleting the plugin removes the private folder too.
+- **Exports.** **Tools → Export Personal Data** lists the member's uploads and names each one as image, voice message, audio file or file. An SBX export holds chat files and voice messages only when private messages are part of it, and an import brings them back.
+- **Privacy.** Photos sent with the paperclip, PDFs and audio files keep the details they hold, and a voice message is a recording of the member's voice. Say so in your privacy policy.
 
 ## Messenger
 

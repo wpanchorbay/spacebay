@@ -18,7 +18,7 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/me/security`, `/me/password` | GET, PUT | Logged-in members. Changing the password needs the current one. |
 | `/me/stats` | GET | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
 | `/me/pulse` | GET | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
-| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. |
+| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. With Pro, each chat in `GET /conversations` also has `calls`: `off`, `voice`, `video` or `video_only`. |
 | `/conversations/{id}/info` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
 | `/conversations/{id}/media` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
 | `/conversations/{id}/messages`, `/conversations/{id}/read` | GET, POST | Members in the conversation. GET takes `before`, `after` and `limit`. |
@@ -45,7 +45,7 @@ This page is the short list of routes and who may call them. List routes take `p
 | `/posts/{id}/like`, `/bookmark`, `/pin` | POST | Like: space members. Save: logged-in readers. Pin: space moderators. |
 | `/posts/{id}/comments` | GET, POST | GET: readers of the space. POST: space members. |
 | `/comments/{id}`, `/comments/{id}/like` | PATCH, DELETE, POST | Edit and delete: the author and space moderators. Like: space members. |
-| `/media` | POST | Logged-in members. One upload per request in the `file` field. Without `purpose` it is an image, as before. Since 1.4.0, `purpose` can be `message_image`, `file` or `voice`, with `duration` (seconds) and `peaks` (bar heights) for sound. The media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. |
+| `/media` | POST | Logged-in members. One file per request in the `file` field. Since 1.4.0, `purpose` is `image` (default), `message_image`, `file` or `voice`; `voice` also takes `duration` (seconds) and `peaks`. The other purposes are for private messages only. The media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. New errors: `spacebay_media_type`, `spacebay_media_size`, `spacebay_voice_off`, `spacebay_files_off`, `spacebay_voice_too_long`, `spacebay_voice_alone` (sending a message), `spacebay_chat_daily_limit` (429) and `spacebay_media_check` (503). The settings are `voice_messages`, `chat_files`, `voice_max_minutes` and `chat_file_max_mb`; the page config key is `messageMedia`. |
 | `/topics`, `/topics/{id}` | GET, POST, PATCH, DELETE | GET: anyone who can open the community. Changes: administrators. |
 | `/me/profile` | GET, PATCH | Logged-in members, for their own profile. |
 | `/me/avatar`, `/me/cover` | POST, DELETE | Logged-in members. POST one image in the `file` field. |
@@ -145,6 +145,74 @@ These endpoints exist only while SpaceBay Pro is active. They use the same `/wp-
 | `/members/{id}/badges` | POST | Admins and community moderators. `badge` (key) and `on` (true to give, false to take away). |
 | `/members/{id}/points` | POST | Community managers. `points` (−10,000 to 10,000, not 0) and an optional `note`. |
 | `/shop/products`, `/shop/products/{id}`, `/shop/featured`, `/shop/sellers/{id}` | GET | Anyone who can open the community, while shops are on. Only published products of open shops; sellers and admins also see their pending and rejected products. |
+| `/shop/store-products` | GET | Sellers with an open shop, while selling through WooCommerce is on (since Pro 1.2.0). Lists the published WooCommerce products the caller may link, with `search` and `page`. 60 requests a minute. |
 | `/shop/me`, `/shop/request` | GET, POST | Logged-in members, for their own shop. |
-| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. |
+| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. Since Pro 1.2.0 the body can hold `wc_product_id`, the ID of a WooCommerce product the seller may edit; `0` makes it a link product again. A store product takes its price and its address from the store, and the response has a `store` object. |
 | `/shop/admin/summary`, `/shop/admin/sellers`, `/shop/admin/sellers/{id}`, `/shop/admin/products`, `/shop/admin/products/{id}/review`, `/shop/admin/products/{id}/placement` | GET, POST | Community managers. |
+
+### Premium members endpoints <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
+
+The premium routes are under their own base, `/wp-json/spacebay-pro/v1/`. Every one of them needs the `spacebay_manage` capability (community managers). A visitor who is not logged in gets 401, and a member without the capability gets 403. For what the feature does, see [Premium members](/spacebay/pro/premium-members/).
+
+| Endpoint | Method | What it does |
+| --- | --- | --- |
+| `/premium/status` | GET | The state of the feature. |
+| `/premium/sync` | POST | Runs one batch of a sync. |
+| `/premium/grants` | GET | Lists premium given by hand. |
+| `/premium/grants` | POST | Gives a member premium by hand. |
+| `/premium/grants/{user_id}` | PATCH | Changes, pauses, resumes or ends a grant. |
+| `/premium/grants/{user_id}` | DELETE | Removes a grant. |
+| `/premium/hand-seats` | GET | Lists seats in premium spaces that SpaceBay did not give. |
+
+**`GET /premium/status`** returns `enabled`, `confirmed`, `premium_users`, `synced_seats`, `last_sweep` (a time, or `null`), `breaker`, `warnings`, `roles` and `spaces`.
+
+**`POST /premium/sync`** takes these parameters:
+
+| Parameter | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `dry_run` | boolean | `true` | Only report the changes. |
+| `remove_unlisted` | boolean | `false` | Also remove synced seats in spaces that are no longer premium. |
+| `force` | boolean | `false` | Run past the safety stop. |
+| `notify` | boolean | `false` | Tell the members this run adds. Ignored on a dry run. |
+| `cursor` | integer | `0` | Where the batch starts. Use `batch.next_cursor` of the last answer. |
+| `run` | string | empty | The `batch.run` token of the first batch. Send it with every later batch. |
+
+A real run (`dry_run` false) is refused with 409 `spacebay_pro_premium_off` while Premium members is off. In a real run, a later batch with a missing or expired token gets 409 `spacebay_pro_premium_run`. In a dry run, a bad token starts a new run instead. The answer has `dry_run`, `adds`, `removes`, `kept`, `badge_adds`, `badge_removes`, `breaker` (`tripped` and `would_remove`) and `batch` (`done`, `next_cursor` and `run`). `next_cursor` is `null` after the last batch.
+
+**`GET /premium/grants`** takes `status` (`active`, `paused`, `ended` or `all`, default `all`), `page` (default 1) and `search` (up to 100 characters; matches login, email and names). It returns `items`, `total` and `pages`, 20 grants a page, newest first.
+
+**`POST /premium/grants`** takes:
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `user_id` | integer | Required. The member. |
+| `role` | string | A premium role, up to 100 characters. Empty (the default) means the spaces every premium member gets. |
+| `until` | integer | The end, as a Unix time. `0` (the default) means no end. It must be in the future. |
+| `note` | string | A note, up to 120 characters. |
+
+It returns the grant. A user that does not exist gets 404 `spacebay_pro_grant_no_user`. On multisite, a user who is not on this site gets 400 `spacebay_pro_grant_not_member`. A member who already has a grant gets 409 `spacebay_pro_grant_exists`. A `role` that is not a premium role gets 400 `rest_invalid_param`.
+
+**`PATCH /premium/grants/{user_id}`** takes `role`, `until` and `note` as above, and two flags: `paused` (true pauses, false resumes) and `end` (true ends the grant now, with no grace days). It returns the grant. A member with no grant gets 404 `spacebay_pro_grant_missing`. A past `until` is refused with 400 `rest_invalid_param`, unless it is the date already stored.
+
+**`DELETE /premium/grants/{user_id}`** removes the grant record and returns `{ "deleted": true }`. The access goes at the next sync, which is queued at once. A member with no grant gets 404 `spacebay_pro_grant_missing`.
+
+A grant is returned as:
+
+```json
+{
+  "user_id": 42,
+  "user_name": "Sam Rivera",
+  "role": "gold",
+  "role_name": "Gold",
+  "until": 1798761600,
+  "paused": false,
+  "status": "active",
+  "by_name": "Admin",
+  "at": 1790000000,
+  "note": "Press pass"
+}
+```
+
+`role_name` is empty when `role` is empty. `until` is `0` for no end. `status` is `active`, `paused` or `ended`. `by_name` is the manager who gave it, and `at` is when (a Unix time).
+
+**`GET /premium/hand-seats`** lists active seats in premium spaces that the sync did not make. The sync never removes them. Take a seat away with the free route `DELETE /spaces/{id}/members/{user_id}`. Parameters: `space_id` (default 0 for all premium spaces) and `page` (default 1). A `space_id` that is not a premium space gets 400 `spacebay_pro_not_premium_space`. It returns `items`, `total` and `pages` (20 a page). Each item has `user_id`, `user_name`, `space_id`, `space_title`, `role` (the member's role in the space) and `joined_at` (an ISO time).

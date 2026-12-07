@@ -181,6 +181,7 @@ export default defineConfig({
             { label: "Badge editor", slug: "pro/badge-editor" },
             { label: "Manual badges and points", slug: "pro/manual-badges-and-points" },
             { label: "Event limits and reminders", slug: "pro/event-limits-and-reminders" },
+            { label: "Premium members", slug: "pro/premium-members" },
           ],
         },
         {

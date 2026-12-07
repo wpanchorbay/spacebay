@@ -11,6 +11,7 @@ Every REST request checks the member's permission and the WordPress nonce. Posts
 | Comments | 20 a minute |
 | Edits of posts and comments | 20 a minute |
 | Image uploads | 20 a minute, up to 30 images not yet posted |
+| Chat uploads (files, voice messages, photos) | 20 a minute, up to 30 not yet sent, about 200 MB a day for each member (from midnight UTC, not a hard guarantee; managers only have the limit of 30) |
 | Likes and saves | 60 a minute |
 | Joining or leaving spaces | 20 a minute |
 | Invitations | 30 a minute |
@@ -59,7 +60,7 @@ Uploads are stored in a private folder, `wp-content/uploads/spacebay-private/<ra
 
 A private image is shown through a checked address, `your-site-url/?spacebay_media=ID`. SpaceBay sends it only to people who may see it:
 
-- **Images in chats:** only the members of that conversation. Group members see only images in messages sent since they joined.
+- **Images and files in chats:** only the members of that conversation, and only for messages that conversation holds. Group members see only files in messages sent since they joined.
 - **Images in private spaces:** only people who can read the post.
 - **An upload not yet posted:** only the member who uploaded it.
 - **A reported message:** community managers and moderators can open its photos and files only while a report on that message is open. When the report is dismissed, they can no longer open them. <span class="sb-badge sb-badge--since">Since 1.4.0</span>

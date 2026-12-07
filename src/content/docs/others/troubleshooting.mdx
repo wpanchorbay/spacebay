@@ -16,7 +16,8 @@ This is how **At the home address** works. The community replaces your home page
 - **A link of another plugin, such as a sign-in callback, shows the community.** Links to `/` with extra query parts go to WordPress, except for tracking tags such as `utm_*` and a short list of allowed names such as `ref` and `redirect_to`. If your callback carries other names, add them with the `spacebay_portal_root_query_args` filter (see [Hooks and filters](/spacebay/developers/hooks-and-filters/)). This check applies only to `/`: a link to a community address, such as `/login/?code=...`, is always answered by the community.
 - **Logged-out visitors see a cached page.** A cache holds the home address. Exclude `/` and the community addresses from the cache, then clear it.
 - **"Page not found" on a community address.** You do not need to save Permalinks again. Check that the first part of the address is one of the names listed on the [Community home location](/spacebay/user-guide/community-home-location/#what-wordpress-keeps) page.
-- **Old `/community/` links still jump to the home address after you switched to **At a page address**.** A browser remembers a 301. Clear the browser cache.
+- **Old `/community/` links still jump to the home address after you switched to **At a page address**.** A browser or CDN kept the permanent redirect (301) of 1.3.0 or 1.3.1. Clear the browser cache and purge the CDN. <span class="sb-badge sb-badge--since">Since 1.4.0</span> The redirect is temporary and is not meant to be cached.
+- **A link to a former community address shows "Page not found".** <span class="sb-badge sb-badge--since">Since 1.4.0</span> Check the conditions and limits under [Former addresses](/spacebay/user-guide/community-home-location/#former-addresses).
 
 ## Emails arrive late or not at all
 

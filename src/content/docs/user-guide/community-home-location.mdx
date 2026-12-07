@@ -61,7 +61,7 @@ Go through this list first. It takes a few minutes and avoids surprises.
 
 - The home address opens the community.
 - The old home page is no longer shown. Your choice under **Settings → Reading** is not changed, and it shows again when you go back to option 1.
-- Old community links keep working. Addresses that start with your **Page address** word (`/community/` by default) are sent on to the home address, and the rest of the link is kept. This works only with pretty permalinks.
+- Old community links keep working. Addresses that start with your **Page address** word (`/community/` by default) are sent on to the home address, and the rest of the link is kept. <span class="sb-badge sb-badge--since">Since 1.4.0</span> This is a temporary redirect (302) that browsers and page caches are told not to keep; 1.3.0 and 1.3.1 sent a permanent one (301). This works only with pretty permalinks.
 - The **Page address** word is now used only for those old links. If your word is also a community address, for example `events`, nothing is sent on, because `/events/` is a real community address.
 
 ### Go back
@@ -71,7 +71,53 @@ Go through this list first. It takes a few minutes and avoids surprises.
 3. Select **Save changes**.
 4. Clear every cache.
 
-The community returns to its page address, and the home page you chose under **Settings → Reading** shows again. A browser remembers moved links, so a visitor may still be sent to the home address until they clear their browser cache.
+The community returns to its page address, and the home page you chose under **Settings → Reading** shows again. <span class="sb-badge sb-badge--since">Since 1.4.0</span> Links to community pages at the home address, such as `/members/`, are redirected back to the page address. See [Former addresses](#former-addresses).
+
+A browser that cached the permanent redirect of 1.3.0 or 1.3.1 can still show the home page of the site at `/community/` until its cache is cleared. If a CDN cached that redirect, purge it.
+
+## Former addresses
+
+<span class="sb-badge sb-badge--since">Since 1.4.0</span> SpaceBay remembers where your community used to open and redirects links to those addresses to the current one. It records a former address when you save a new **Page address** while the community is at a page address, and when you switch between **At a page address** and **At the home address**.
+
+### When a link is redirected
+
+The redirect works for every visitor, logged in or not, when all of this is true:
+
+- your site uses pretty permalinks;
+- the request is a page visit (GET or HEAD) and not a feed;
+- WordPress finds nothing at the address, so it would show "Page not found";
+- the address is not part of the community as it is now;
+- the address belongs to a former one. Under a former page address such as `/forum/`, that is `/forum/` itself and community pages below it, such as `/forum/members/`. For a former home address it is community pages such as `/members/`, never the home page itself.
+
+The visitor lands on the same community page at the current address, with the query kept. The redirect is temporary (302), and browsers and page caches are told not to keep it.
+
+A former address is not redirected when a page or post of your site now answers it, when the part after `/forum/` is not a community page, or when you removed the address from the list.
+
+The current **Page address** word follows its own rule while the community is at the home address. With pretty permalinks, links under it are redirected to the home address whether or not the list shows it, unless the word is also a community page name such as `events`.
+
+A redirect from a former home address to a page address adds `sb_from=root` to the address. If nothing is found at an address that carries it, SpaceBay does not redirect again. This prevents a loop in a browser that still remembers the permanent redirect of 1.3.0 or 1.3.1.
+
+### See and remove former addresses
+
+1. Open **SpaceBay → Settings → General** and find **Community home location**.
+2. Find **Former addresses** there. Each row shows the former address (**Home address** for the home address), what it changed to, the date and, when known, who changed it.
+3. To stop one redirect, select **Remove** on its row, then **Click again to confirm**. It takes effect at once; you do not need **Save changes**.
+
+- The newest address is first. Each address is listed once, and the current one is not listed as former. At most 10 are kept; after that the oldest is dropped.
+- A change made with `SPACEBAY_PORTAL_AT_ROOT` in `wp-config.php` is noticed on the next request and listed without a name. A change made only with the `spacebay_portal_at_root` filter is not recorded.
+- With pretty permalinks, while the community is at the home address, the current **Page address** word has no **Remove** button. The row says **Always redirected while the community is at the home address.**
+- While the community is at the home address, a former page address that is also a community page name, such as `events`, is not listed. It is a live community page.
+- A removed address is listed again if the community uses it again and later leaves it.
+
+### Limits
+
+- Address changes made before 1.4.0 are not known. The one exception: if the community is at the home address when you update, the current page address word is listed. Its date is the day of the update.
+- With plain permalinks nothing is redirected. The page part of the address comes after `#`, which the server never receives.
+- A browser that cached the permanent redirect from `/community/` to the home address (1.3.0 and 1.3.1) shows the home page of the site there until that cache is cleared.
+- A CDN that cached that permanent redirect keeps it until you purge the CDN.
+- In a members-only community that uses the WordPress login page, a logged-out visitor who follows such a link lands on the first page of the community after logging in, not on the page in the link.
+
+Former addresses work only on the same site. To move to a different one, see [Move your community to another site](/spacebay/user-guide/import-and-export/#move-your-community-to-another-site).
 
 ## How to set up a subdomain
 
@@ -112,7 +158,7 @@ A clash can come after the option is on: you install a plugin, switch the theme 
 - **Site Health.** **Tools → Site Health** has a test, **SpaceBay community addresses are free**. It lists the clashes, or says that none were found.
 - **An admin notice.** Administrators see a warning on the dashboard, the Plugins screen and the SpaceBay screens, with a link to the settings. Select **Dismiss** to hide it. It comes back when a new clash appears.
 - **The settings screen.** **SpaceBay → Settings → General** shows the current clashes.
-- **WP-CLI.** `wp spacebay portal clashes` prints the list. See [WP-CLI](/spacebay/developers/wp-cli/#community-address-clashes).
+- **WP-CLI.** `wp spacebay portal clashes` prints the list. See [WP-CLI](/spacebay/developers/wp-cli/#community-address-clashes-since-130).
 
 SpaceBay checks when a plugin is switched on or off, when the theme or permalinks change, when a top-level page or post is published, and at least every 12 hours. The check runs in the WordPress admin, never on a page that visitors load.
 
@@ -134,4 +180,4 @@ More help: [Troubleshooting](/spacebay/others/troubleshooting/#my-home-page-disa
 
 ## For developers
 
-The setting is stored as `portal_at_root` (boolean, default off), with the address word in `portal_slug`. The REST route, the filters, the constant `SPACEBAY_PORTAL_AT_ROOT` and the WP-CLI command keep their names. See [REST API](/spacebay/developers/rest-api/#community-home-location-since-130), [Hooks and filters](/spacebay/developers/hooks-and-filters/#community-home-location) and [WP-CLI](/spacebay/developers/wp-cli/#community-address-clashes).
+The setting is stored as `portal_at_root` (boolean, default off), with the address word in `portal_slug`. The REST route, the filters, the constant `SPACEBAY_PORTAL_AT_ROOT` and the WP-CLI command keep their names. See [REST API](/spacebay/developers/rest-api/#community-home-location-since-130), [Hooks and filters](/spacebay/developers/hooks-and-filters/#community-home-location) and [WP-CLI](/spacebay/developers/wp-cli/#community-address-clashes-since-130). For the redirect filter, see [Former addresses](/spacebay/developers/hooks-and-filters/#former-addresses).

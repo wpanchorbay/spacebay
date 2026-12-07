@@ -47,6 +47,8 @@ Yes, with the WordPress privacy tools. See [Privacy and personal data](/spacebay
 
 Since 1.2.0. On the old site open **SpaceBay → Import and export**, choose **Everything** and start the export. Download the file, then open the same screen on the new site, upload the file and look at the preview. When you start the import in **New** mode on an empty community, SpaceBay keeps the IDs of spaces, posts and events where it can and adds redirects from the old addresses. **Merge** adds the file to a community that already has content. **Replace** empties the community first, after saving a safety export. Every import shows a preview before it writes anything, and a Merge or New import can be undone from the same screen. See [Import and export](/spacebay/user-guide/import-and-export/).
 
+Then, on the old site, send the community address to the new site with a temporary (302) redirect and deactivate SpaceBay there. The steps are in [Move your community to another site](/spacebay/user-guide/import-and-export/#move-your-community-to-another-site).
+
 ## What is not moved?
 
 Password hashes, two-factor secrets, login history, notifications and Pro calls are never in a file. Members get a new random password and use **Forgot your password?** to choose one, and members who used two-factor login set it up again. WordPress pages, the WordPress media library and the data of other plugins are not moved. Private messages are included only if you choose them in an **Everything** export. Accounts that already exist on the new site are matched by email address and are not changed.

@@ -7,6 +7,12 @@ description: "Release notes for SpaceBay and SpaceBay Pro."
 
 ### SpaceBay 1.4.0
 
+- New: SpaceBay remembers former community addresses. After you change the page address, or move between a page address and the home address, links to a former address are redirected to the current one. This needs pretty permalinks, and changes made before 1.4.0 are not known.
+- New: a **Former addresses** list in **SpaceBay → Settings → General**, under **Community home location**, shows when each address changed, who changed it when that is known, and has a **Remove** button.
+- Fixed: the redirect from the page address to the home address was permanent (301), so a browser could keep using it after you switched back. It is now a temporary redirect (302) that browsers and page caches are told not to keep. If your CDN cached the old redirect, purge it.
+- Fixed: with the community at the home address, the redirects recorded by an import now also work for old addresses without the page address word.
+- Developers: the filter `spacebay_former_address_redirect` and the REST routes `GET` and `DELETE /spacebay/v1/addresses`.
+- Improved: chat asks your server less often. With several tabs open, only one checks for news and shares it with the others, and deleted messages now disappear from chats that are already open.
 - New: "Message info" in a chat message's "more" menu shows the start of the message, who sent it (with their @username) and when, and for each photo, file or voice message the details that are known: name, type, size, dimensions and length.
 - New: blocking has two levels. "Block messages only" (the default) stops messages both ways. "Block completely" also hides your profiles, posts and comments from each other. A blocked profile shows Unblock. For developers: REST `POST /me/blocks` takes `level`, and its answer and `GET /members/{id}` have `block_level`.
 - Developers: new slot `messages.message.info` (props message, conversation) in "Message info", and a new action `spacebay_conversation_read` (conversation ID, user ID, message ID, previous message ID) when a member's read position moves forward.

@@ -119,6 +119,16 @@ Export and upload files live in a protected folder, `wp-content/uploads/spacebay
 
 The list keeps a row marked **Expired**. See also [Privacy and personal data](/spacebay/user-guide/privacy-and-gdpr/).
 
+## Move your community to another site
+
+Redirects for [former addresses](/spacebay/user-guide/community-home-location/#former-addresses) work only on the same site, and the list of former addresses is not part of an export. To move to a different site, follow these steps at a quiet time: anything posted on the old site after the export stays there.
+
+1. On the old site, export with **Everything**.
+2. On the new site, import the file. **New** mode is the one for an empty community.
+3. On the new site, check **Community home location** and **Page address** in Settings. An import never changes the home location, so choose it yourself. Point the redirect of the next step at the matching address on the new site.
+4. On the old site, send the community address to the new site with a temporary redirect (302). Use a server rule placed above the WordPress block, or a redirect plugin. If the old community is at the home address, redirect the home page and the community pages (such as `/members/` and `/spaces/`) instead, and leave `wp-admin` and `wp-login.php` where they are.
+5. Then deactivate SpaceBay on the old site. While it stays active, sign-ups, posts and email keep running there. Deactivating keeps all data.
+
 ## What is not moved
 
 Password hashes, two-factor secrets, login history, notifications and Pro calls are never in a file. Members of a new site get a random password, and members who used two-factor login set it up again. WordPress pages, the WordPress media library and the data of other plugins are not moved.

@@ -110,6 +110,7 @@ Each video has `.mp4`, `.webm` and a `.jpg` poster in `public/assets/videos/` (s
 | Page | Files | Should show |
 | --- | --- | --- |
 | `pro/member-shops` | `video-shop-product.mp4/.webm/.jpg` | Video of a member adding a product to their shop |
+| `index` | `video-overview.mp4/.vtt/.jpg` (web copy of `/mnt/data/Dev/spacebay-video/out/`) | Overview of SpaceBay and Pro with sound and captions |
 | `user-guide/community-portal` | `video-portal-tour.mp4/.webm/.jpg` | Video tour of the community portal |
 | `user-guide/events` | `video-event-rsvp.mp4/.webm/.jpg` | Video of a member answering an event |
 | `user-guide/feed-and-posts` | `video-write-post.mp4/.webm/.jpg` | Video of a member writing a post with a photo |

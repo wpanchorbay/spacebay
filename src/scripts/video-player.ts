@@ -30,6 +30,7 @@ async function init() {
         "current-time",
         "mute",
         "volume",
+        "captions",
         "settings",
         "fullscreen",
       ],

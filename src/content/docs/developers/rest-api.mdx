@@ -7,69 +7,69 @@ All endpoints live under `/wp-json/spacebay/v1/` and use standard WordPress cook
 
 This page is the short list of routes and who may call them. List routes take `page` (1 to 100000) and `per_page`, and a value outside the range, or a `search` text over 100 characters, answers 400 `rest_invalid_param`.
 
-| Endpoint | Method | Who |
+| Method | Endpoint | Who |
 | --- | --- | --- |
-| `/me` | GET | Anyone. Returns the current member or `logged_in: false`. |
-| `/settings` | GET, POST, PUT | Administrators. |
-| `/addresses` | GET, DELETE | Administrators. The former community addresses, and removing one. <span class="sb-badge sb-badge--since">Since 1.4.0</span> |
-| `/auth/login` | POST | Visitors, while the community login pages are on. Returns `logged_in` with a redirect address, or a second step when an add-on asks for one (the code step of Pro). |
-| `/auth/signup` | POST | Visitors, while signing up is on. |
-| `/auth/forgot`, `/auth/reset` | POST | Visitors. Forgot always gives the same answer, whether the account exists or not. |
-| `/auth/social/{provider}`, `/auth/social/{provider}/callback` | GET | Visitors, while that provider (`google` or `facebook`) is switched on and has its keys; otherwise the route answers 404. The first sends the browser to the provider and takes an optional `redirect_to`. The second is the address the provider sends the visitor back to; it logs them in (or asks for a second step) and redirects to the portal. These are browser redirects, not JSON calls. |
-| `/me/security`, `/me/password` | GET, PUT | Logged-in members. Changing the password needs the current one. |
-| `/me/stats` | GET | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
-| `/me/pulse` | GET | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
-| `/me/sync` <span class="sb-badge sb-badge--since">Since 1.4.0</span> | GET | Logged-in members. What changed since a point in time, for live chat. See [Chat sync](#chat-sync). |
-| `/conversations`, `/conversations/{id}` | GET, POST, PATCH | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. With Pro, each chat in `GET /conversations` also has `calls`: `off`, `voice`, `video` or `video_only`. |
-| `/conversations/{id}/info` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
-| `/conversations/{id}/media` | GET | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
-| `/conversations/{id}/messages`, `/conversations/{id}/read` | GET, POST | Members in the conversation. GET takes `before`, `after` and `limit`. |
-| `/conversations/{id}/members`, `/conversations/{id}/members/{user_id}` | POST, DELETE | Group owner adds and removes people; anyone can remove themselves. |
-| `/messages/{id}` | DELETE | The author, or a moderator. |
-| `/messages/{id}/hide` | POST | Members who can see the message. Hides it for the caller only ("Delete for me"). Answers `{ id, hidden: true }`. Since 1.4.0. Each message object has `can_delete`: true for the author and for staff. |
-| `/messages/{id}/info` | GET | <span class="sb-badge sb-badge--pro">Pro</span> Members who can see the message. Answers `receipts` (false when the caller's read receipts are off), `own` and `people`. For the caller's own message, `people` lists every other member who shares read receipts (`read` is false until they read it): `user_id`, `name`, `avatar`, `read`, `read_at` and `played_at` (a time is `null` when it is not known). For another member's message, when the caller's receipts are on, the answer also has the caller's own `read_at` and `played_at`. A deleted message, a message the caller cannot see and a system message answer 404. Pro 1.2.0. |
-| `/messages/{id}/played` | POST | <span class="sb-badge sb-badge--pro">Pro</span> Members of the conversation, for a message written by someone else. Records that the caller played its voice message or audio file; nothing is stored while the caller's read receipts are off. In `GET /conversations/{id}/messages`, the caller's own sound messages then have `played_by`, a list of user IDs. Pro 1.2.0. |
-| `/messages/recipients`, `/me/blocks` | GET, POST | Logged-in members. A member can block up to 500 members (since 1.1.2). With the member directory off, `/messages/recipients` finds only people who share a space or a chat with the caller. |
-| `/me/blocks` (POST fields) | POST | `user_id` and `blocked` (true or false), and since 1.4.0 `level`: `messages` (the default, only messages) or `full` (also profile, posts and comments, both ways). The answer has `blocked`, `block_level` (`full`, `messages` or an empty string) and `can_message`. Blocking again with another level changes the level. Staff cannot be blocked. `GET /members/{id}` also has `blocked` and `block_level` for the caller. |
-| `/conversations/{id}/messages` (read receipts) | GET | The answer has a `read` list of `{ user_id, last_read_id }` for the other members. Since 1.4.0 it leaves out the caller's own entry, anyone who turned read receipts off, and every entry when the caller turned them off. `PATCH /me/profile` takes `hide_receipts` (boolean). |
-| `/admin/stats` | GET | Administrators. |
-| `/spaces` | GET, POST | GET: anyone who can open the community (only spaces they may see). POST: administrators. |
-| `/spaces/{id}`, `/spaces/slug/{slug}` | GET, PATCH, DELETE | GET: people who may see the space. PATCH: space admins. DELETE: administrators. |
-| `/spaces/{id}/join`, `/spaces/{id}/leave` | POST | Logged-in members. |
-| `/spaces/{id}/members` | GET, POST | GET active members: logged-in members who may read the space, while the member directory is on (space admins always). Hidden profiles are left out. Other lists and POST (invite): space admins. |
-| `/spaces/{id}/members/{user_id}` | PATCH, DELETE | Space admins. |
-| `/space-groups`, `/space-groups/{id}` | POST, PATCH, DELETE | Administrators. |
-| `/spaces/reorder`, `/space-groups/reorder` | POST | Administrators. Send `ids`, a list of IDs in the new order. |
-| `/members`, `/members/{id}` | GET | Logged-in members, when the directory is on. |
-| `/feed` | GET | Anyone who can open the community. Only posts in spaces they may read. Filters: space_id, user_id, topic, hashtag, bookmarked, search, orderby. The `X-WP-Total` header is the exact number of posts; send `count_total=false` (since 1.0.0, what the portal does) to skip that count on large communities: the header then gives the posts up to this page, plus one when another page follows. |
-| `/posts` | POST | Members who may post in the space. |
-| `/posts/{id}` | GET, PATCH, DELETE | GET: readers of the space. PATCH and DELETE: the author and space moderators. |
-| `/posts/{id}/like`, `/bookmark`, `/pin` | POST | Like: space members. Save: logged-in readers. Pin: space moderators. |
-| `/posts/{id}/comments` | GET, POST | GET: readers of the space. POST: space members. |
-| `/comments/{id}`, `/comments/{id}/like` | PATCH, DELETE, POST | Edit and delete: the author and space moderators. Like: space members. |
-| `/media` | POST | Logged-in members. One file per request in the `file` field. Since 1.4.0, `purpose` is `image` (default), `message_image`, `file` or `voice`; `voice` also takes `duration` (seconds) and `peaks`. The other purposes are for private messages only. The media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. New errors: `spacebay_media_type`, `spacebay_media_size`, `spacebay_voice_off`, `spacebay_files_off`, `spacebay_voice_too_long`, `spacebay_voice_alone` (sending a message), `spacebay_chat_daily_limit` (429) and `spacebay_media_check` (503). The settings are `voice_messages`, `chat_files`, `voice_max_minutes` and `chat_file_max_mb`; the page config key is `messageMedia`. |
-| `/media/{id}` | DELETE | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Logged-in members. Removes your own upload that was never sent or posted. Returns 204. Errors: `spacebay_media_not_found` (404, also for another member's upload) and `spacebay_media_in_use` (409). |
-| `/topics`, `/topics/{id}` | GET, POST, PATCH, DELETE | GET: anyone who can open the community. Changes: administrators. |
-| `/me/profile` | GET, PATCH | Logged-in members, for their own profile. |
-| `/me/avatar`, `/me/cover` | POST, DELETE | Logged-in members. POST one image in the `file` field. |
-| `/me/email-preferences` | GET, PUT | Logged-in members. |
-| `/notifications`, `/notifications/count` | GET | Logged-in members, for their own notifications. Filter: `unread`. |
-| `/notifications/read` | POST | Logged-in members. Send `ids` or `all: true`. |
-| `/reports` | POST | Logged-in members. `object_type` (post, comment, member, message), `object_id`, `reason`, optional `note`. |
-| `/moderation/counts`, `/moderation/queue` | GET | Moderators. Each report in a queue item has `reporter` (the name) and `reporter_id` (the member's ID). For an automatic hold or a reporter who no longer exists, `reporter` is empty and `reporter_id` is 0. <span class="sb-badge sb-badge--since">Since 1.3.0</span> |
-| `/moderation/queue/{type}/{id}` | POST | Moderators. `action`: approve or remove. |
-| `/moderation/members`, `/moderation/members/{id}` | GET, POST | Moderators. List pending or suspended members; POST `status`: active or blocked. |
-| `/moderation/decisions` | GET | Moderators. The log of account decisions (approved, suspended, restored), newest first. Paged; `before_id` returns the entries older than that log ID. |
-| `/moderators`, `/moderators/{id}` | GET, POST, DELETE | Administrators. |
-| `/admin/setup` | GET, POST | Administrators. Setup wizard state and starter spaces. |
-| `/leaderboard` | GET | Logged-in members, while the leaderboard is on. `period`: week, month or all; `limit` up to 50. |
-| `/me/points` | GET | Logged-in members, their own points history. Paged. |
-| `/events` | GET, POST | GET: anyone who can open the community; only events in spaces they may read. Filters: `space_id`, `when` (upcoming, past, range), `from` and `to` (up to 62 days), `rsvp=going`, `type` (`online` or `in_person`, <span class="sb-badge sb-badge--since">Since 1.3.0</span>), `search` (text in the title or description, up to 100 characters, <span class="sb-badge sb-badge--since">Since 1.3.0</span>), `page`, `per_page`. POST: members who may add events in the space. |
-| `/events/{id}` | GET, PATCH, DELETE | GET: readers of the space. PATCH and DELETE: the organizer and space moderators. |
-| `/events/{id}/cancel` | POST | The organizer and space moderators. |
-| `/events/{id}/rsvp` | POST | Members of the space. `answer`: going, maybe, not_going, or empty to remove it. |
-| `/events/{id}/attendees` | GET | Readers of the space. `answer`: going or maybe. Paged. |
-| `/search` | GET | Anyone who can open the community. Parameters: `q` (2 to 100 characters), `type` (all, posts, spaces, members), `page`. |
+| GET | `/me` | Anyone. Returns the current member or `logged_in: false`. |
+| GET, POST, PUT | `/settings` | Administrators. |
+| GET, DELETE | `/addresses` | Administrators. The former community addresses, and removing one. <span class="sb-badge sb-badge--since">Since 1.4.0</span> |
+| POST | `/auth/login` | Visitors, while the community login pages are on. Returns `logged_in` with a redirect address, or a second step when an add-on asks for one (the code step of Pro). |
+| POST | `/auth/signup` | Visitors, while signing up is on. |
+| POST | `/auth/forgot`, `/auth/reset` | Visitors. Forgot always gives the same answer, whether the account exists or not. |
+| GET | `/auth/social/{provider}`, `/auth/social/{provider}/callback` | Visitors, while that provider (`google` or `facebook`) is switched on and has its keys; otherwise the route answers 404. The first sends the browser to the provider and takes an optional `redirect_to`. The second is the address the provider sends the visitor back to; it logs them in (or asks for a second step) and redirects to the portal. These are browser redirects, not JSON calls. |
+| GET, PUT | `/me/security`, `/me/password` | Logged-in members. Changing the password needs the current one. |
+| GET | `/me/stats` | Logged-in members. Their own activity totals: posts, comments, likes received and joined spaces. |
+| GET | `/me/pulse` | Logged-in members. Unread messages and notifications, plus what add-ons add (with Pro, calls ringing for them). |
+| GET | `/me/sync` <span class="sb-badge sb-badge--since">Since 1.4.0</span> | Logged-in members. What changed since a point in time, for live chat. See [Chat sync](#chat-sync). |
+| GET, POST, PATCH | `/conversations`, `/conversations/{id}` | Members in the conversation. POST starts a one-to-one chat or group within the messaging rules; PATCH renames a group, mutes it, or sets the group description <span class="sb-badge sb-badge--since">Since 1.4.0</span>. With Pro, each chat in `GET /conversations` also has `calls`: `off`, `voice`, `video` or `video_only`. |
+| GET | `/conversations/{id}/info` | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. The data behind the chat info panel. See [Chat info panel](#chat-info-panel-since-140). |
+| GET | `/conversations/{id}/media` | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Members in the conversation. One page of photos, files, links or voice messages shared in the chat. See [Chat info panel](#chat-info-panel-since-140). |
+| GET, POST | `/conversations/{id}/messages`, `/conversations/{id}/read` | Members in the conversation. GET takes `before`, `after` and `limit`. |
+| POST, DELETE | `/conversations/{id}/members`, `/conversations/{id}/members/{user_id}` | Group owner adds and removes people; anyone can remove themselves. |
+| DELETE | `/messages/{id}` | The author, or a moderator. |
+| POST | `/messages/{id}/hide` | Members who can see the message. Hides it for the caller only ("Delete for me"). Answers `{ id, hidden: true }`. Since 1.4.0. Each message object has `can_delete`: true for the author and for staff. |
+| GET | `/messages/{id}/info` | <span class="sb-badge sb-badge--pro">Pro</span> Members who can see the message. Answers `receipts` (false when the caller's read receipts are off), `own` and `people`. For the caller's own message, `people` lists every other member who shares read receipts (`read` is false until they read it): `user_id`, `name`, `avatar`, `read`, `read_at` and `played_at` (a time is `null` when it is not known). For another member's message, when the caller's receipts are on, the answer also has the caller's own `read_at` and `played_at`. A deleted message, a message the caller cannot see and a system message answer 404. Pro 1.2.0. |
+| POST | `/messages/{id}/played` | <span class="sb-badge sb-badge--pro">Pro</span> Members of the conversation, for a message written by someone else. Records that the caller played its voice message or audio file; nothing is stored while the caller's read receipts are off. In `GET /conversations/{id}/messages`, the caller's own sound messages then have `played_by`, a list of user IDs. Pro 1.2.0. |
+| GET, POST | `/messages/recipients`, `/me/blocks` | Logged-in members. A member can block up to 500 members (since 1.1.2). With the member directory off, `/messages/recipients` finds only people who share a space or a chat with the caller. |
+| POST | `/me/blocks` (POST fields) | `user_id` and `blocked` (true or false), and since 1.4.0 `level`: `messages` (the default, only messages) or `full` (also profile, posts and comments, both ways). The answer has `blocked`, `block_level` (`full`, `messages` or an empty string) and `can_message`. Blocking again with another level changes the level. Staff cannot be blocked. `GET /members/{id}` also has `blocked` and `block_level` for the caller. |
+| GET | `/conversations/{id}/messages` (read receipts) | The answer has a `read` list of `{ user_id, last_read_id }` for the other members. Since 1.4.0 it leaves out the caller's own entry, anyone who turned read receipts off, and every entry when the caller turned them off. `PATCH /me/profile` takes `hide_receipts` (boolean). |
+| GET | `/admin/stats` | Administrators. |
+| GET, POST | `/spaces` | GET: anyone who can open the community (only spaces they may see). POST: administrators. |
+| GET, PATCH, DELETE | `/spaces/{id}`, `/spaces/slug/{slug}` | GET: people who may see the space. PATCH: space admins. DELETE: administrators. |
+| POST | `/spaces/{id}/join`, `/spaces/{id}/leave` | Logged-in members. |
+| GET, POST | `/spaces/{id}/members` | GET active members: logged-in members who may read the space, while the member directory is on (space admins always). Hidden profiles are left out. Other lists and POST (invite): space admins. |
+| PATCH, DELETE | `/spaces/{id}/members/{user_id}` | Space admins. |
+| POST, PATCH, DELETE | `/space-groups`, `/space-groups/{id}` | Administrators. |
+| POST | `/spaces/reorder`, `/space-groups/reorder` | Administrators. Send `ids`, a list of IDs in the new order. |
+| GET | `/members`, `/members/{id}` | Logged-in members, when the directory is on. |
+| GET | `/feed` | Anyone who can open the community. Only posts in spaces they may read. Filters: space_id, user_id, topic, hashtag, bookmarked, search, orderby. The `X-WP-Total` header is the exact number of posts; send `count_total=false` (since 1.0.0, what the portal does) to skip that count on large communities: the header then gives the posts up to this page, plus one when another page follows. |
+| POST | `/posts` | Members who may post in the space. |
+| GET, PATCH, DELETE | `/posts/{id}` | GET: readers of the space. PATCH and DELETE: the author and space moderators. |
+| POST | `/posts/{id}/like`, `/bookmark`, `/pin` | Like: space members. Save: logged-in readers. Pin: space moderators. |
+| GET, POST | `/posts/{id}/comments` | GET: readers of the space. POST: space members. |
+| PATCH, DELETE, POST | `/comments/{id}`, `/comments/{id}/like` | Edit and delete: the author and space moderators. Like: space members. |
+| POST | `/media` | Logged-in members. One file per request in the `file` field. Since 1.4.0, `purpose` is `image` (default), `message_image`, `file` or `voice`; `voice` also takes `duration` (seconds) and `peaks`. The other purposes are for private messages only. The media object has `kind`, `name`, `duration`, `peaks`, `preview`, `mime_type`, `file_size` and `download_url`. New errors: `spacebay_media_type`, `spacebay_media_size`, `spacebay_voice_off`, `spacebay_files_off`, `spacebay_voice_too_long`, `spacebay_voice_alone` (sending a message), `spacebay_chat_daily_limit` (429) and `spacebay_media_check` (503). The settings are `voice_messages`, `chat_files`, `voice_max_minutes` and `chat_file_max_mb`; the page config key is `messageMedia`. |
+| DELETE | `/media/{id}` | <span class="sb-badge sb-badge--since">Since 1.4.0</span> Logged-in members. Removes your own upload that was never sent or posted. Returns 204. Errors: `spacebay_media_not_found` (404, also for another member's upload) and `spacebay_media_in_use` (409). |
+| GET, POST, PATCH, DELETE | `/topics`, `/topics/{id}` | GET: anyone who can open the community. Changes: administrators. |
+| GET, PATCH | `/me/profile` | Logged-in members, for their own profile. |
+| POST, DELETE | `/me/avatar`, `/me/cover` | Logged-in members. POST one image in the `file` field. |
+| GET, PUT | `/me/email-preferences` | Logged-in members. |
+| GET | `/notifications`, `/notifications/count` | Logged-in members, for their own notifications. Filter: `unread`. |
+| POST | `/notifications/read` | Logged-in members. Send `ids` or `all: true`. |
+| POST | `/reports` | Logged-in members. `object_type` (post, comment, member, message), `object_id`, `reason`, optional `note`. |
+| GET | `/moderation/counts`, `/moderation/queue` | Moderators. Each report in a queue item has `reporter` (the name) and `reporter_id` (the member's ID). For an automatic hold or a reporter who no longer exists, `reporter` is empty and `reporter_id` is 0. <span class="sb-badge sb-badge--since">Since 1.3.0</span> |
+| POST | `/moderation/queue/{type}/{id}` | Moderators. `action`: approve or remove. |
+| GET, POST | `/moderation/members`, `/moderation/members/{id}` | Moderators. List pending or suspended members; POST `status`: active or blocked. |
+| GET | `/moderation/decisions` | Moderators. The log of account decisions (approved, suspended, restored), newest first. Paged; `before_id` returns the entries older than that log ID. |
+| GET, POST, DELETE | `/moderators`, `/moderators/{id}` | Administrators. |
+| GET, POST | `/admin/setup` | Administrators. Setup wizard state and starter spaces. |
+| GET | `/leaderboard` | Logged-in members, while the leaderboard is on. `period`: week, month or all; `limit` up to 50. |
+| GET | `/me/points` | Logged-in members, their own points history. Paged. |
+| GET, POST | `/events` | GET: anyone who can open the community; only events in spaces they may read. Filters: `space_id`, `when` (upcoming, past, range), `from` and `to` (up to 62 days), `rsvp=going`, `type` (`online` or `in_person`, <span class="sb-badge sb-badge--since">Since 1.3.0</span>), `search` (text in the title or description, up to 100 characters, <span class="sb-badge sb-badge--since">Since 1.3.0</span>), `page`, `per_page`. POST: members who may add events in the space. |
+| GET, PATCH, DELETE | `/events/{id}` | GET: readers of the space. PATCH and DELETE: the organizer and space moderators. |
+| POST | `/events/{id}/cancel` | The organizer and space moderators. |
+| POST | `/events/{id}/rsvp` | Members of the space. `answer`: going, maybe, not_going, or empty to remove it. |
+| GET | `/events/{id}/attendees` | Readers of the space. `answer`: going or maybe. Paged. |
+| GET | `/search` | Anyone who can open the community. Parameters: `q` (2 to 100 characters), `type` (all, posts, spaces, members), `page`. |
 
 ## Chat info panel <span class="sb-badge sb-badge--since">Since 1.4.0</span>
 
@@ -156,50 +156,50 @@ The 400 error `spacebay_portal_root_clash` has `data.params` set to `["portal_at
 
 These routes serve the Import and export screen. They are internal, so they may change. The caller needs both the WordPress capability `manage_options` and the SpaceBay capability `spacebay_manage`. Download, plan, run and undo work only for the person who made the job. The rate limits count managers too. The routes are listed, with what each does, in [SpaceBay Exchange Format](/spacebay/developers/exchange-format/#rest-routes).
 
-| Endpoint | Method |
+| Method | Endpoint |
 | --- | --- |
-| `/transfers` | GET |
-| `/transfers/exports` | POST |
-| `/transfers/uploads`, `/transfers/uploads/{uid}/finish` | POST |
-| `/transfers/uploads/{uid}?offset=` | PUT |
-| `/transfers/{id}` | GET, DELETE |
-| `/transfers/{id}/step`, `/transfers/{id}/plan`, `/transfers/{id}/run`, `/transfers/{id}/undo` | POST |
-| `/transfers/{id}/preview`, `/transfers/{id}/download`, `/transfers/{id}/remaps` | GET |
-| `/transfers/{id}/redirects` | GET, DELETE |
-| `/moved` | GET. Anyone who can open the community. Where an old address went after an import. |
+| GET | `/transfers` |
+| POST | `/transfers/exports` |
+| POST | `/transfers/uploads`, `/transfers/uploads/{uid}/finish` |
+| PUT | `/transfers/uploads/{uid}?offset=` |
+| GET, DELETE | `/transfers/{id}` |
+| POST | `/transfers/{id}/step`, `/transfers/{id}/plan`, `/transfers/{id}/run`, `/transfers/{id}/undo` |
+| GET | `/transfers/{id}/preview`, `/transfers/{id}/download`, `/transfers/{id}/remaps` |
+| GET, DELETE | `/transfers/{id}/redirects` |
+| GET | `/moved` (anyone who can open the community): where an old address went after an import. |
 
 ## Endpoints added by SpaceBay Pro <span class="sb-badge sb-badge--pro">Pro</span>
 
 These endpoints exist only while SpaceBay Pro is active. They use the same `/wp-json/spacebay/v1/` base.
 
-| Endpoint | Method | Who |
+| Method | Endpoint | Who |
 | --- | --- | --- |
-| `/auth/two-factor`, `/auth/two-factor/status`, `/auth/two-factor/send` | POST | Visitors in the code step of a login. |
-| `/me/two-factor`, `/me/two-factor/app`, `/me/two-factor/email`, `/me/two-factor/confirm`, `/me/two-factor/backup-codes` | POST, DELETE | Logged-in members, for their own account. Every change except confirm needs the current password. |
-| `/members/{id}/two-factor` | DELETE | Administrators who may edit that user. |
-| `/conversations/{id}/calls`, `/calls/{id}`, `/calls/{id}/join\|decline\|leave`, `/calls/{id}/signals` | GET, POST | People invited to the call, while calls are on. |
-| `/profile-fields` | GET, PUT | GET: logged-in members. PUT: administrators. |
-| `/members/{id}/badges` | POST | Admins and community moderators. `badge` (key) and `on` (true to give, false to take away). |
-| `/members/{id}/points` | POST | Community managers. `points` (−10,000 to 10,000, not 0) and an optional `note`. |
-| `/shop/products`, `/shop/products/{id}`, `/shop/featured`, `/shop/sellers/{id}` | GET | Anyone who can open the community, while shops are on. Only published products of open shops; sellers and admins also see their pending and rejected products. |
-| `/shop/store-products` | GET | Sellers with an open shop, while selling through WooCommerce is on (since Pro 1.2.0). Lists the published WooCommerce products the caller may link, with `search` and `page`. 60 requests a minute. |
-| `/shop/me`, `/shop/request` | GET, POST | Logged-in members, for their own shop. |
-| `/shop/products`, `/shop/products/{id}`, `/shop/media` | POST, DELETE | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. Since Pro 1.2.0 the body can hold `wc_product_id`, the ID of a WooCommerce product the seller may edit; `0` makes it a link product again. A store product takes its price and its address from the store, and the response has a `store` object. |
-| `/shop/admin/summary`, `/shop/admin/sellers`, `/shop/admin/sellers/{id}`, `/shop/admin/products`, `/shop/admin/products/{id}/review`, `/shop/admin/products/{id}/placement` | GET, POST | Community managers. |
+| POST | `/auth/two-factor`, `/auth/two-factor/status`, `/auth/two-factor/send` | Visitors in the code step of a login. |
+| POST, DELETE | `/me/two-factor`, `/me/two-factor/app`, `/me/two-factor/email`, `/me/two-factor/confirm`, `/me/two-factor/backup-codes` | Logged-in members, for their own account. Every change except confirm needs the current password. |
+| DELETE | `/members/{id}/two-factor` | Administrators who may edit that user. |
+| GET, POST | `/conversations/{id}/calls`, `/calls/{id}`, `/calls/{id}/join\|decline\|leave`, `/calls/{id}/signals` | People invited to the call, while calls are on. |
+| GET, PUT | `/profile-fields` | GET: logged-in members. PUT: administrators. |
+| POST | `/members/{id}/badges` | Admins and community moderators. `badge` (key) and `on` (true to give, false to take away). |
+| POST | `/members/{id}/points` | Community managers. `points` (−10,000 to 10,000, not 0) and an optional `note`. |
+| GET | `/shop/products`, `/shop/products/{id}`, `/shop/featured`, `/shop/sellers/{id}` | Anyone who can open the community, while shops are on. Only published products of open shops; sellers and admins also see their pending and rejected products. |
+| GET | `/shop/store-products` | Sellers with an open shop, while selling through WooCommerce is on (since Pro 1.2.0). Lists the published WooCommerce products the caller may link, with `search` and `page`. 60 requests a minute. |
+| GET, POST | `/shop/me`, `/shop/request` | Logged-in members, for their own shop. |
+| POST, DELETE | `/shop/products`, `/shop/products/{id}`, `/shop/media` | Sellers with an open shop, for their own products (sellers can delete their own products when the shop is closed), and community managers. Since Pro 1.2.0 the body can hold `wc_product_id`, the ID of a WooCommerce product the seller may edit; `0` makes it a link product again. A store product takes its price and its address from the store, and the response has a `store` object. |
+| GET, POST | `/shop/admin/summary`, `/shop/admin/sellers`, `/shop/admin/sellers/{id}`, `/shop/admin/products`, `/shop/admin/products/{id}/review`, `/shop/admin/products/{id}/placement` | Community managers. |
 
 ### Premium members endpoints <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span>
 
 The premium routes are under their own base, `/wp-json/spacebay-pro/v1/`. The routes in this table need the `spacebay_manage` capability (community managers). A visitor who is not logged in gets 401, and a member without the capability gets 403. For what the feature does, see [Premium members](/spacebay/pro/premium-members/).
 
-| Endpoint | Method | What it does |
+| Method | Endpoint | What it does |
 | --- | --- | --- |
-| `/premium/status` | GET | The state of the feature. |
-| `/premium/sync` | POST | Runs one batch of a sync. |
-| `/premium/grants` | GET | Lists premium given by hand. |
-| `/premium/grants` | POST | Gives a member premium by hand. |
-| `/premium/grants/{user_id}` | PATCH | Changes, pauses, resumes or ends a grant. |
-| `/premium/grants/{user_id}` | DELETE | Removes a grant. |
-| `/premium/hand-seats` | GET | Lists seats in premium spaces that SpaceBay did not give. |
+| GET | `/premium/status` | The state of the feature. |
+| POST | `/premium/sync` | Runs one batch of a sync. |
+| GET | `/premium/grants` | Lists premium given by hand. |
+| POST | `/premium/grants` | Gives a member premium by hand. |
+| PATCH | `/premium/grants/{user_id}` | Changes, pauses, resumes or ends a grant. |
+| DELETE | `/premium/grants/{user_id}` | Removes a grant. |
+| GET | `/premium/hand-seats` | Lists seats in premium spaces that SpaceBay did not give. |
 
 **`GET /premium/status`** returns `enabled`, `confirmed`, `premium_users`, `synced_seats`, `last_sweep` (a time, or `null`), `breaker`, `warnings`, `roles` and `spaces`.
 
@@ -258,20 +258,20 @@ A grant is returned as:
 
 <span class="sb-badge sb-badge--pro">Pro</span> <span class="sb-badge sb-badge--since">Since Pro 1.2.0</span> Routes for [paid plans](/spacebay/pro/premium-members/#sell-plans-with-woocommerce), under `/wp-json/spacebay-pro/v1/`. All of them need a logged-in user.
 
-| Endpoint | Method | What it does |
+| Method | Endpoint | What it does |
 | --- | --- | --- |
-| `/premium/plans` | GET | Community managers get every plan with its product's state and the plan settings. Members get the plans for sale, the currency and `blocker` (why they cannot buy now). A manager can add `view=member`. |
-| `/premium/plans` | POST | Creates a plan: `name`, `price`, `period`, `level`, `enabled`. |
-| `/premium/plans/{id}` | POST, PUT, PATCH | Changes a plan. |
-| `/premium/plans/{id}` | DELETE | Deletes a plan. A plan that was ever ordered is archived instead. |
-| `/premium/plans/{id}/archive` | POST | Stops selling a plan. |
-| `/premium/plans/{id}/recreate` | POST | Makes the plan's product again. Takes `name` and `price`. |
-| `/premium/me` | GET | The member's premium: `is_premium`, `can_buy`, `paid` (plan records) and `open_order`. |
-| `/premium/checkout` | POST | Starts a checkout for `plan_id` and returns `checkout_url`. |
-| `/premium/checkout` | DELETE | Leaves the plan checkout and brings the shop cart back. |
-| `/premium/orders` | GET | The member's plan orders, newest first. Takes `page`. |
-| `/premium/orders/{id}` | GET | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
-| `/premium/orders/{id}/cancel` | POST | Cancels an unpaid (pending or failed) plan order. |
+| GET | `/premium/plans` | Community managers get every plan with its product's state and the plan settings. Members get the plans for sale, the currency and `blocker` (why they cannot buy now). A manager can add `view=member`. |
+| POST | `/premium/plans` | Creates a plan: `name`, `price`, `period`, `level`, `enabled`. |
+| POST, PUT, PATCH | `/premium/plans/{id}` | Changes a plan. |
+| DELETE | `/premium/plans/{id}` | Deletes a plan. A plan that was ever ordered is archived instead. |
+| POST | `/premium/plans/{id}/archive` | Stops selling a plan. |
+| POST | `/premium/plans/{id}/recreate` | Makes the plan's product again. Takes `name` and `price`. |
+| GET | `/premium/me` | The member's premium: `is_premium`, `can_buy`, `paid` (plan records) and `open_order`. |
+| POST | `/premium/checkout` | Starts a checkout for `plan_id` and returns `checkout_url`. |
+| DELETE | `/premium/checkout` | Leaves the plan checkout and brings the shop cart back. |
+| GET | `/premium/orders` | The member's plan orders, newest first. Takes `page`. |
+| GET | `/premium/orders/{id}` | One of the member's plan orders, with `state`, `can_pay`, `can_cancel` and, while it can be paid, a pay address. |
+| POST | `/premium/orders/{id}/cancel` | Cancels an unpaid (pending or failed) plan order. |
 
 Creating, changing, deleting, archiving and recreating plans needs the `spacebay_manage` capability plus the WooCommerce rights `edit_products` and `publish_products`. A manager without the WooCommerce rights gets 403 `spacebay_pro_plan_products_forbidden`.
 
